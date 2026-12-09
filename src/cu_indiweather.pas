@@ -43,7 +43,7 @@ T_indiweather = class(T_weather)
    configprop: ISwitchVectorProperty;
    configload,configsave: ISwitch;
    WeatherParamProp: INumberVectorProperty;
-   wforecast,wtemp,wpressure,whumidity,wwindspeed,wwindgust,wrainhour,wcloud: INumber;
+   wforecast,wtemp,wpressure,whumidity,wdewpoint,wwindspeed,wwindgust,wwinddir,wrainhour,wcloud: INumber;
    Fready,Fconnected,FConnectDevice: boolean;
    Findiserver, Findiserverport, Findidevice: string;
    stClear: boolean;
@@ -335,8 +335,10 @@ begin
      wtemp:=IUFindNumber(WeatherParamProp,'WEATHER_TEMPERATURE');
      wpressure:=IUFindNumber(WeatherParamProp,'WEATHER_PRESSURE');
      whumidity:=IUFindNumber(WeatherParamProp,'WEATHER_HUMIDITY');
+     wdewpoint:=IUFindNumber(WeatherParamProp,'WEATHER_DEW_POINT');
      wwindspeed:=IUFindNumber(WeatherParamProp,'WEATHER_WIND_SPEED');
      wwindgust:=IUFindNumber(WeatherParamProp,'WEATHER_WIND_GUST');
+     wwinddir:=IUFindNumber(WeatherParamProp,'WEATHER_WIND_DIRECTION');
      wrainhour:=IUFindNumber(WeatherParamProp,'WEATHER_RAIN_HOUR');
      wcloud:=IUFindNumber(WeatherParamProp,'WEATHER_CLOUDS');
      if wcloud=nil then wcloud:=IUFindNumber(WeatherParamProp,'WEATHER_CLOUD_COVER');
@@ -395,7 +397,7 @@ end;
 procedure T_indiweather.GetCapabilities;
 begin
  FhasCloudCover:=(wcloud<>nil);
- FhasDewPoint:=false;
+ FhasDewPoint:=(wdewpoint<>nil);
  FhasHumidity:=(whumidity<>nil);
  FhasPressure:=(wpressure<>nil);
  FhasRainRate:=(wrainhour<>nil);
@@ -404,7 +406,7 @@ begin
  FhasSkyTemperature:=false;
  FhasStarFWHM:=false;
  FhasTemperature:=(wtemp<>nil);
- FhasWindDirection:=false;
+ FhasWindDirection:=(wwinddir<>nil);
  FhasWindGust:=(wwindgust<>nil);
  FhasWindSpeed:=(wwindspeed<>nil);
  FhasStatus:=(WeatherStatusProp<>nil);
@@ -496,7 +498,10 @@ end;
 
 function T_indiweather.GetDewPoint: double;
 begin
- result:=NullCoord;
+ if (WeatherParamProp<>nil) and (wdewpoint<>nil) then
+   result:=wdewpoint.Value
+ else
+   result:=NullCoord;
 end;
 
 function T_indiweather.GetHumidity: double;
@@ -553,7 +558,10 @@ end;
 
 function T_indiweather.GetWindDirection: double;
 begin
- result:=NullCoord;
+ if (WeatherParamProp<>nil) and (wwinddir<>nil) then
+   result:=wwinddir.Value
+ else
+   result:=NullCoord;
 end;
 
 function T_indiweather.GetWindGust: double;
