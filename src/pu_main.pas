@@ -2682,7 +2682,7 @@ begin
    MenuFinder.Caption:=rsFinderCamera;
 
    MenuItem3.Caption := rsHelp;
-   MenuPdfHelp.Caption := rsPDFDocumenta;
+   MenuPdfHelp.Caption := rsDocumentatio;
    MenuOnlineHelp.Caption := rsOnlineDocume;
    MenuUsergroup.Caption := rsUserGroup;
    MenuStatus.Caption:=rsCCDcielStatu;
@@ -10616,10 +10616,10 @@ begin
 end;
 
 procedure Tf_main.MenuPdfHelpClick(Sender: TObject);
-var pdffn: string;
+var fn: string;
 begin
-  pdffn:=ExpandFileNameUTF8(slash(Appdir)+slash('doc')+'doc_ccdciel_en.pdf');
-  ExecuteFile(pdffn);
+  fn:=ExpandFileNameUTF8(slash(Appdir)+slash('doc')+'index.html');
+  ExecuteFile(fn);
 end;
 
 procedure Tf_main.MenuPlanetariumConnectClick(Sender: TObject);

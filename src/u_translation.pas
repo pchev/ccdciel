@@ -90,7 +90,6 @@ resourcestring
   rsStartRecord = 'Start record';
   rsStopRecord = 'Stop record';
   rsHelp = 'Help';
-  rsPDFDocumenta = 'PDF documentation';
   rsOnlineDocume = 'Online documentation';
   rsShowCurrentL = 'Show current log';
   rsBrowseLogFil = 'Browse log files';
@@ -1571,6 +1570,7 @@ resourcestring
   rsNotFound = 'Not found!';
   rsCannotSlewTo = 'Cannot slew to unknown coordinates';
   rsCannotSlewBe = 'Cannot slew below the horizon';
+  rsDocumentatio = 'Documentation';
 
 implementation
 
