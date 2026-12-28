@@ -1,7 +1,8 @@
-To create the pdf documentation open the page:
-https://www.ap-i.net/ccdciel/en/booklist
 
-Click on: "CCDciel program documentation"
+This directory is to receive the standalone HTML documentation.
 
-This use the Dokuwiki plugins Dw2Pdf and Bookcreator.
+It is produced by running Jekyll in the ../docs directory:
+bundle exec jekyll serve --config _config_export.yml
+
+Then run the script MakeDoc.sh in this directory
 
