@@ -26,7 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 interface
 
 uses indibaseclient, indibasedevice, indiapi, u_global, u_utils, u_ccdconfig, UScaleDPI, u_hints,  u_translation,
-  cu_alpacamanagement, math,
+  cu_alpacamanagement, math,  u_help,
   {$ifdef mswindows}
     Variants, comobj,
   {$endif}
@@ -906,6 +906,7 @@ var i: integer;
 begin
   ScaleDPI(Self);
   SetLang;
+  sethelp(self, hlpDevSetup);
   LockInterfaceChange:=false;
   InitialLock:=true;
   Pagecontrol1.ActivePage:=DeviceInterface;
@@ -2135,7 +2136,8 @@ end;
 
 procedure Tf_setup.ButtonHelpClick(Sender: TObject);
 begin
-  if Assigned(FShowHelp) then FShowHelp(self);
+  sethelp(self, hlpDevSetup);
+  ShowHelp;
 end;
 
 procedure Tf_setup.CameraARestProtocolChange(Sender: TObject);
@@ -3807,4 +3809,3 @@ SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide,exOverflow, exUnderf
 {$endif}
 
 end.
-

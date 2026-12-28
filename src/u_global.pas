@@ -429,7 +429,7 @@ const
 
 var
   onMsgGlobal: TNotifyMsg;
-  Appdir,ConfigDir,LogDir,TmpDir,DataDir,ScriptsDir,HomeDir,SequenceDir: UTF8String;
+  Appdir,ConfigDir,LogDir,TmpDir,DataDir,ScriptsDir,HomeDir,SequenceDir,HelpDir: UTF8String;
   defCapturePath, defPython, TCPIPConfigPort, TCPIPServerPort: string;
   CameraName,WheelName,FocuserName,RotatorName,MountName,DomeName,WatchdogName,WeatherName,SafetyName,SwitchName,CoverName,GuideCameraName,FinderCameraName: string;
   ConfigFlatFile,ConfigDarkFile,ConfigGuiderDarkFile,ConfigFinderDarkFile,ConfigGuiderReferenceFile,cdate: string;

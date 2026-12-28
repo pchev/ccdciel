@@ -40,7 +40,7 @@ uses
   fu_sequence, fu_planetarium, fu_script, fu_finder, pu_findercalibration, u_ccdconfig, pu_edittargets, pu_scriptengine,
   fu_video, pu_devicesetup, pu_options, pu_indigui, cu_fits, cu_camera, pu_pause, cu_tcpserver, cu_waitthread, pu_dark,
   pu_viewtext, cu_wheel, cu_mount, cu_focuser, XMLConf, u_utils, u_global, UScaleDPI, pu_handpad, pu_downloadscript,
-  cu_indimount, cu_ascommount, cu_indifocuser, cu_ascomfocuser, pu_focusercalibration, pu_onlineinfo,
+  cu_indimount, cu_ascommount, cu_indifocuser, cu_ascomfocuser, pu_focusercalibration, pu_onlineinfo, u_help, LazHelpHTML_fix,
   fu_rotator, cu_rotator, cu_indirotator, cu_ascomrotator, cu_watchdog, cu_indiwatchdog, pu_sensoranalysis,
   cu_weather, cu_ascomweather, cu_indiweather, cu_safety, cu_ascomsafety, cu_indisafety, fu_weather, fu_safety,
   cu_dome, cu_ascomdome, cu_indidome, fu_dome, pu_about, pu_goto, pu_photometry, u_libraw, pu_image_sharpness,
@@ -742,6 +742,9 @@ type
     HFM_Primed: boolean;   // true if measurements array filled, else false
     HFM_MeasIdx: integer;      // index location for next element in array
     HFM_RefHFD, HFM_MeasAvg: double;
+
+    HTMLHelpDatabase1: THTMLHelpDatabase;
+    HTMLBrowserHelpViewer1: THTMLBrowserHelpViewer;
 
     procedure CreateDevices;
     procedure SetDevices;
@@ -1452,6 +1455,7 @@ begin
  end;
  DataDir:=slash(Appdir)+slash('data');
  ScriptsDir:=slash(Appdir)+slash('scripts');
+ HelpDir:=slash(Appdir) + slash('doc');
  ConfigDir:=GetAppConfigDirUTF8(false,true);
  IndistarterConfigdir:=ExpandFileName(slash(ConfigDir)+slash('..')+slash('indistarter'));
  if Application.HasOption('b', 'basedir') then begin
@@ -1818,6 +1822,15 @@ begin
   lang:=config.GetValue('/Language','');;
   lang:=u_translation.translate(lang);
   SetLang;
+
+  HTMLHelpDatabase1:=THTMLHelpDatabase.Create(self);
+  HTMLHelpDatabase1.AutoRegister:=True;
+  HTMLBrowserHelpViewer1:=THTMLBrowserHelpViewer.Create(self);
+  HTMLBrowserHelpViewer1.BrowserParams := '%s';
+  HTMLBrowserHelpViewer1.AutoRegister:=True;
+  u_help.SetLang;
+  SetHelpDB(HTMLHelpDatabase1);
+  sethelp(self, hlpIndex);
 
   Top:=screenconfig.GetValue('/Window/Top',0);
   Left:=screenconfig.GetValue('/Window/Left',0);
@@ -10616,10 +10629,9 @@ begin
 end;
 
 procedure Tf_main.MenuPdfHelpClick(Sender: TObject);
-var fn: string;
 begin
-  fn:=ExpandFileNameUTF8(slash(Appdir)+slash('doc')+'index.html');
-  ExecuteFile(fn);
+  sethelp(self, hlpIndex);
+  ShowHelp;
 end;
 
 procedure Tf_main.MenuPlanetariumConnectClick(Sender: TObject);
