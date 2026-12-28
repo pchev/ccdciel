@@ -12,7 +12,7 @@ By default CCDciel use a database of 30’000 objects, if you need more
 faint objects you can install the Hyperleda database with more than 5
 million objects.
 
-![hyperleda.png](../media/hyperleda.png)
+![hyperleda.jpg](../media/hyperleda.jpg)
 
 Because of it’s size this database is not include with the program and
 you have to install it once.  

@@ -374,7 +374,7 @@ after meridian flip”.
 
 ### Guide image
 
-![internal_guider_popup1.png](../media/internal_guider_popup1.png)
+![internal_guider_popup1.jpg](../media/internal_guider_popup1.jpg)
 
 The guider image is displayed similar as the images from the main
 camera. It is possible to zoom, save, swipe and solve the guide image.

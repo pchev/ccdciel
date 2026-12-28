@@ -66,7 +66,7 @@ value is meaningless.
 This panel allow to display a zoomed image of the corner and center of
 the image to help to detect the aberration. This can be used to adjust a
 comma corrector, a tilt adapter, or to collimate a RC telescope.  
-![collimation3.png](../media/collimation3.png)
+![collimation3.jpg](../media/collimation3.jpg)
 
 Load an existing image for analysis and click the **Set** button or
 click the **Start** button to loop from the camera.  
