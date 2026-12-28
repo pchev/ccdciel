@@ -12,7 +12,7 @@ This tool let you connect or disconnect your equipment and monitor the
 status. It is a mandatory tool as the first thing to do after starting
 the program is to click the Connect button.
 
-The **Profile** button open the [Devices setup](../configuration/devices_setup) window to
+The **Profile** button open the [Devices setup](../configuration/devices_setup/) window to
 modify or select a profile.
 
 After all the devices are connected you can connect or disconnect an

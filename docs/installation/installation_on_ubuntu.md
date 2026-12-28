@@ -37,7 +37,7 @@ recommanded to install ccdciel-qt6, this automatically remove the old
 Qt5 package.
 
 See also the list of the [optional
-dependencies](external) to install to take full
+dependencies](external/) to install to take full
 advantage of the software.
 
 ### Specific instruction for DSLR

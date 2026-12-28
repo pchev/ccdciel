@@ -24,7 +24,7 @@ the following command:
 Open the dmg file and run the installer.
 
 See also the list of the [optional
-dependencies](external) to install to take full
+dependencies](external/) to install to take full
 advantage of the software.
 
 There is a security prompt when CCDciel attempt a network connection for

@@ -13,7 +13,7 @@ devices to use with the program.
 
 The first tab “Interface” let you select the profile you want to use.  
 ![devsetup1.png](../../media/devsetup1.png)
-All the devices and all the program [preferences](../preferences) will be
+All the devices and all the program [preferences](../preferences/) will be
 stored in this profile, allowing to have completely different settings
 for your different equipment or locations.
 

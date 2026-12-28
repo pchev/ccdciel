@@ -7,12 +7,12 @@ nav_order: 3
 # Tutorial 3. Global configuration
 
 You access the global configuration from the menu
-**Edit-\>[Preferences](../configuration/preferences)**.
+**Edit-\>[Preferences](../configuration/preferences/)**.
 
 All this options will be stored in the current profile.
 
 There are a number of options for every part of the program and many can
-be [examined later](../configuration/preferences).
+be [examined later](../configuration/preferences/).
 
 ![pref1.png](../media/pref1.png)
 

@@ -25,7 +25,7 @@ You can download the setup installer from the Sourceforge
 [download](http://sourceforge.net/projects/ccdciel/files/){:target="_blank"} link.
 
 See also the list of the [optional
-dependencies](external) to install to take full
+dependencies](external/) to install to take full
 advantage of the software.
 
 A very important point when using Windows astronomy software is to  

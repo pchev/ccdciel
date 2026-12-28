@@ -9,7 +9,7 @@ nav_order: 6
 Many function in CCDciel rely on plate solving so it is important this
 is correctly set.
 
-If not already done [install](../installation/external) a plate
+If not already done [install](../installation/external/) a plate
 solving software now.
 
 Because we want the solving time to be just a few seconds we must help

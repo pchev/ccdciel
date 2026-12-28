@@ -154,8 +154,8 @@ mode=nearest point”.
 ### My device do not work with CCDciel
 
 First read again the documentation from your device manufacturer and how
-to set the device [configuration](../configuration/devices_setup) and
-[preferences](../configuration/preferences) in CCDciel.  
+to set the device [configuration](../configuration/devices_setup/) and
+[preferences](../configuration/preferences/) in CCDciel.  
 Also be sure you installed the latest version for any required driver.
 
 Many devices issues are because of bad cable or insufficient USB power.

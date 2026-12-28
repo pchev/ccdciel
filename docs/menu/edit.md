@@ -8,8 +8,8 @@ nav_order: 2
 
 The **Edit** menu contain the configuration settings:
 
-- [Devices Setup](../configuration/devices_setup)
-- [Preferences](../configuration/preferences)
+- [Devices Setup](../configuration/devices_setup/)
+- [Preferences](../configuration/preferences/)
 - [Install script](../scripts/install_script)
 
 ------------------------------------------------------------------------

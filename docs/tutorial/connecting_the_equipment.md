@@ -9,7 +9,7 @@ nav_order: 2
 When you are a first time user, you have to select first the correct
 equipment drivers and set some settings.  
 The first time it is run the program will automatically open the
-**Edit-\>[devices setup](../configuration/devices_setup)** menu.
+**Edit-\>[devices setup](../configuration/devices_setup/)** menu.
 
 Create a new profile for your equipment.  
 All the devices and all the program options will be stored in this
@@ -45,7 +45,7 @@ Click okay and program will create a new default profile for your
 equipment. You could later create an additional profile with different
 settings, equipment or location.
 
-Next menu will show the [default options](../configuration/preferences). The first thing
+Next menu will show the [default options](../configuration/preferences/). The first thing
 to do is to set the capture folder to something like like in Linux to
 /home/username/capture which or for windows from the default C:\\ to
 something like C:\CCDciel
@@ -72,7 +72,7 @@ device connection problem have look to the [log](../toolbox/messages) for an err
 indication.
 
 Devices with a connection problem could be disabled temporary in
-**Edit-\>[devices setup](../configuration/devices_setup)** menu. As a bare minimum only
+**Edit-\>[devices setup](../configuration/devices_setup/)** menu. As a bare minimum only
 an imaging camera is required to operate.
 
 [Next tutorial \>\>](global_configuration)

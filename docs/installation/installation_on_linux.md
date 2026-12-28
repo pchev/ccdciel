@@ -27,7 +27,7 @@ cfitsio, cfitsio-utils, …
 The requirement are Qt5, LibQt5Pas or Qt6, LibQt6Pas and
 [libpasastro](https://github.com/pchev/libpasastro){:target="_blank"}.
 
-See also the list of [dependencies](external) to
+See also the list of [dependencies](external/) to
 install to take full advantage of the software.
 
 You can also compile the [source code](https://github.com/pchev/ccdciel){:target="_blank"}
