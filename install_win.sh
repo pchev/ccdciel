@@ -84,5 +84,4 @@ install -v -m 644 data/language/ccdciel_hints.fr.po   $destdir/data/language/ccd
 install -v -m 644 data/language/ccdciel_hints.it.po   $destdir/data/language/ccdciel_hints.it.po
 install -v -m 644 data/language/ccdciel_hints.lo.po   $destdir/data/language/ccdciel_hints.lo.po
 install -v -m 644 data/language/ccdciel_hints.ru.po   $destdir/data/language/ccdciel_hints.ru.po
-install -v -m 644 doc/doc_ccdciel_en.pdf    $destdir/doc/doc_ccdciel_en.pdf
-
+cp -a doc/doc-html/* $destdir/doc/

@@ -80,7 +80,7 @@ install -v -m 644 data/language/ccdciel_hints.es.po  $destdir/share/ccdciel/data
 install -v -m 644 data/language/ccdciel_hints.fr.po  $destdir/share/ccdciel/data/language/ccdciel_hints.fr.po
 install -v -m 644 data/language/ccdciel_hints.it.po  $destdir/share/ccdciel/data/language/ccdciel_hints.it.po
 install -v -m 644 data/language/ccdciel_hints.ru.po  $destdir/share/ccdciel/data/language/ccdciel_hints.ru.po
-install -v -m 644 doc/doc_ccdciel_en.pdf $destdir/share/ccdciel/doc/doc_ccdciel_en.pdf
+cp -a doc/doc-html/* $destdir/share/ccdciel/doc/
 install -v -m 644 system_integration/Linux/share/applications/net.ap_i.ccdciel.desktop $destdir/share/applications/net.ap_i.ccdciel.desktop
 install -v -m 644 system_integration/Linux/share/metainfo/net.ap_i.ccdciel.metainfo.xml $destdir/share/metainfo/net.ap_i.ccdciel.metainfo.xml
 install -v -m 644 system_integration/Linux/share/doc/ccdciel/changelog $destdir/share/doc/ccdciel/changelog
