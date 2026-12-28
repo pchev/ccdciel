@@ -18,6 +18,8 @@ component/vosamp/lib/
 component/xmlparser/lib/
 component/controltimer/lib
 component/downloaddialog/lib
+docs/Gemfile.lock
+docs/_site
 doc/doc/
 doc/wiki_doc/
 data/language/launchpad/download/
