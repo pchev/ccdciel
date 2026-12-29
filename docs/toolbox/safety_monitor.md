@@ -1,7 +1,7 @@
 ---
 title: Safety monitor tool
 parent: Toolbox
-nav_order: 10
+nav_order: 20
 ---
 
 # Safety monitor tool

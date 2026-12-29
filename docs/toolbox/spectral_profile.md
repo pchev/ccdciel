@@ -1,7 +1,7 @@
 ---
 title: Spectral Profile
 parent: Toolbox
-nav_order: 13
+nav_order: 25
 ---
 
 # Spectral Profile

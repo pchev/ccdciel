@@ -1,7 +1,7 @@
 ---
 title: Focus Tool
 parent: Toolbox
-nav_order: 12
+nav_order: 9
 ---
 
 # Focus Tool

@@ -1,7 +1,7 @@
 ---
 title: Rotator Tool
 parent: Toolbox
-nav_order: 18
+nav_order: 14
 ---
 
 # Rotator Tool

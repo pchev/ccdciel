@@ -1,7 +1,7 @@
 ---
 title: Planetarium Tool
 parent: Toolbox
-nav_order: 7
+nav_order: 22
 ---
 
 # Planetarium Tool

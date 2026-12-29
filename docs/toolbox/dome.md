@@ -1,7 +1,7 @@
 ---
 title: Dome Tool
 parent: Toolbox
-nav_order: 21
+nav_order: 15
 ---
 
 # Dome Tool

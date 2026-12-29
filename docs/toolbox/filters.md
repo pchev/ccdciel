@@ -1,7 +1,7 @@
 ---
 title: Filter Tool
 parent: Toolbox
-nav_order: 16
+nav_order: 12
 ---
 
 # Filter Tool

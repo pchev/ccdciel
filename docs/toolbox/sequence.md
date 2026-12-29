@@ -1,7 +1,7 @@
 ---
 title: Sequence Tool
 parent: Toolbox
-nav_order: 24
+nav_order: 6
 ---
 
 

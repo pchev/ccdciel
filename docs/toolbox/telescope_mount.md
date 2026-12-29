@@ -1,7 +1,7 @@
 ---
 title: Telescope Tool
 parent: Toolbox
-nav_order: 20
+nav_order: 7
 ---
 
 # Telescope Tool

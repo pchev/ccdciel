@@ -1,7 +1,7 @@
 ---
 title: Weather station tool
 parent: Toolbox
-nav_order: 9
+nav_order: 19
 ---
 
 # Weather station tool

@@ -1,7 +1,7 @@
 ---
 title: Video tool
 parent: Toolbox
-nav_order: 25
+nav_order: 29
 ---
 
 # Video tool

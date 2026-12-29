@@ -1,7 +1,7 @@
 ---
 title: Status bar
 parent: Toolbox
-nav_order: 29
+nav_order: 27
 ---
 
 # Status bar

@@ -1,7 +1,7 @@
 ---
 title: Finder camera
 parent: Toolbox
-nav_order: 6
+nav_order: 16
 ---
 
 # Finder camera
