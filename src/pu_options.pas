@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses u_utils, u_global, UScaleDPI, u_hints, u_translation, u_speech, u_ccdconfig,
+uses u_utils, u_global, UScaleDPI, u_hints, u_translation, u_speech, u_ccdconfig, u_help,
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, LCLType, math,
   StdCtrls, ExtCtrls, ComCtrls, Grids, EditBtn, CheckLst, Buttons, SpinEx, enhedits, Types;
 
@@ -840,6 +840,7 @@ type
     procedure MinutesPastMeridianMinChange(Sender: TObject);
     procedure ObservatoryDBChange(Sender: TObject);
     procedure OnlineSearchDefaultClick(Sender: TObject);
+    procedure PageControl1Change(Sender: TObject);
     procedure PageControl1Changing(Sender: TObject; var AllowChange: Boolean);
     procedure PanelLeftMouseWheel(Sender: TObject; Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint; var Handled: Boolean);
     procedure PixelSizeFromCameraChange(Sender: TObject);
@@ -935,6 +936,7 @@ begin
   {$endif}
   ScaleDPI(Self);
   Setlang;
+  sethelp(self, hlpConf);
   Lockchange:=false;
   LockTemp:=false;
   FilterList.RowCount:=MaxFilter;
@@ -1757,6 +1759,32 @@ begin
   OnlineSearch.ItemIndex:=0;
 end;
 
+procedure Tf_option.PageControl1Change(Sender: TObject);
+begin
+  case PageControl1.ActivePageIndex of
+    0  : sethelp(self, hlpConf0);
+    1  : sethelp(self, hlpConf1);
+    2  : sethelp(self, hlpConf2);
+    3  : sethelp(self, hlpConf3);
+    4  : sethelp(self, hlpConf4);
+    5  : sethelp(self, hlpConf5);
+    6  : sethelp(self, hlpConf6);
+    7  : sethelp(self, hlpConf7);
+    8  : sethelp(self, hlpConf8);
+    9  : sethelp(self, hlpConf9);
+    10 : sethelp(self, hlpConf10);
+    11 : sethelp(self, hlpConf11);
+    12 : sethelp(self, hlpConf12);
+    13 : sethelp(self, hlpConf13);
+    14 : sethelp(self, hlpConf14);
+    15 : sethelp(self, hlpConf15);
+    16 : sethelp(self, hlpConf16);
+    17 : sethelp(self, hlpConf17);
+    18 : sethelp(self, hlpConf18);
+    19 : sethelp(self, hlpConf19);
+  end;
+end;
+
 procedure Tf_option.ObservatoryDBDeleteClick(Sender: TObject);
 var obsdb: TCCDconfig;
     obskey,v1,v2,v3,v4,v5,v6,v7,v8: string;
@@ -2500,7 +2528,7 @@ end;
 
 procedure Tf_option.ButtonHelpClick(Sender: TObject);
 begin
-  if Assigned(FShowHelp) then FShowHelp(self);
+  ShowHelp;
 end;
 
 function Tf_option.GetResolver: integer;

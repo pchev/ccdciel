@@ -96,11 +96,12 @@ object f_option: Tf_option
       Width = 559
       ActivePage = PagePref
       MultiLine = True
-      Options = [nboMultiLine]
+      Options = [nboMultiLine, nboDoChangeOnSetIndex]
       ParentFont = False
       ShowTabs = False
       TabIndex = 0
       TabOrder = 1
+      OnChange = PageControl1Change
       OnChanging = PageControl1Changing
       object PagePref: TTabSheet
         Caption = 'Preferences'
