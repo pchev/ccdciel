@@ -50,7 +50,7 @@ and reliably with your images.
   if it is not installed at a standard location. Let this field blank to
   use the default system search path.
 - On Windows only, you need to specify the Cygwin path to where
-  astrometry.net is installed, for example C:\cygwin. See the
+  astrometry.net is installed, for example C:\\cygwin. See the
   [installation instruction](../../installation/external/astrometry.net) for more details.
 - You can setup astrometry.net as the fallback option if the primary
   configured solver fail. This let you use a faster software like ASTAP

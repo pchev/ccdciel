@@ -45,7 +45,7 @@ To make Python to find this function in external script you must specify
 the environment variable PYTHONPATH, this is not necessary when running
 the script from CCDciel:
 
-    set PYTHONPATH=C:\Program Files\CCDciel\scripts
+    set PYTHONPATH=C:\\Program Files\\CCDciel\\scripts
     export PYTHONPATH=/usr/share/ccdciel/scripts
 
 Use the standard Python functions ( argv, getopt, argparse) to retrieve

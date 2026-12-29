@@ -18,7 +18,7 @@ For plate solving you have to install both the program and the “G17 star
 database”.
 
 Then configure the [program path](../../configuration/preferences/astrometry) in CCDciel.
-For windows this is typical c:\Program Files\astap . For Linux this is
+For windows this is typical c:\\Program Files\\astap . For Linux this is
 typical /opt/astap . For MacOS use
 /Applications/astap.app/Contents/MacOS .
 

@@ -73,7 +73,7 @@ executable.
 Select the menu Run / Run Parameters  
 In the field “Working directory” type the following depending on the
 system:  
-- Windows : C:\Program Files\CCDciel  
+- Windows : C:\\Program Files\\CCDciel  
 - Mac: /Applications/CCDciel  
 - Linux: /usr/bin  
 Then select the menu Run / Run

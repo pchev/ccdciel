@@ -177,7 +177,7 @@ to review your files and make some selection before to go further.
 But if you want it is possible to continue with alignment and stacking.
 For that you need to modify the file *template_light.ssf* located in the
 CCDciel program directory in scripts/siril.  
-On Windows this is “Program Files\ccdciel\scripts\siril”, on Linux this
+On Windows this is “Program Files\\ccdciel\\scripts\\siril”, on Linux this
 is “/usr/share/ccdciel/scripts/siril”  
 In the file remove the \# in front of the command “register” and
 “stack”. If you use a OSC or DSLR camera you also need to add the

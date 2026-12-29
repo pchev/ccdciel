@@ -79,13 +79,13 @@ At the time of writing all these application use the same 2010 version
 0.38 of Astrometry.net.
 
 - [ANSVR](https://adgsoftware.com/ansvr/), set Cygwin path to
-  C:\Users\\your user name\]\AppData\Local\cygwin_ansvr  
+  C:\\Users\\\[your user name\]\\AppData\\Local\\cygwin_ansvr  
   Install up to step 10 as indicated in the web based instruction.
 - [Astrotortilla](https://sourceforge.net/projects/astrotortilla/), set
-  Cygwin path to C:\cygwin
+  Cygwin path to C:\\cygwin
 - [All sky plate
   solver](http://www.astrogb.com/astrogb/All_Sky_Plate_Solver.html), set
-  Cygwin path to C:\Users\\your user name\]\AppData\Local\Astrometry
+  Cygwin path to C:\\Users\\\[your user name\]\\AppData\\Local\\Astrometry
 - [Windows subsystem for Linux](windows_subsystem_for_linux), let you
   use a more recent version of astrometry.net but it require you install
   the 64 bits version of CCdciel.

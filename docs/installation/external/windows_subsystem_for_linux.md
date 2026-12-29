@@ -50,7 +50,7 @@ the Windows system by editing the configuration file:
     sudo nano /etc/astrometry.cfg
 
 For example to use the index installed by Astrotortilla in
-C:\cygwin\usr\share\astrometry\data add a row:
+C:\\cygwin\\usr\\share\\astrometry\\data add a row:
 
     add_path /mnt/c/cygwin/usr/share/astrometry/data
 

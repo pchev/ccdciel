@@ -41,7 +41,7 @@ standard deviation equals about 0.4 pixels standard deviation at a 2.5
 “/px scale.
 
 A guide log CCDciel_GuideLog_YY-MM-DD_HHMMSS.txt in “PHD2” format is
-written to the log directory (Windows: %LocalAppData%\ccdciel\log) and
+written to the log directory (Windows: %LocalAppData%\\ccdciel\\log) and
 can be analyzed in existing log viewers. To allow open and view CCDCiel
 guide logs you have then enter \*.txt search pattern in the log viewer
 file&open menu.

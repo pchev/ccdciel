@@ -48,7 +48,7 @@ settings, equipment or location.
 Next menu will show the [default options](../configuration/preferences/). The first thing
 to do is to set the capture folder to something like like in Linux to
 /home/username/capture which or for windows from the default C:\\ to
-something like C:\CCDciel
+something like C:\\CCDciel
 
 When ready click the OK button.
 

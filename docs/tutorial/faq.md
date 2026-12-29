@@ -106,7 +106,7 @@ If you want to run it from CCDciel create an [internal
 script](../scripts/ccdscript) with the following content:
 
     begin
-      run('C:\Windows\System32\cscript.exe C:\Users\username\Documents\scripts\setpark.js');
+      run('C:\\Windows\\System32\\cscript.exe C:\\Users\\username\\Documents\\scripts\\setpark.js');
     end.
 
 ### The telescope do not slew at the coordinates I asked

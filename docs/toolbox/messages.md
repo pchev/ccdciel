@@ -25,7 +25,7 @@ Linux:
 /home/\[your user name\]/.config/ccdciel/Log
 
 Windows:  
-C:\Users\\your user name\]\AppData\Local\ccdciel\log
+C:\\Users\\\[your user name\]\\AppData\\Local\\ccdciel\\log
 
 Note that above folders are typically hidden.
 
