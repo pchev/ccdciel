@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  u_translation, u_global, math, Classes, SysUtils, Forms, Controls, Graphics,
+uses  u_translation, u_global, math, Classes, SysUtils, Forms, Controls, Graphics, u_help,
   Dialogs, StdCtrls, SpinEx, ExtCtrls, Menus;
 
 type
@@ -100,6 +100,7 @@ end;
 procedure Tf_autoexposurestep.FormCreate(Sender: TObject);
 begin
   SetLang;
+  sethelp(self, hlpToolboxSeq);
   lockref:=false;
 end;
 

@@ -26,7 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses u_global, u_translation, u_utils, cu_camera, cu_fits, math, cu_waitthread,
+uses u_global, u_translation, u_utils, cu_camera, cu_fits, math, cu_waitthread, u_help,
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Spin, StdCtrls, ComCtrls;
 
 type
@@ -90,6 +90,7 @@ begin
   Frunning:=false;
   sq2:=sqrt(2);
   SetLang;
+  sethelp(self, hlpToolsDark);
 end;
 
 procedure Tf_dark.SetLang;

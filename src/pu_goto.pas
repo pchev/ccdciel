@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses cu_planetarium, u_utils, u_global, cu_fits, UScaleDPI, u_translation, u_annotation, LCLType, pu_compute,
+uses cu_planetarium, u_utils, u_global, cu_fits, UScaleDPI, u_translation, u_annotation, LCLType, pu_compute, u_help,
   cu_onlinesearch, Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls;
 
 type
@@ -95,6 +95,7 @@ procedure Tf_goto.FormCreate(Sender: TObject);
 begin
   ScaleDPI(Self);
   SetLang;
+  sethelp(self, hlpToolboxTel);
 end;
 
 procedure Tf_goto.SetLang;

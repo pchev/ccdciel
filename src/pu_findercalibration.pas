@@ -4,7 +4,7 @@ unit pu_findercalibration;
 
 interface
 
-uses u_utils, u_global, u_annotation, UScaleDPI, u_translation, Clipbrd, cu_astrometry, fu_preview,
+uses u_utils, u_global, u_annotation, UScaleDPI, u_translation, Clipbrd, cu_astrometry, fu_preview, u_help,
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls;
 
 type
@@ -55,6 +55,7 @@ procedure Tf_findercalibration.FormCreate(Sender: TObject);
 begin
   ScaleDPI(Self);
   SetLang;
+  sethelp(self, hlpToolboxFinder);
 end;
 
 procedure Tf_findercalibration.SetLang;
