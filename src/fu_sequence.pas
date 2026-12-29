@@ -26,7 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 interface
 
 uses
-  pu_edittargets, u_ccdconfig, u_global, u_utils, UScaleDPI, u_speech, cu_switch, fu_finder,
+  pu_edittargets, u_ccdconfig, u_global, u_utils, UScaleDPI, u_speech, cu_switch, fu_finder, u_help,
   fu_capture, fu_preview, fu_filterwheel, fu_internalguider, u_hints, u_translation, math,
   cu_mount, cu_camera, cu_autoguider, cu_astrometry, cu_rotator, pu_viewtext, pu_autoexposurestep,
   cu_targets, cu_plan, cu_planetarium, pu_pause, fu_safety, fu_weather, cu_dome,
@@ -1058,6 +1058,7 @@ var f: Tf_viewtext;
 begin
   Targets.CheckStatus;
   f:=Tf_viewtext.Create(self);
+  sethelp(f, hlpToolboxSeq);
   f.Caption:=rsStatus2;
   f.Memo1.Text:=rsSequence+blank+Targets.TargetName+crlf+crlf+targets.DoneStatus;
   FormPos(f,mouse.CursorPos.X,mouse.CursorPos.Y);

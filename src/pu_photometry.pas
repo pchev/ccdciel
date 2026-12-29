@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  u_translation, u_global, UScaleDPI,
+uses  u_translation, u_global, UScaleDPI, u_help,
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, SpinEx, ExtCtrls;
 
 type
@@ -69,6 +69,7 @@ procedure Tf_photometry.FormCreate(Sender: TObject);
 begin
    ScaleDPI(Self);
    SetLang;
+   sethelp(self, hlpToolsPhot);
    Fmag:=NullCoord;
    hfd:=-1;
 end;

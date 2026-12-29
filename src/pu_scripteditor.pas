@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 interface
 
 uses  Classes, SysUtils, FileUtil, SynEdit, UScaleDPI, u_translation, u_global, u_utils, pu_scriptengine,
-  Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
+  Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, u_help,
   Menus, ActnList, StdActns, Buttons, ComCtrls,
   SynEditTypes, SynHighlighterPython;
 
@@ -113,6 +113,7 @@ begin
     SynEdit1.Font.Style:=[];
   ScaleDPI(Self);
   SetLang;
+  sethelp(self, hlpScriptsRef);
   FActiveScript:=-1;
 end;
 

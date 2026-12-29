@@ -4845,6 +4845,7 @@ begin
    f:=Tf_viewtext.Create(self);
    f.FormStyle:=fsStayOnTop;
    f.Caption:=rsFITSHeader;
+   sethelp(f, hlpToolsHdr);
    f.Memo1.Lines:=fits.FlatFrame.Header.Rows;
    FormPos(f,mouse.CursorPos.X,mouse.CursorPos.Y);
    f.Show;
@@ -7476,6 +7477,7 @@ begin
      f.Width:=DoScaleX(250);
      f.Height:=DoScaleY(350);
      f.Caption:=rsWeatherStati;
+     sethelp(f, hlpToolboxWea);
      f.Memo1.Text:=DateTimeToStr(now)+weather.WeatherDetail;
      FormPos(f,mouse.CursorPos.X,mouse.CursorPos.Y);
      f.Show;
@@ -9078,6 +9080,7 @@ begin
  if fits.HeaderInfo.valid then begin
    f:=Tf_viewtext.Create(self);
    f.Caption:=rsFITSHeader;
+   sethelp(f, hlpToolsHdr);
    for i:=0 to fits.Header.Rows.Count-1 do begin
       f.Memo1.Lines.Add(fits.Header.Rows[i]);
       if trim(fits.Header.Rows[i])='END' then
@@ -9099,6 +9102,7 @@ begin
    f.Height:=DoScaleY(350);
    f.Caption:=rsImageStatist;
    f.FormStyle:=fsStayOnTop;
+   sethelp(f, hlpToolsStat);
    f.ActionButton.Caption:='  '+rsSelectArea+'  ';
    f.ActionButton.OnClick:=@newstat;
    f.ActionButton.Visible:=true;
@@ -13556,6 +13560,7 @@ begin
    f:=Tf_viewtext.Create(self);
    f.FormStyle:=fsStayOnTop;
    f.Caption:=rsFITSHeader;
+   sethelp(f, hlpToolsHdr);
    f.Memo1.Lines:=fits.DarkFrame.Header.Rows;
    FormPos(f,mouse.CursorPos.X,mouse.CursorPos.Y);
    f.Show;
@@ -14951,6 +14956,7 @@ begin
   if FileExistsUTF8(logf) then begin
     f:=Tf_viewtext.Create(self);
     f.Caption:=rsAstrometryRe;
+    sethelp(f, hlpIndex);
     f.Memo1.Clear;
     f.Memo1.Lines.LoadFromFile(logf);
     FormPos(f,mouse.CursorPos.X,mouse.CursorPos.Y);
@@ -16433,6 +16439,7 @@ begin
    f.Width:=DoScaleX(700);
    f.Height:=DoScaleY(400);
    f.Caption:='Star list';
+   sethelp(f, hlpIndex);
    f.Memo1.Clear;
    f.Memo1.Lines.Add(Format('%5s %10s %10s %10s %10s %6s %6s %10s ',['num','x','y','hfd','fwhm','max','bg','snr']));
    for i:=0 to Length(fits.StarList)-1 do
@@ -18226,6 +18233,7 @@ begin
    f:=Tf_viewtext.Create(self);
    f.FormStyle:=fsStayOnTop;
    f.Caption:=rsFITSHeader;
+   sethelp(f, hlpToolsHdr);
    f.Memo1.Lines:=guidefits.DarkFrame.Header.Rows;
    FormPos(f,mouse.CursorPos.X,mouse.CursorPos.Y);
    f.Show;
@@ -19073,6 +19081,7 @@ begin
    f:=Tf_viewtext.Create(self);
    f.FormStyle:=fsStayOnTop;
    f.Caption:=rsFITSHeader;
+   sethelp(f, hlpToolsHdr);
    f.Memo1.Lines:=guidefits.Header.Rows;
    FormPos(f,mouse.CursorPos.X,mouse.CursorPos.Y);
    f.Show;
@@ -19088,6 +19097,7 @@ begin
    f.Width:=DoScaleX(250);
    f.Height:=DoScaleY(250);
    f.Caption:=rsImageStatist;
+   sethelp(f, hlpToolsStat);
    f.Memo1.Text:=guidefits.GetStatistics;
    FormPos(f,mouse.CursorPos.X,mouse.CursorPos.Y);
    f.Show;
@@ -19247,9 +19257,9 @@ begin
 
   {$ifdef lclgtk2}
   // inverted button with GTK2
-   n:=QuestionDlg (rsConeTest, rsConeInstructions, mtCustom,[23,rsCancel,'IsCancel',   22, rsConeMeasureWestEast, 21,rsConeMeasureEastWest],'');
+   n:=QuestionDlg (rsConeTest, rsConeInstructions, mtCustom,[23,rsCancel,'IsCancel',   22, rsConeMeasureWestEast, 21,rsConeMeasureEastWest],'hlpToolsCone');
  {$else}
-   n:=QuestionDlg (rsConeTest, rsConeInstructions, mtCustom,[21,rsConeMeasureEastWest, 22, rsConeMeasureWestEast, 23,rsCancel,'IsCancel'],'');
+   n:=QuestionDlg (rsConeTest, rsConeInstructions, mtCustom,[21,rsConeMeasureEastWest, 22, rsConeMeasureWestEast, 23,rsCancel,'IsCancel'],'hlpToolsCone');
  {$endif}
 
   ncam:=0;
@@ -19484,6 +19494,7 @@ begin
    f:=Tf_viewtext.Create(self);
    f.FormStyle:=fsStayOnTop;
    f.Caption:=rsFITSHeader;
+   sethelp(f, hlpToolsHdr);
    f.Memo1.Lines:=finderfits.DarkFrame.Header.Rows;
    FormPos(f,mouse.CursorPos.X,mouse.CursorPos.Y);
    f.Show;
@@ -20231,6 +20242,7 @@ begin
    f:=Tf_viewtext.Create(self);
    f.FormStyle:=fsStayOnTop;
    f.Caption:=rsFITSHeader;
+   sethelp(f, hlpToolsHdr);
    f.Memo1.Lines:=finderfits.Header.Rows;
    FormPos(f,mouse.CursorPos.X,mouse.CursorPos.Y);
    f.Show;
@@ -20247,6 +20259,7 @@ begin
    f.Width:=DoScaleX(250);
    f.Height:=DoScaleY(250);
    f.Caption:=rsImageStatist;
+   sethelp(f, hlpToolsStat);
    f.Memo1.Text:=finderfits.GetStatistics;
    FormPos(f,mouse.CursorPos.X,mouse.CursorPos.Y);
    f.Show;

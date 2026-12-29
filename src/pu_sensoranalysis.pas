@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses u_translation, u_global, cu_fits, cu_camera, UScaleDPI, Math, u_utils,
+uses u_translation, u_global, cu_fits, cu_camera, UScaleDPI, Math, u_utils, u_help,
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls,
   ExtCtrls, ComCtrls, SpinEx, Grids, TAGraph, TASeries, TARadialSeries;
 
@@ -290,6 +290,7 @@ end;
 procedure Tf_sensoranalysis.FormCreate(Sender: TObject);
 begin
   ScaleDPI(Self);
+  sethelp(self, hlpToolsSens);
   gain:=DefaultGain;
   Chart1LineSeries1.SeriesColor:=colorBlue;
   Chart1LineSeries1.LinePen.Color:=colorBlue;

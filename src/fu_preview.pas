@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses u_global, Graphics, UScaleDPI, cu_camera, u_translation, u_hints,
+uses u_global, Graphics, UScaleDPI, cu_camera, u_translation, u_hints, u_help,
   Classes, SysUtils, FileUtil, Forms, Controls, ExtCtrls, StdCtrls, SpinEx, Menus;
 
 type
@@ -125,6 +125,7 @@ begin
  Frunning:=false;
  SetLang;
  led.Canvas.AntialiasingMode:=amOn;
+  sethelp(self, hlpToolboxPrev);
 end;
 
 destructor  Tf_preview.Destroy;

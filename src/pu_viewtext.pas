@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  UScaleDPI, u_translation, StrUtils, LazUTF8, LCLType,
+uses  UScaleDPI, u_translation, StrUtils, LazUTF8, LCLType, u_help,
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons;
 
 type
@@ -70,6 +70,7 @@ begin
   Memo1.Font.Name:='Monospace';
   {$endif}
   ScaleDPI(Self);
+  sethelp(self, hlpIndex);
   btnClose.Caption:=rsClose;
   btnSearch.Caption:=rsSearch;
   searchpos:=1;

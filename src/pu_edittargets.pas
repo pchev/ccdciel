@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses pu_planetariuminfo, u_global, u_utils, u_ccdconfig, pu_scripteditor, u_annotation, pu_keyboard, pu_newscript, pu_onlineinfo,
+uses pu_planetariuminfo, u_global, u_utils, u_ccdconfig, pu_scripteditor, u_annotation, pu_keyboard, pu_newscript, pu_onlineinfo,  u_help,
   pu_scriptengine, cu_astrometry, u_hints, u_translation, pu_selectscript, Classes, math, cu_targets, pu_viewtext, cu_switch, pu_autoexposurestep,
   SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, StdCtrls, UScaleDPI, cu_plan, LCLType, csvdocument, pu_csvoption,
   LazUTF8, maskedit, Grids, ExtCtrls, ComCtrls, SpinEx, Buttons, Menus, CheckLst, Types;
@@ -1445,8 +1445,8 @@ begin
   tt:=T_Targets.Create(f);
   GetTargets(tt,s1,s2);
   tt.CheckStatus;
-  f:=Tf_viewtext.Create(self);
   f.Caption:=rsStatus2;
+  sethelp(f, hlpToolboxSeq);
   f.Memo1.Text:=rsSequence+blank+tt.TargetName+crlf+crlf+tt.DoneStatus;
   FormPos(f,mouse.CursorPos.X,mouse.CursorPos.Y);
   f.ShowModal;

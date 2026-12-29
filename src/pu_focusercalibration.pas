@@ -37,7 +37,7 @@ The principle of focuser calibration is the following:
 interface
 
 uses u_global, cu_focuser, cu_camera, cu_waitthread, u_translation, u_utils,
-  Classes, SysUtils, FileUtil, UScaleDPI, math,
+  Classes, SysUtils, FileUtil, UScaleDPI, math, u_help,
   TASources, TAGraph, TASeries, Forms, Controls, Graphics, Dialogs, ExtCtrls,
   StdCtrls, ValEdit, Spin, SpinEx, TACustomSeries;
 
@@ -127,6 +127,7 @@ procedure Tf_focusercalibration.FormCreate(Sender: TObject);
 begin
   ScaleDPI(Self);
   SetLang;
+  sethelp(self, hlpToolsFCal);
 end;
 
 procedure Tf_focusercalibration.SetLang;

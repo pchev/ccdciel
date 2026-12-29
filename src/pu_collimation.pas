@@ -24,7 +24,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  u_translation, u_global, UScaleDPI,
+uses  u_translation, u_global, UScaleDPI, u_help,
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, SpinEx, ComCtrls;
 
 type
@@ -112,6 +112,7 @@ procedure Tf_collimation.FormCreate(Sender: TObject);
 begin
   ScaleDPI(Self);
   SetLang;
+  sethelp(self, hlpToolsCol);
 end;
 
 procedure Tf_collimation.SetLang;

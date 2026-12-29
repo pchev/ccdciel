@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses UScaleDPI, u_translation, u_hints, u_global,
+uses UScaleDPI, u_translation, u_hints, u_global, u_help,
   Classes, SysUtils, FileUtil, Forms, Graphics, Controls, StdCtrls, ExtCtrls, Menus;
 
 type
@@ -100,6 +100,7 @@ begin
  SetLang;
  SelectedDevice:=0;
  led.Canvas.AntialiasingMode:=amOn;
+ sethelp(self, hlpToolboxCon);
 end;
 
 destructor  Tf_devicesconnection.Destroy;

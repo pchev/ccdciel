@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses u_translation, u_utils, u_global, fu_preview, pu_goto, cu_fits, fu_finder,
+uses u_translation, u_utils, u_global, fu_preview, pu_goto, cu_fits, fu_finder, u_help,
   cu_astrometry, cu_mount, cu_wheel, cu_camera, fu_visu, UScaleDPI, math,
   LazSysUtils, Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls,
   ExtCtrls, ComCtrls, ActnList, SpinEx;
@@ -143,6 +143,7 @@ procedure Tf_polaralign2.FormCreate(Sender: TObject);
 begin
   ScaleDPI(Self);
   SetLang;
+  sethelp(self, hlpToolsPol2);
   Fdelay:=0;
 end;
 

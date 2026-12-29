@@ -4,7 +4,7 @@ unit pu_newscript;
 
 interface
 
-uses  u_translation, pu_downloadscript, UScaleDPI,
+uses  u_translation, pu_downloadscript, UScaleDPI, u_help,
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls;
 
 type
@@ -53,6 +53,7 @@ procedure Tf_newscript.FormCreate(Sender: TObject);
 begin
  ScaleDPI(Self);
  SetLang;
+ sethelp(self, hlpScripts);
 end;
 
 procedure Tf_newscript.FormShow(Sender: TObject);

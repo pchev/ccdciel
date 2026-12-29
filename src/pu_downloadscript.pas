@@ -4,7 +4,7 @@ unit pu_downloadscript;
 
 interface
 
-uses u_global, u_utils, u_translation, zipper, FileUtil, LazFileUtils,
+uses u_global, u_utils, u_translation, zipper, FileUtil, LazFileUtils,  u_help,
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Grids, StdCtrls, ExtCtrls, downloaddialog;
 
 type
@@ -48,6 +48,7 @@ procedure Tf_downloadscript.FormCreate(Sender: TObject);
 begin
   SetLang;
   FDownloadNow:=true;
+  sethelp(self, hlpScriptsInst);
 end;
 
 procedure Tf_downloadscript.SetLang;
