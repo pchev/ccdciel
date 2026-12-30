@@ -2,8 +2,7 @@
 title: CCDciel
 nav_order: 0
 ---
-### CCDciel is a free image capture software intended for the amateur astronomer.
-
+# CCDciel is a free image capture software intended for the amateur astronomer.
 
 CCDciel has all [functionality](features) required for advanced imaging
 of celestial objects including sequences for fully automated unattended
