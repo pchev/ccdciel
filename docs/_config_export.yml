@@ -19,13 +19,12 @@
 # in the templates via {{ site.myvariable }}.
 
 title: CCDciel documentation
-email: your-email@example.com
-description: Test documentation
-logo: "ccdciel.png"
+email: pch@ap-i.net
+description: CCDciel documentation
+logo: "ccdciel_title.png"
 favicon_ico: "favicon.ico"
 
 remote_theme: just-the-docs/just-the-docs
-enable_dark_mode_toggle: false
 
 search_enabled: false
 search_tokenizer_separator: /[\s/]+/
@@ -34,4 +33,10 @@ back_to_top: true
 back_to_top_text: "Back to top"
 color_scheme: "dark"
 
+aux_links:
+  "Source code on GitHub":
+    - "//github.com/pchev/ccdciel"
+aux_links_new_tab: true
+
+footer_content: "Copyright &copy; 2015-2027 Patrick Chevalley. Distributed with a <a href=\"https://github.com/pchev/ccdciel/blob/master/LICENSE\">GPLv3 license.</a>"
 

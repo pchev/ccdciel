@@ -23,14 +23,13 @@ url: https://pchev.github.io  # the base hostname and protocol for your site, e.
 baseurl: /      # place folder name if the site is served in a subfolder
 
 title: CCDciel documentation
-email: your-email@example.com
-description: Test documentation
-logo: "ccdciel.png"
+email: pch@ap-i.net
+description: CCDciel documentation
+logo: "ccdciel_title.png"
 favicon_ico: "favicon.ico"
 
 
 remote_theme: just-the-docs/just-the-docs
-enable_dark_mode_toggle: true
 
 search_enabled: true
 search_tokenizer_separator: /[\s/]+/
@@ -39,4 +38,16 @@ back_to_top: true
 back_to_top_text: "Back to top"
 color_scheme: "dark"
 
+aux_links:
+  "Source code on GitHub":
+    - "//github.com/pchev/ccdciel"
+aux_links_new_tab: true
+
+footer_content: "Copyright &copy; 2015-2027 Patrick Chevalley. Distributed with a <a href=\"https://github.com/pchev/ccdciel/blob/master/LICENSE\">GPLv3 license.</a>"
+gh_edit_link: true
+gh_edit_link_text: "Edit this page on GitHub."
+gh_edit_repository: "https://github.com/pchev/ccdciel"
+gh_edit_branch: "master"
+gh_edit_source: docs
+gh_edit_view_mode: "tree"
 
