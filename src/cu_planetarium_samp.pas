@@ -112,7 +112,7 @@ begin
   SampClient.appname:='ccdciel';
   SampClient.appdesc:='CCDciel image capture software';
   SampClient.appicon:='https://a.fsdn.com/allura/p/ccdciel/icon';
-  SampClient.appdoc:='https://sourceforge.net/projects/ccdciel/';
+  SampClient.appdoc:='https://github.com/pchev/ccdciel';
   SampClient.onClientChange:=@ClientChange;
   SampClient.onDisconnect:=@ClientDisconnected;
   SampClient.oncoordpointAtsky:=@coordpointAtsky;
