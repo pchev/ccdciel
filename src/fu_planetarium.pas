@@ -25,8 +25,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  UScaleDPI,  u_translation, u_hints, u_global,
-  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, StdCtrls, ExtCtrls;
+uses  UScaleDPI,  u_translation, u_hints, u_global, u_help,
+  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, StdCtrls, ExtCtrls, Buttons;
 
 type
 
@@ -34,6 +34,7 @@ type
 
   Tf_planetarium = class(TFrame)
     BtnConnect: TButton;
+    btnHelp: TSpeedButton;
     Panel1: TPanel;
     led: TShape;
     Panel2: TPanel;
@@ -42,6 +43,7 @@ type
     Status: TEdit;
     Title: TLabel;
     procedure BtnConnectClick(Sender: TObject);
+    procedure btnHelpClick(Sender: TObject);
   private
     { private declarations }
     FonConnect: TNotifyEvent;
@@ -69,6 +71,7 @@ begin
  {$endif}
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxPla);
  led.Canvas.AntialiasingMode:=amOn;
 end;
 
@@ -94,6 +97,11 @@ end;
 procedure Tf_planetarium.BtnConnectClick(Sender: TObject);
 begin
    if Assigned(FonConnect) then FonConnect(self);
+end;
+
+procedure Tf_planetarium.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 end.

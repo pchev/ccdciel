@@ -26,7 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 interface
 
 uses  UScaleDPI, u_global, u_utils, Graphics, Dialogs, u_translation, cu_camera, indiapi,
-      fu_visu, cu_astrometry, pu_findercalibration, math, LCLIntf, cu_waitthread,
+      fu_visu, cu_astrometry, pu_findercalibration, math, LCLIntf, cu_waitthread, u_help,
   Classes, SysUtils, FileUtil, Forms, Controls, StdCtrls, ExtCtrls, ComCtrls, SpinEx, Buttons, Menus, EditBtn;
 
 type
@@ -35,6 +35,7 @@ type
 
   Tf_finder = class(TFrame)
     Binning: TSpinEditEx;
+    btnHelp: TSpeedButton;
     BtnPreviewLoop: TButton;
     Button1: TButton;
     ButtonCalibrate: TButton;
@@ -84,6 +85,7 @@ type
     ClearMsgTimer: TTimer;
     Title: TLabel;
     procedure BinningChange(Sender: TObject);
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnPreviewLoopClick(Sender: TObject);
     procedure Button1Click(Sender: TObject);
     procedure ButtonCalibrateClick(Sender: TObject);
@@ -166,6 +168,7 @@ begin
  inherited Create(aOwner);
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxFinder);
  visu:=Tf_visu.Create(self);
  visu.BtnFlipHorz.Visible:=false;
  visu.BtnFlipVert.Visible:=false;
@@ -514,6 +517,11 @@ begin
     wait(1);
     StartLoop;
   end;
+end;
+
+procedure Tf_finder.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_finder.cbSoftBinningChange(Sender: TObject);

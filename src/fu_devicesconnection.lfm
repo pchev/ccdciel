@@ -6,6 +6,7 @@ object f_devicesconnection: Tf_devicesconnection
   AutoSize = True
   ClientHeight = 143
   ClientWidth = 247
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -7
@@ -41,14 +42,14 @@ object f_devicesconnection: Tf_devicesconnection
     ParentFont = False
     TabOrder = 0
     object Panel2: TPanel
-      Left = 0
+      Left = 1
       Height = 27
-      Top = 0
-      Width = 247
+      Top = 1
+      Width = 245
       BevelOuter = bvNone
       BorderWidth = 2
       ClientHeight = 27
-      ClientWidth = 247
+      ClientWidth = 245
       ParentFont = False
       TabOrder = 0
       object ProfileLabel: TLabel
@@ -71,19 +72,19 @@ object f_devicesconnection: Tf_devicesconnection
         Top = 0
         Width = 109
         Caption = 'Profile'
-        OnClick = BtnProfileClick
         TabOrder = 0
+        OnClick = BtnProfileClick
       end
     end
     object Panel3: TPanel
-      Left = 0
+      Left = 1
       Height = 27
-      Top = 27
-      Width = 247
+      Top = 28
+      Width = 245
       BevelOuter = bvNone
       BorderWidth = 2
       ClientHeight = 27
-      ClientWidth = 247
+      ClientWidth = 245
       ParentFont = False
       TabOrder = 1
       object BtnConnect: TButton
@@ -93,9 +94,9 @@ object f_devicesconnection: Tf_devicesconnection
         Top = 0
         Width = 109
         Caption = 'Connect'
-        OnClick = BtnConnectClick
         ParentFont = False
         TabOrder = 0
+        OnClick = BtnConnectClick
       end
       object led: TShape
         Left = 164
@@ -107,10 +108,10 @@ object f_devicesconnection: Tf_devicesconnection
       end
     end
     object PanelDev: TPanel
-      Left = 0
+      Left = 1
       Height = 66
-      Top = 54
-      Width = 247
+      Top = 55
+      Width = 245
       BevelOuter = bvNone
       ChildSizing.LeftRightSpacing = 8
       ChildSizing.TopBottomSpacing = 2
@@ -119,7 +120,7 @@ object f_devicesconnection: Tf_devicesconnection
       ChildSizing.Layout = cclLeftToRightThenTopToBottom
       ChildSizing.ControlsPerLine = 6
       ClientHeight = 66
-      ClientWidth = 247
+      ClientWidth = 245
       ParentFont = False
       TabOrder = 2
       Visible = False
@@ -280,6 +281,23 @@ object f_devicesconnection: Tf_devicesconnection
         OnMouseDown = DeviceMouseDown
       end
     end
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 224
+    Height = 28
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
   object PopupMenu1: TPopupMenu
     Left = 216

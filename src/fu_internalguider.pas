@@ -26,7 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 interface
 
 uses   UScaleDPI, Dialogs, u_hints, u_translation, u_global, u_utils, cu_camera, cu_rotator, indiapi, fu_visu,
-  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, StdCtrls, ExtCtrls, SpinEx,
+  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, StdCtrls, ExtCtrls, SpinEx, u_help,
   math,LCLintf, ComCtrls, Buttons, Menus, Spin;
 
 
@@ -42,6 +42,7 @@ type
 
   Tf_internalguider = class(TFrame)
     Backlash: TSpinEditEx;
+    btnHelp: TSpeedButton;
     MaxReverse1: TSpinEditEx;
     btnSetMultiStarOffset: TButton;
     Button1: TButton;
@@ -271,6 +272,7 @@ type
     TabSheetAdvanced: TTabSheet;
     TabSheetGuider: TTabSheet;
     Title: TLabel;
+    procedure btnHelpClick(Sender: TObject);
     procedure spBinningChange(Sender: TObject);
     procedure btnAddSlitOffsetClick(Sender: TObject);
     procedure btnDelSlitOffsetClick(Sender: TObject);
@@ -595,6 +597,7 @@ begin
  inherited Create(aOwner);
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxIntGuid);
  visu:=Tf_visu.Create(self);
  visu.BtnFlipHorz.Visible:=false;
  visu.BtnFlipVert.Visible:=false;
@@ -1384,6 +1387,11 @@ begin
     end;
   end;
   ShowMinMove;
+end;
+
+procedure Tf_internalguider.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_internalguider.cbSoftbinningChange(Sender: TObject);

@@ -25,8 +25,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses   UScaleDPI, Dialogs, u_translation, u_global, u_utils,
-  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, StdCtrls, ExtCtrls, SpinEx;
+uses   UScaleDPI, Dialogs, u_translation, u_global, u_utils, u_help,
+  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, StdCtrls, ExtCtrls, Buttons, SpinEx;
 
 type
 
@@ -45,7 +45,9 @@ type
     Panel1: TPanel;
     Panel2: TPanel;
     PanelSetTemp: TPanel;
+    btnHelp: TSpeedButton;
     Title: TLabel;
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnSetClick(Sender: TObject);
     procedure CCDcoolerChange(Sender: TObject);
   private
@@ -81,6 +83,7 @@ begin
  {$endif}
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxTemp);
 end;
 
 destructor  Tf_ccdtemp.Destroy;
@@ -119,6 +122,11 @@ end;
 procedure Tf_ccdtemp.BtnSetClick(Sender: TObject);
 begin
   if Assigned(FonSetTemperature) then FonSetTemperature(self);
+end;
+
+procedure Tf_ccdtemp.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_ccdtemp.CCDcoolerChange(Sender: TObject);

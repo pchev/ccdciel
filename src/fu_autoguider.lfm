@@ -6,6 +6,7 @@ object f_autoguider: Tf_autoguider
   AutoSize = True
   ClientHeight = 244
   ClientWidth = 227
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -2
@@ -88,9 +89,9 @@ object f_autoguider: Tf_autoguider
         Align = alLeft
         BorderSpacing.Right = 4
         Caption = 'Connect'
-        OnClick = BtnConnectClick
         ParentFont = False
         TabOrder = 0
+        OnClick = BtnConnectClick
       end
       object BtnCal: TButton
         Left = 94
@@ -99,9 +100,9 @@ object f_autoguider: Tf_autoguider
         Width = 90
         Align = alLeft
         Caption = 'Calibrate'
-        OnClick = BtnCalClick
         ParentFont = False
         TabOrder = 1
+        OnClick = BtnCalClick
       end
     end
     object Panel4: TPanel
@@ -123,9 +124,9 @@ object f_autoguider: Tf_autoguider
         Align = alLeft
         BorderSpacing.Right = 4
         Caption = 'Guide'
-        OnClick = BtnGuideClick
         ParentFont = False
         TabOrder = 0
+        OnClick = BtnGuideClick
       end
       object BtnDither: TButton
         Left = 94
@@ -134,17 +135,17 @@ object f_autoguider: Tf_autoguider
         Width = 90
         Align = alLeft
         Caption = 'Dither'
-        OnClick = BtnDitherClick
         ParentFont = False
         TabOrder = 1
+        OnClick = BtnDitherClick
       end
       object ShowStat: TCheckBox
         Left = 188
         Height = 20
         Top = 2
-        Width = 28
-        OnChange = ShowStatChange
+        Width = 20
         TabOrder = 2
+        OnChange = ShowStatChange
       end
     end
     object Panel5: TPanel
@@ -218,5 +219,22 @@ object f_autoguider: Tf_autoguider
       Caption = ' '
       ParentColor = False
     end
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 204
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

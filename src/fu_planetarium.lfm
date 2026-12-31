@@ -6,6 +6,7 @@ object f_planetarium: Tf_planetarium
   AutoSize = True
   ClientHeight = 77
   ClientWidth = 194
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -1
@@ -40,9 +41,9 @@ object f_planetarium: Tf_planetarium
     ParentFont = False
     TabOrder = 0
     object Panel2: TPanel
-      Left = 0
+      Left = 1
       Height = 25
-      Top = 0
+      Top = 1
       Width = 178
       BevelOuter = bvNone
       ClientHeight = 25
@@ -71,9 +72,9 @@ object f_planetarium: Tf_planetarium
       end
     end
     object Panel3: TPanel
-      Left = 0
+      Left = 1
       Height = 25
-      Top = 25
+      Top = 26
       Width = 178
       BevelOuter = bvNone
       ClientHeight = 25
@@ -86,18 +87,35 @@ object f_planetarium: Tf_planetarium
         Top = 0
         Width = 94
         Caption = 'Connect'
-        OnClick = BtnConnectClick
         ParentFont = False
         TabOrder = 0
+        OnClick = BtnConnectClick
       end
     end
     object Panel4: TPanel
-      Left = 0
+      Left = 1
       Height = 1
-      Top = 50
+      Top = 51
       Width = 178
       ParentFont = False
       TabOrder = 2
     end
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 171
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

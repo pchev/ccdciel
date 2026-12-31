@@ -6,6 +6,7 @@ object f_script: Tf_script
   AutoSize = True
   ClientHeight = 138
   ClientWidth = 229
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -1
@@ -58,11 +59,11 @@ object f_script: Tf_script
         Width = 202
         Align = alClient
         Constraints.MaxHeight = 28
-        ItemHeight = 24
-        OnChange = ComboBoxScriptChange
-        OnKeyDown = ComboBoxScriptKeyDown
+        ItemHeight = 30
         ParentFont = False
         TabOrder = 0
+        OnChange = ComboBoxScriptChange
+        OnKeyDown = ComboBoxScriptKeyDown
       end
       object ButtonParam: TButton
         Left = 202
@@ -72,8 +73,8 @@ object f_script: Tf_script
         Align = alRight
         Caption = '...'
         Constraints.MaxHeight = 28
-        OnClick = ButtonParamClick
         TabOrder = 1
+        OnClick = ButtonParamClick
       end
     end
     object Panel5: TPanel
@@ -93,7 +94,7 @@ object f_script: Tf_script
         Top = 0
         Width = 227
         Align = alClient
-        ItemHeight = 24
+        ItemHeight = 30
         TabOrder = 0
       end
     end
@@ -115,9 +116,9 @@ object f_script: Tf_script
         Top = 0
         Width = 80
         Caption = 'Run'
-        OnClick = BtnRunClick
         ParentFont = False
         TabOrder = 0
+        OnClick = BtnRunClick
       end
       object BtnScriptList: TButton
         Left = 82
@@ -125,9 +126,9 @@ object f_script: Tf_script
         Top = 0
         Width = 90
         Caption = 'Stop'
-        OnClick = BtnScriptListClick
         ParentFont = False
         TabOrder = 1
+        OnClick = BtnScriptListClick
       end
       object led: TShape
         Left = 185
@@ -157,9 +158,9 @@ object f_script: Tf_script
         Top = 0
         Width = 80
         Caption = 'Edit'
-        OnClick = BtnScriptClick
         ParentFont = False
         TabOrder = 0
+        OnClick = BtnScriptClick
       end
       object BtnNew: TButton
         Left = 82
@@ -168,9 +169,9 @@ object f_script: Tf_script
         Width = 70
         BorderSpacing.Bottom = 4
         Caption = 'New'
-        OnClick = BtnScriptClick
         ParentFont = False
         TabOrder = 1
+        OnClick = BtnScriptClick
       end
       object BtnCopy: TButton
         Left = 154
@@ -178,11 +179,28 @@ object f_script: Tf_script
         Top = 0
         Width = 70
         Caption = 'Copy'
-        OnClick = BtnCopyClick
         ParentFont = False
         TabOrder = 2
+        OnClick = BtnCopyClick
       end
     end
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 206
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
   object TimerUnlockDoubleClick: TTimer
     Interval = 500

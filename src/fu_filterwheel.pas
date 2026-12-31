@@ -25,18 +25,20 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  UScaleDPI, u_translation,  u_global,
-  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, ExtCtrls, StdCtrls;
+uses  UScaleDPI, u_translation,  u_global, u_help,
+  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, ExtCtrls, StdCtrls, Buttons;
 
 type
 
   { Tf_filterwheel }
 
   Tf_filterwheel = class(TFrame)
+    btnHelp: TSpeedButton;
     Filters: TComboBox;
     Label1: TLabel;
     Panel1: TPanel;
     Title: TLabel;
+    procedure btnHelpClick(Sender: TObject);
     procedure FiltersChange(Sender: TObject);
   private
     { private declarations }
@@ -65,6 +67,7 @@ begin
  {$endif}
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxFilter);
 end;
 
 destructor  Tf_filterwheel.Destroy;
@@ -89,6 +92,11 @@ end;
 procedure Tf_filterwheel.FiltersChange(Sender: TObject);
 begin
   if Assigned(FonSetFilter) then FonSetFilter(self);
+end;
+
+procedure Tf_filterwheel.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 end.

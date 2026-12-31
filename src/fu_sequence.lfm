@@ -334,6 +334,20 @@ object f_sequence: Tf_sequence
     MinSize = 60
     ResizeAnchor = akTop
   end
+  object btnHelp: TSpeedButton
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Side = asrBottom
+    Left = 189
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
+  end
   object OpenDialog1: TOpenDialog
     Title = 'Open target list'
     DefaultExt = '.targets'

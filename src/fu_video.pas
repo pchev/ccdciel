@@ -25,14 +25,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses u_global, u_utils, UScaleDPI, cu_camera, cu_wheel, indiapi, pu_indigui, math, u_translation,
-  Classes, SysUtils, LazFileUtils, SpinEx, Forms, Graphics, Controls, StdCtrls, ExtCtrls, ComCtrls;
+uses u_global, u_utils, UScaleDPI, cu_camera, cu_wheel, indiapi, pu_indigui, math, u_translation, u_help,
+  Classes, SysUtils, LazFileUtils, SpinEx, Forms, Graphics, Controls, StdCtrls, ExtCtrls, ComCtrls, Buttons;
 
 type
 
   { Tf_video }
 
   Tf_video = class(TFrame)
+    btnHelp: TSpeedButton;
     BtnStartRec: TButton;
     BtnStopRec: TButton;
     BtnOptions: TButton;
@@ -80,6 +81,7 @@ type
       );
     procedure BrightnessMouseUp(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnOptionsClick(Sender: TObject);
     procedure BtnStartRecClick(Sender: TObject);
     procedure BtnStopRecClick(Sender: TObject);
@@ -152,6 +154,7 @@ begin
  FMinExposure:=0;
  LabelRecording.Caption:='';
  SetLang;
+ SetHelp(self,hlpToolboxVideo);
 end;
 
 destructor  Tf_video.Destroy;
@@ -497,6 +500,11 @@ procedure Tf_video.BrightnessMouseUp(Sender: TObject; Button: TMouseButton;
   Shift: TShiftState; X, Y: Integer);
 begin
   BrightnessChange;
+end;
+
+procedure Tf_video.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_video.BtnOptionsClick(Sender: TObject);

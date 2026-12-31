@@ -4002,11 +4002,13 @@ procedure Tf_main.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState
 begin
  if Shift=[] then begin
   case Key of
-    VK_F1 : TBConnect.Click;
-    VK_F2 : TBFocus.Click;
-    VK_F3 : TBCapture.Click;
-    VK_F4 : TBSequence.Click;
-    VK_F5 : TBInternalGuider.Click;
+    VK_F2 : TBConnect.Click;
+    VK_F3 : TBFocus.Click;
+    VK_F4 : TBCapture.Click;
+    VK_F5 : TBSequence.Click;
+    VK_F6 : TBInternalGuider.Click;
+    VK_F7 : TBFinder.Click;
+    VK_F8 : TBVideo.Click;
     VK_F11: SwitchImageFullscreen;
   end;
  end
@@ -14911,6 +14913,7 @@ procedure Tf_main.SelectTab(Sender: TObject);
 var i:integer;
 begin
  try
+  if not TToolButton(sender).Visible then exit;
   TabChange:=true;
   TToolButton(sender).Down:=true;
   i:=TToolButton(sender).tag;

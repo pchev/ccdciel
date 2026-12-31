@@ -25,15 +25,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  u_global, u_utils, pu_scriptengine, pu_scripteditor, UScaleDPI, u_translation,
+uses  u_global, u_utils, pu_scriptengine, pu_scripteditor, UScaleDPI, u_translation, u_help,
   fu_capture, fu_preview, cu_mount, cu_camera, cu_autoguider, cu_astrometry, pu_newscript,
-  LCLType, Classes, Dialogs, SysUtils, FileUtil, Forms, Graphics, Controls, StdCtrls, ExtCtrls;
+  LCLType, Classes, Dialogs, SysUtils, FileUtil, Forms, Graphics, Controls, StdCtrls, ExtCtrls, Buttons;
 
 type
 
   { Tf_script }
 
   Tf_script = class(TFrame)
+    btnHelp: TSpeedButton;
     BtnRun: TButton;
     BtnEdit: TButton;
     BtnNew: TButton;
@@ -51,6 +52,7 @@ type
     TimerUnlockDoubleClick: TTimer;
     Title: TLabel;
     procedure BtnCopyClick(Sender: TObject);
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnScriptClick(Sender: TObject);
     procedure BtnRunClick(Sender: TObject);
     procedure BtnScriptListClick(Sender: TObject);
@@ -119,6 +121,7 @@ begin
  {$endif}
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxScript);
  led.Canvas.AntialiasingMode:=amOn;
  LockDoubleClick:=false;
 end;
@@ -373,6 +376,11 @@ begin
      if txt=ComboBoxScript.Items[i] then
         BtnScriptClick(self);
   end;
+end;
+
+procedure Tf_script.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_script.BtnScriptClick(Sender: TObject);

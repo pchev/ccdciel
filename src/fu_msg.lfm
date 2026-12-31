@@ -6,9 +6,10 @@ object f_msg: Tf_msg
   ClientHeight = 120
   ClientWidth = 608
   Constraints.MaxHeight = 120
-  OnResize = FrameResize
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
+  OnResize = FrameResize
   DesignTop = 23
   object Panel1: TPanel
     AnchorSideLeft.Control = Title
@@ -36,12 +37,12 @@ object f_msg: Tf_msg
       Color = clWindow
       Constraints.MinHeight = 100
       Font.Color = clWindowText
-      OnDblClick = msgDblClick
       ParentFont = False
       ReadOnly = True
       ScrollBars = ssAutoVertical
       TabOrder = 0
       WantReturns = False
+      OnDblClick = msgDblClick
     end
   end
   object Title: TLabel
@@ -72,6 +73,24 @@ object f_msg: Tf_msg
     Flat = True
     Spacing = -1
     OnClick = Button1Click
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideLeft.Control = Title
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 0
+    Height = 20
+    Top = 100
+    Width = 16
+    Anchors = [akLeft, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
   object PopupMenu1: TPopupMenu
     Left = 64

@@ -25,20 +25,22 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  UScaleDPI, u_global, Graphics, Dialogs, u_translation,
-  Classes, SysUtils, FileUtil, Forms, Controls, StdCtrls, ExtCtrls;
+uses  UScaleDPI, u_global, Graphics, Dialogs, u_translation, u_help,
+  Classes, SysUtils, FileUtil, Forms, Controls, StdCtrls, ExtCtrls, Buttons;
 
 type
 
   { Tf_weather }
 
   Tf_weather = class(TFrame)
+    btnHelp: TSpeedButton;
     ButtonDetail: TButton;
     Panel2: TPanel;
     Label1: TLabel;
     led: TShape;
     Panel1: TPanel;
     Title: TLabel;
+    procedure btnHelpClick(Sender: TObject);
     procedure ButtonDetailClick(Sender: TObject);
   private
     { private declarations }
@@ -77,6 +79,7 @@ begin
  led.Hint:=rsDisconnected3;
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxWea);
  led.Canvas.AntialiasingMode:=amOn;
 end;
 
@@ -120,6 +123,11 @@ end;
 procedure Tf_weather.ButtonDetailClick(Sender: TObject);
 begin
   if Assigned(FonDetail) then FonDetail(self);
+end;
+
+procedure Tf_weather.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_weather.SetConnected(value:boolean);

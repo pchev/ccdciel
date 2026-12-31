@@ -6,6 +6,7 @@ object f_ccdtemp: Tf_ccdtemp
   AutoSize = True
   ClientHeight = 122
   ClientWidth = 236
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -3
@@ -112,9 +113,9 @@ object f_ccdtemp: Tf_ccdtemp
         Top = 4
         Width = 80
         Caption = 'Set'
-        OnClick = BtnSetClick
         ParentFont = False
         TabOrder = 1
+        OnClick = BtnSetClick
       end
     end
     object PanelCooler: TPanel
@@ -133,9 +134,9 @@ object f_ccdtemp: Tf_ccdtemp
         Top = 2
         Width = 65
         Caption = 'Cooler'
-        OnClick = CCDcoolerChange
         ParentFont = False
         TabOrder = 0
+        OnClick = CCDcoolerChange
       end
       object Label3: TLabel
         AnchorSideLeft.Control = CCDcooler
@@ -164,5 +165,22 @@ object f_ccdtemp: Tf_ccdtemp
         ParentColor = False
       end
     end
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 213
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

@@ -25,17 +25,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  UScaleDPI, u_global, u_utils, Graphics, Dialogs, u_translation, cu_switch, fu_switchpage,
-  Classes, SysUtils, FileUtil, Forms, Controls, StdCtrls, ExtCtrls, ComCtrls;
+uses  UScaleDPI, u_global, u_utils, Graphics, Dialogs, u_translation, cu_switch, fu_switchpage, u_help,
+  Classes, SysUtils, FileUtil, Forms, Controls, StdCtrls, ExtCtrls, ComCtrls, Buttons;
 
 type
 
   { Tf_switch }
 
   Tf_switch = class(TFrame)
+    btnHelp: TSpeedButton;
     PageControl1: TPageControl;
     Panel1: TPanel;
     Title: TLabel;
+    procedure btnHelpClick(Sender: TObject);
   private
     { private declarations }
     FConnected: array[0..MaxSwitches] of boolean;
@@ -76,6 +78,7 @@ begin
  PinGlyph:=TImage.Create(self);
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxSwitch);
 end;
 
 destructor  Tf_switch.Destroy;
@@ -163,6 +166,11 @@ begin
   sp.Switch:=sw.Switch;
   sp.LabelMsg.Caption:=sw.LastError;
   PageControl1.ShowTabs:=(PageControl1.PageCount>1)or(sw.DeviceName<>'');
+end;
+
+procedure Tf_switch.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_switch.DetachForm(Sender: TObject);

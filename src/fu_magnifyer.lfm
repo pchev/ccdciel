@@ -6,6 +6,7 @@ object f_magnifyer: Tf_magnifyer
   AutoSize = True
   ClientHeight = 205
   ClientWidth = 194
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -1
@@ -20,6 +21,7 @@ object f_magnifyer: Tf_magnifyer
     ClientHeight = 185
     ClientWidth = 194
     Color = clBlack
+    ParentBackground = False
     ParentColor = False
     ParentFont = False
     TabOrder = 0
@@ -47,5 +49,22 @@ object f_magnifyer: Tf_magnifyer
     ParentColor = False
     ParentFont = False
     Transparent = False
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 171
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

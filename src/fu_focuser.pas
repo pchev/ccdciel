@@ -25,8 +25,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  UScaleDPI, u_global, u_translation, u_hints,
-  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, StdCtrls, ExtCtrls, SpinEx;
+uses  UScaleDPI, u_global, u_translation, u_hints, u_help,
+  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, StdCtrls, ExtCtrls, Buttons, SpinEx;
 
 type
 
@@ -34,6 +34,7 @@ type
 
   Tf_focuser = class(TFrame)
     BtnDown: TButton;
+    btnHelp: TSpeedButton;
     BtnUp: TButton;
     BtnSetAbsPos: TButton;
     Label5: TLabel;
@@ -56,6 +57,7 @@ type
     Panel1: TPanel;
     Title: TLabel;
     procedure BtnDownClick(Sender: TObject);
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnSetAbsPosClick(Sender: TObject);
     procedure BtnUpClick(Sender: TObject);
   private
@@ -99,6 +101,7 @@ begin
  Notebook1.PageIndex:=1;
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxFoc);
  Ready:=false;
 end;
 
@@ -132,6 +135,11 @@ end;
 procedure Tf_focuser.BtnDownClick(Sender: TObject);
 begin
   if Assigned(FonFocusIN) then FonFocusIN(self);
+end;
+
+procedure Tf_focuser.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_focuser.BtnSetAbsPosClick(Sender: TObject);

@@ -6,6 +6,7 @@ object f_mount: Tf_mount
   AutoSize = True
   ClientHeight = 177
   ClientWidth = 220
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -1
@@ -40,9 +41,9 @@ object f_mount: Tf_mount
     ParentFont = False
     TabOrder = 0
     object Panel2: TPanel
-      Left = 0
+      Left = 1
       Height = 27
-      Top = 0
+      Top = 1
       Width = 210
       BevelOuter = bvNone
       ClientHeight = 27
@@ -65,8 +66,8 @@ object f_mount: Tf_mount
         Width = 90
         Caption = 'Track'
         Layout = blGlyphBottom
-        OnClick = BtnTrackClick
         ParentFont = False
+        OnClick = BtnTrackClick
       end
       object RA: TLabel
         Left = 30
@@ -81,9 +82,9 @@ object f_mount: Tf_mount
       end
     end
     object Panel3: TPanel
-      Left = 0
+      Left = 1
       Height = 27
-      Top = 27
+      Top = 28
       Width = 210
       BevelOuter = bvNone
       ClientHeight = 27
@@ -106,8 +107,8 @@ object f_mount: Tf_mount
         Width = 90
         Caption = 'Park'
         Layout = blGlyphBottom
-        OnClick = BtnParkClick
         ParentFont = False
+        OnClick = BtnParkClick
       end
       object DE: TLabel
         Left = 30
@@ -122,9 +123,9 @@ object f_mount: Tf_mount
       end
     end
     object Panel6: TPanel
-      Left = 0
+      Left = 1
       Height = 26
-      Top = 54
+      Top = 55
       Width = 210
       BevelOuter = bvNone
       ClientHeight = 26
@@ -174,9 +175,9 @@ object f_mount: Tf_mount
       end
     end
     object Panel4: TPanel
-      Left = 0
+      Left = 1
       Height = 25
-      Top = 80
+      Top = 81
       Width = 210
       BevelOuter = bvNone
       ClientHeight = 25
@@ -189,9 +190,9 @@ object f_mount: Tf_mount
         Top = 0
         Width = 90
         Caption = 'Goto'
-        OnClick = BtnGotoClick
         ParentFont = False
         TabOrder = 0
+        OnClick = BtnGotoClick
       end
       object BtnHandpad: TButton
         Left = 4
@@ -199,14 +200,14 @@ object f_mount: Tf_mount
         Top = 0
         Width = 100
         Caption = 'Handpad'
-        OnClick = BtnHandpadClick
         TabOrder = 1
+        OnClick = BtnHandpadClick
       end
     end
     object Panel5: TPanel
-      Left = 0
+      Left = 1
       Height = 42
-      Top = 105
+      Top = 106
       Width = 210
       BevelOuter = bvNone
       ClientHeight = 42
@@ -254,5 +255,22 @@ object f_mount: Tf_mount
         ParentFont = False
       end
     end
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 197
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

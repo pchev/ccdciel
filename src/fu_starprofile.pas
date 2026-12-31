@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses BGRABitmap, BGRABitmapTypes, u_global, u_utils, math, UScaleDPI, u_hints, u_translation,
+uses BGRABitmap, BGRABitmapTypes, u_global, u_utils, math, UScaleDPI, u_hints, u_translation, u_help,
   fu_preview, fu_focuser, Graphics, Classes, SysUtils, FPImage, cu_fits, pu_hyperbola, pu_image_sharpness,
   FileUtil, TAGraph, TAFuncSeries, TASeries, TASources, TAChartUtils, Forms, Controls, Dialogs,
   StdCtrls, ExtCtrls, Buttons, LCLType, ComCtrls;
@@ -37,6 +37,7 @@ type
   { Tf_starprofile }
 
   Tf_starprofile = class(TFrame)
+    btnHelp: TSpeedButton;
     BtnPin2D: TSpeedButton;
     BtnPinProfile: TSpeedButton;
     BtnPinTrend: TSpeedButton;
@@ -92,6 +93,7 @@ type
     VcChartR: TFitSeries;
     VcChartRegMeasure: TLineSeries;
     VcChartRegComp: TLineSeries;
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnPin2DClick(Sender: TObject);
     procedure BtnPinGraphClick(Sender: TObject);
     procedure BtnPinProfileClick(Sender: TObject);
@@ -202,6 +204,7 @@ begin
  {$endif}
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxFocusing);
  emptybmp:=Tbitmap.Create;
  emptybmp.SetSize(1,1);
  LastFocusimage:=TBGRABitmap.Create(1,1);
@@ -440,6 +443,11 @@ begin
   end
   else if Star2D.Parent is TForm then
    TForm(Star2D.Parent).Close;
+end;
+
+procedure Tf_starprofile.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_starprofile.Panel2DClose(Sender: TObject; var CloseAction: TCloseAction);

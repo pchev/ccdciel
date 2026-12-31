@@ -25,14 +25,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  UScaleDPI, u_translation, u_hints, u_global,
-  Classes, SysUtils, FileUtil, Forms, Controls, Graphics, StdCtrls, ExtCtrls;
+uses  UScaleDPI, u_translation, u_hints, u_global, u_help,
+  Classes, SysUtils, FileUtil, Forms, Controls, Graphics, StdCtrls, ExtCtrls, Buttons;
 
 type
 
   { Tf_frame }
 
   Tf_frame = class(TFrame)
+    btnHelp: TSpeedButton;
     BtnSet: TButton;
     BtnReset: TButton;
     RoiList: TComboBox;
@@ -47,6 +48,7 @@ type
     Panel3: TPanel;
     PanelRoi: TPanel;
     Title: TLabel;
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnResetClick(Sender: TObject);
     procedure BtnSetClick(Sender: TObject);
     procedure RoiListChange(Sender: TObject);
@@ -80,6 +82,7 @@ begin
  {$endif}
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxFrame);
 end;
 
 destructor  Tf_frame.Destroy;
@@ -151,6 +154,11 @@ procedure Tf_frame.BtnResetClick(Sender: TObject);
 begin
   RoiList.ItemIndex:=-1;
   if Assigned(FonReset) then FonReset(self);
+end;
+
+procedure Tf_frame.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 end.

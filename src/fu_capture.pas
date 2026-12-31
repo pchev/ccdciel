@@ -25,8 +25,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses u_global, Graphics, UScaleDPI, u_hints, u_translation, cu_mount,cu_camera, u_utils, math, Dialogs,
-  Classes, SysUtils, FileUtil, Forms, Controls, ExtCtrls, StdCtrls, SpinEx;
+uses u_global, Graphics, UScaleDPI, u_hints, u_translation, cu_mount,cu_camera, u_utils, math, Dialogs, u_help,
+  Classes, SysUtils, FileUtil, Forms, Controls, ExtCtrls, StdCtrls, Buttons, SpinEx;
 
 type
   TCaptureRunType = (CAPTURE, SEQUENCE, NONE);
@@ -35,6 +35,7 @@ type
 
   Tf_capture = class(TFrame)
     Binning: TComboBox;
+    btnHelp: TSpeedButton;
     BtnStart: TButton;
     cbEndScriptImage: TCheckBox;
     cbOverwrite: TCheckBox;
@@ -86,6 +87,7 @@ type
     FocusCount: TSpinEditEx;
     TimerExp: TTimer;
     Title: TLabel;
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnStartClick(Sender: TObject);
     procedure cbScriptChange(Sender: TObject);
     procedure ExpTimeChange(Sender: TObject);
@@ -187,6 +189,7 @@ begin
  FCameraExposureRemain:=0;
  FstartedBy:=NONE;
  SetLang;
+ SetHelp(self,hlpToolboxCapt);
  led.Canvas.AntialiasingMode:=amOn;
  LabelTime.Caption:='';
  LabelExpInfo.Caption:='';
@@ -341,6 +344,11 @@ begin
     LabelTime.Caption:='';
     if Assigned(FonMsg) then FonMsg(rsStopCapture,2);
   end;
+end;
+
+procedure Tf_capture.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_capture.cbScriptChange(Sender: TObject);

@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses UScaleDPI,  u_translation, u_hints, u_global, u_utils,
+uses UScaleDPI,  u_translation, u_hints, u_global, u_utils, u_help,
   Classes, SysUtils, FileUtil, Forms, Controls, StdCtrls, ExtCtrls, Dialogs, Graphics, Buttons;
 
 type
@@ -35,6 +35,7 @@ type
   Tf_mount = class(TFrame)
     BtnGoto: TButton;
     BtnHandpad: TButton;
+    btnHelp: TSpeedButton;
     DE: TLabel;
     Label3: TLabel;
     Label5: TLabel;
@@ -58,6 +59,7 @@ type
     Title: TLabel;
     procedure BtnGotoClick(Sender: TObject);
     procedure BtnHandpadClick(Sender: TObject);
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnParkClick(Sender: TObject);
     procedure BtnTrackClick(Sender: TObject);
   private
@@ -99,6 +101,7 @@ begin
  {$endif}
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxTel);
  FCurrentRA:=NullCoord;
  FCurrentDec:=NullCoord;
 end;
@@ -176,6 +179,11 @@ end;
 procedure Tf_mount.BtnHandpadClick(Sender: TObject);
 begin
   if assigned(FonHandpad) then FonHandpad(self);
+end;
+
+procedure Tf_mount.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_mount.BtnTrackClick(Sender: TObject);

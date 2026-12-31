@@ -25,14 +25,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  UScaleDPI, u_global, Graphics, Dialogs, u_translation, cu_cover,
-  Classes, SysUtils, FileUtil, Forms, Controls, StdCtrls, ExtCtrls, SpinEx;
+uses  UScaleDPI, u_global, Graphics, Dialogs, u_translation, cu_cover, u_help,
+  Classes, SysUtils, FileUtil, Forms, Controls, StdCtrls, ExtCtrls, Buttons, SpinEx;
 
 type
 
   { Tf_cover }
 
   Tf_cover = class(TFrame)
+    btnHelp: TSpeedButton;
     BtnOpenCover: TButton;
     BtnCloseCover: TButton;
     Light: TCheckBox;
@@ -49,6 +50,7 @@ type
     Title: TLabel;
     procedure BrightnessChange(Sender: TObject);
     procedure BtnCloseCoverClick(Sender: TObject);
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnOpenCoverClick(Sender: TObject);
     procedure LightClick(Sender: TObject);
   private
@@ -101,6 +103,7 @@ begin
  ledCalibrator.Brush.Color:=clGray;
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxCov);
  ledCalibrator.Canvas.AntialiasingMode:=amOn;
  ledCover.Canvas.AntialiasingMode:=amOn;
 end;
@@ -180,6 +183,11 @@ end;
 procedure Tf_cover.BtnCloseCoverClick(Sender: TObject);
 begin
   if (not lock) and FConnected and Assigned(FCloseCover) then FCloseCover(self);
+end;
+
+procedure Tf_cover.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_cover.SetConnected(value:boolean);

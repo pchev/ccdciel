@@ -6,6 +6,7 @@ object f_rotator: Tf_rotator
   AutoSize = True
   ClientHeight = 210
   ClientWidth = 273
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -1
@@ -29,21 +30,21 @@ object f_rotator: Tf_rotator
   end
   object Panel1: TPanel
     Left = 0
-    Height = 175
+    Height = 176
     Top = 20
     Width = 273
     Align = alTop
     AutoSize = True
     ChildSizing.Layout = cclTopToBottomThenLeftToRight
     ChildSizing.ControlsPerLine = 99
-    ClientHeight = 175
+    ClientHeight = 176
     ClientWidth = 273
     ParentFont = False
     TabOrder = 0
     object Panel2: TPanel
-      Left = 0
+      Left = 1
       Height = 29
-      Top = 0
+      Top = 1
       Width = 241
       BevelOuter = bvNone
       ClientHeight = 29
@@ -82,15 +83,15 @@ object f_rotator: Tf_rotator
         Top = 3
         Width = 70
         Caption = 'Rotate'
-        OnClick = BtnRotateClick
         ParentFont = False
         TabOrder = 1
+        OnClick = BtnRotateClick
       end
     end
     object Panel3: TPanel
-      Left = 0
+      Left = 1
       Height = 25
-      Top = 29
+      Top = 30
       Width = 241
       BevelOuter = bvNone
       ClientHeight = 25
@@ -103,9 +104,9 @@ object f_rotator: Tf_rotator
         Top = 0
         Width = 70
         Caption = 'Halt'
-        OnClick = BtnHaltClick
         ParentFont = False
         TabOrder = 0
+        OnClick = BtnHaltClick
       end
       object btnShowDetails: TSpeedButton
         Left = 208
@@ -118,9 +119,9 @@ object f_rotator: Tf_rotator
       end
     end
     object PanelDetails: TPanel
-      Left = 0
+      Left = 1
       Height = 120
-      Top = 54
+      Top = 55
       Width = 241
       BevelOuter = bvNone
       ClientHeight = 120
@@ -175,9 +176,9 @@ object f_rotator: Tf_rotator
             Top = 0
             Width = 73
             Caption = 'Reset'
-            OnClick = BtnResetSyncClick
             ParentFont = False
             TabOrder = 1
+            OnClick = BtnResetSyncClick
           end
           object Label3: TLabel
             AnchorSideTop.Control = MechAngle
@@ -235,10 +236,27 @@ object f_rotator: Tf_rotator
         Width = 109
         AutoSize = False
         Caption = 'Reverse'
-        OnChange = ReverseChange
         ParentFont = False
         TabOrder = 1
+        OnChange = ReverseChange
       end
     end
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 250
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

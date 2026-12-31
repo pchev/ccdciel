@@ -6,6 +6,7 @@ object f_filterwheel: Tf_filterwheel
   AutoSize = True
   ClientHeight = 53
   ClientWidth = 194
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -1
@@ -30,19 +31,19 @@ object f_filterwheel: Tf_filterwheel
       Width = 161
       AutoSize = False
       Constraints.MaxHeight = 28
-      ItemHeight = 0
-      OnChange = FiltersChange
+      ItemHeight = 24
       ParentFont = False
       Style = csDropDownList
       TabOrder = 0
+      OnChange = FiltersChange
     end
     object Label1: TLabel
       AnchorSideTop.Control = Filters
       AnchorSideTop.Side = asrCenter
       Left = 8
-      Height = 17
-      Top = 6
-      Width = 23
+      Height = 18
+      Top = 5
+      Width = 24
       BorderSpacing.Left = 8
       Caption = 'F:    '
       ParentColor = False
@@ -65,5 +66,22 @@ object f_filterwheel: Tf_filterwheel
     ParentColor = False
     ParentFont = False
     Transparent = False
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 171
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

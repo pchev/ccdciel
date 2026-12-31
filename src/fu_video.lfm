@@ -6,6 +6,7 @@ object f_video: Tf_video
   AutoSize = True
   ClientHeight = 602
   ClientWidth = 229
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -4
@@ -98,11 +99,11 @@ object f_video: Tf_video
         Top = 18
         Width = 80
         Constraints.MaxHeight = 28
-        ItemHeight = 18
-        OnChange = ExprangeChange
+        ItemHeight = 24
         ParentFont = False
         Style = csDropDownList
         TabOrder = 0
+        OnChange = ExprangeChange
       end
       object Exposure: TTrackBar
         Left = 105
@@ -111,10 +112,10 @@ object f_video: Tf_video
         Width = 101
         Position = 0
         TickStyle = tsNone
-        OnMouseUp = ExposureMouseUp
-        OnKeyUp = ExposureKeyUp
         ParentFont = False
         TabOrder = 1
+        OnMouseUp = ExposureMouseUp
+        OnKeyUp = ExposureKeyUp
       end
     end
     object PanelPreview: TPanel
@@ -132,11 +133,11 @@ object f_video: Tf_video
         Left = 8
         Height = 22
         Top = 1
-        Width = 77
+        Width = 73
         Caption = 'Preview'
-        OnChange = PreviewChange
         ParentFont = False
         TabOrder = 0
+        OnChange = PreviewChange
       end
       object FPSlabel: TLabel
         Left = 144
@@ -177,10 +178,10 @@ object f_video: Tf_video
         Width = 101
         Position = 0
         TickStyle = tsNone
-        OnMouseUp = GainMouseUp
-        OnKeyUp = GainKeyUp
         ParentFont = False
         TabOrder = 0
+        OnMouseUp = GainMouseUp
+        OnKeyUp = GainKeyUp
       end
     end
     object PanelGamma: TPanel
@@ -212,10 +213,10 @@ object f_video: Tf_video
         Width = 101
         Position = 0
         TickStyle = tsNone
-        OnMouseUp = GammaMouseUp
-        OnKeyUp = GammaKeyUp
         ParentFont = False
         TabOrder = 0
+        OnMouseUp = GammaMouseUp
+        OnKeyUp = GammaKeyUp
       end
     end
     object PanelBrightness: TPanel
@@ -247,10 +248,10 @@ object f_video: Tf_video
         Width = 101
         Position = 0
         TickStyle = tsNone
-        OnMouseUp = BrightnessMouseUp
-        OnKeyUp = BrightnessKeyUp
         ParentFont = False
         TabOrder = 0
+        OnMouseUp = BrightnessMouseUp
+        OnKeyUp = BrightnessKeyUp
       end
     end
     object PanelOptions: TPanel
@@ -281,11 +282,11 @@ object f_video: Tf_video
         Top = 2
         Width = 92
         Constraints.MaxHeight = 28
-        ItemHeight = 18
-        OnChange = VideoSizeChange
+        ItemHeight = 24
         ParentFont = False
         Style = csDropDownList
         TabOrder = 0
+        OnChange = VideoSizeChange
       end
       object Label1: TLabel
         AnchorSideTop.Control = FrameRate
@@ -304,11 +305,11 @@ object f_video: Tf_video
         Top = 30
         Width = 92
         Constraints.MaxHeight = 28
-        ItemHeight = 18
-        OnChange = FrameRateChange
+        ItemHeight = 24
         ParentFont = False
         Style = csDropDownList
         TabOrder = 1
+        OnChange = FrameRateChange
       end
     end
     object PanelRecord: TPanel
@@ -328,11 +329,11 @@ object f_video: Tf_video
         Left = 7
         Height = 22
         Top = 5
-        Width = 82
+        Width = 78
         Caption = 'Duration'
-        OnClick = DurationClick
         ParentFont = False
         TabOrder = 0
+        OnClick = DurationClick
       end
       object RecDuration: TComboBox
         Left = 128
@@ -358,11 +359,11 @@ object f_video: Tf_video
         Left = 7
         Height = 22
         Top = 32
-        Width = 73
+        Width = 69
         Caption = 'Frames'
-        OnClick = FramesClick
         ParentFont = False
         TabOrder = 2
+        OnClick = FramesClick
       end
       object RecFrames: TComboBox
         Left = 128
@@ -409,9 +410,9 @@ object f_video: Tf_video
         Top = 128
         Width = 76
         Caption = 'Start'
-        OnClick = BtnStartRecClick
         ParentFont = False
         TabOrder = 5
+        OnClick = BtnStartRecClick
       end
       object BtnStopRec: TButton
         Left = 128
@@ -419,9 +420,9 @@ object f_video: Tf_video
         Top = 128
         Width = 76
         Caption = 'Stop'
-        OnClick = BtnStopRecClick
         ParentFont = False
         TabOrder = 6
+        OnClick = BtnStopRecClick
       end
       object VideoCaptureDir: TEdit
         Left = 93
@@ -469,9 +470,9 @@ object f_video: Tf_video
         Top = 2
         Width = 172
         Caption = 'More settings'
-        OnClick = BtnOptionsClick
         ParentFont = False
         TabOrder = 0
+        OnClick = BtnOptionsClick
       end
     end
     object PanelEncoder: TPanel
@@ -500,11 +501,28 @@ object f_video: Tf_video
         Top = 7
         Width = 101
         Constraints.MaxHeight = 28
-        ItemHeight = 18
-        OnChange = VideoEncoderChange
+        ItemHeight = 24
         Style = csDropDownList
         TabOrder = 0
+        OnChange = VideoEncoderChange
       end
     end
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 206
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

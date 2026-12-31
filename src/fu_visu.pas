@@ -26,7 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 interface
 
 uses Graphics, cu_fits, math, UScaleDPI, Classes, SysUtils, FileUtil, TAGraph,
-  TASeries, TAChartUtils, u_translation, u_hints, LCLType, u_utils,
+  TASeries, TAChartUtils, u_translation, u_hints, LCLType, u_utils, u_help,
   u_global, Forms, Controls, ExtCtrls, StdCtrls, Buttons, SpinEx, ComCtrls;
 
 type
@@ -36,6 +36,7 @@ type
   Tf_visu = class(TFrame)
     BtnClipRange: TSpeedButton;
     BtnClipping: TSpeedButton;
+    btnHelp: TSpeedButton;
     BtnInvert: TSpeedButton;
     BtnFlipHorz: TSpeedButton;
     BtnFlipVert: TSpeedButton;
@@ -80,6 +81,7 @@ type
     procedure BtnFlipHorzClick(Sender: TObject);
     procedure BtnFlipVertClick(Sender: TObject);
     procedure BtnClipRangeClick(Sender: TObject);
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnInvertClick(Sender: TObject);
     procedure BtnPinVisuClick(Sender: TObject);
     procedure BtnShowImageClick(Sender: TObject);
@@ -168,6 +170,7 @@ begin
  {$endif}
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxVisu);
  Finitialized:=false;
  FHistStep:=1;
  MaxHistSize:=255;
@@ -608,6 +611,11 @@ begin
   if FisFloatingPoint then
     BtnClipRange.Down:=true; // floating point histogram is always clipped to data range
   PlotHistogram;
+end;
+
+procedure Tf_visu.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_visu.BtnInvertClick(Sender: TObject);

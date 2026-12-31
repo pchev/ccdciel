@@ -25,14 +25,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  UScaleDPI, u_global, Graphics, Dialogs, u_translation,
-  Classes, SysUtils, FileUtil, Forms, Controls, StdCtrls, ExtCtrls;
+uses  UScaleDPI, u_global, Graphics, Dialogs, u_translation, u_help,
+  Classes, SysUtils, FileUtil, Forms, Controls, StdCtrls, ExtCtrls, Buttons;
 
 type
 
   { Tf_dome }
 
   Tf_dome = class(TFrame)
+    btnHelp: TSpeedButton;
     BtnPark: TButton;
     BtnSlave: TButton;
     Label1: TLabel;
@@ -43,6 +44,7 @@ type
     Panel1: TPanel;
     Panel3: TPanel;
     Title: TLabel;
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnParkClick(Sender: TObject);
     procedure BtnSlaveClick(Sender: TObject);
   private
@@ -89,6 +91,7 @@ begin
  ledSlaved.Brush.Color:=clGray;
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxDome);
  ledOpen.Canvas.AntialiasingMode:=amOn;
  ledSlaved.Canvas.AntialiasingMode:=amOn;
 end;
@@ -135,6 +138,11 @@ end;
 procedure Tf_dome.BtnParkClick(Sender: TObject);
 begin
   if Assigned(FParkDome) then FParkDome(self);
+end;
+
+procedure Tf_dome.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_dome.BtnSlaveClick(Sender: TObject);

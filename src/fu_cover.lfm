@@ -6,6 +6,7 @@ object f_cover: Tf_cover
   AutoSize = True
   ClientHeight = 148
   ClientWidth = 250
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -2
@@ -74,8 +75,8 @@ object f_cover: Tf_cover
         Top = 24
         Width = 75
         Caption = 'Open'
-        OnClick = BtnOpenCoverClick
         TabOrder = 0
+        OnClick = BtnOpenCoverClick
       end
       object BtnCloseCover: TButton
         AnchorSideTop.Control = BtnOpenCover
@@ -84,8 +85,8 @@ object f_cover: Tf_cover
         Top = 24
         Width = 75
         Caption = 'Close'
-        OnClick = BtnCloseCoverClick
         TabOrder = 1
+        OnClick = BtnCloseCoverClick
       end
       object LabelCover: TLabel
         AnchorSideTop.Control = Label1
@@ -136,8 +137,11 @@ object f_cover: Tf_cover
         Top = 21
         Width = 72
         Enabled = False
-        OnChange = BrightnessChange
+        MaxLength = 0
         TabOrder = 0
+        OnChange = BrightnessChange
+        NullValue = 0
+        Value = 0
       end
       object LabelCalibrator: TLabel
         AnchorSideTop.Control = Label2
@@ -152,12 +156,29 @@ object f_cover: Tf_cover
         Left = 8
         Height = 22
         Top = 26
-        Width = 59
+        Width = 55
         Caption = 'Light'
         Enabled = False
-        OnClick = LightClick
         TabOrder = 1
+        OnClick = LightClick
       end
     end
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 227
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

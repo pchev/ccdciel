@@ -6,6 +6,7 @@ object f_dome: Tf_dome
   AutoSize = True
   ClientHeight = 73
   ClientWidth = 194
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -1
@@ -59,16 +60,16 @@ object f_dome: Tf_dome
       end
       object Label2: TLabel
         Left = 104
-        Height = 19
+        Height = 18
         Top = 4
-        Width = 41
+        Width = 40
         Caption = 'Slaved'
         ParentColor = False
         ParentFont = False
       end
       object Label1: TLabel
         Left = 8
-        Height = 19
+        Height = 18
         Top = 4
         Width = 34
         Caption = 'Open'
@@ -101,8 +102,8 @@ object f_dome: Tf_dome
         Width = 90
         Caption = 'BtnPark'
         Constraints.MaxHeight = 21
-        OnClick = BtnParkClick
         TabOrder = 0
+        OnClick = BtnParkClick
       end
       object BtnSlave: TButton
         Left = 98
@@ -111,9 +112,26 @@ object f_dome: Tf_dome
         Width = 90
         Caption = 'BtnSlave'
         Constraints.MaxHeight = 21
-        OnClick = BtnSlaveClick
         TabOrder = 1
+        OnClick = BtnSlaveClick
       end
     end
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 171
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

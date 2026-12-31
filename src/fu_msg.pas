@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses UScaleDPI, u_translation, u_global,
+uses UScaleDPI, u_translation, u_global, u_help,
   Classes, SysUtils, FileUtil, Forms, Graphics, Controls, ExtCtrls, StdCtrls, Buttons, Menus;
 
 type
@@ -33,6 +33,7 @@ type
   { Tf_msg }
 
   Tf_msg = class(TFrame)
+    btnHelp: TSpeedButton;
     MenuItem1: TMenuItem;
     MenuItem2: TMenuItem;
     MenuItem3: TMenuItem;
@@ -41,6 +42,7 @@ type
     PopupMenu1: TPopupMenu;
     SpeedButton1: TSpeedButton;
     Title: TLabel;
+    procedure btnHelpClick(Sender: TObject);
     procedure Button1Click(Sender: TObject);
     procedure FrameResize(Sender: TObject);
     procedure MenuItemClick(Sender: TObject);
@@ -69,6 +71,7 @@ begin
  inherited Create(aOwner);
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxMsg);
 end;
 
 destructor  Tf_msg.Destroy;
@@ -99,6 +102,11 @@ end;
 procedure Tf_msg.Button1Click(Sender: TObject);
 begin
   PopupMenu1.PopUp;
+end;
+
+procedure Tf_msg.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_msg.MenuItemClick(Sender: TObject);

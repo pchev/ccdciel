@@ -31,13 +31,14 @@ uses
   cu_mount, cu_camera, cu_autoguider, cu_astrometry, cu_rotator, pu_viewtext, pu_autoexposurestep,
   cu_targets, cu_plan, cu_planetarium, pu_pause, fu_safety, fu_weather, cu_dome,
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, StdCtrls,
-  LCLIntf, ExtCtrls, Grids, Menus;
+  LCLIntf, ExtCtrls, Grids, Menus, Buttons;
 
 type
 
   { Tf_sequence }
 
   Tf_sequence = class(TFrame)
+    btnHelp: TSpeedButton;
     BtnReset: TButton;
     BtnEditTargets: TButton;
     BtnStart: TButton;
@@ -75,6 +76,7 @@ type
     PlanGrid: TStringGrid;
     procedure BtnAutofocusClick(Sender: TObject);
     procedure BtnEditTargetsClick(Sender: TObject);
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnManageClick(Sender: TObject);
     procedure BtnPauseClick(Sender: TObject);
     procedure BtnResetClick(Sender: TObject);
@@ -234,6 +236,7 @@ begin
  {$endif}
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxSeq);
  CurrentSeqName:='';
  CurrentTargetName:='';
  CurrentTargetInfo:='[" "," ",0,0,0]';
@@ -599,6 +602,11 @@ begin
     if ProcessLive then
       temptarget.Free;
   end;
+end;
+
+procedure Tf_sequence.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 function Tf_sequence.EditTargets(et:T_Targets; live: boolean; out fn,defaultname:string):boolean;

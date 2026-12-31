@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  UScaleDPI, u_global, Graphics, Dialogs, u_translation,
+uses  UScaleDPI, u_global, Graphics, Dialogs, u_translation, u_help,
   Classes, SysUtils, FileUtil, Forms, Controls, StdCtrls, ExtCtrls, Buttons, SpinEx;
 
 type
@@ -34,6 +34,7 @@ type
 
   Tf_rotator = class(TFrame)
     Angle180: TStaticText;
+    btnHelp: TSpeedButton;
     BtnResetSync: TButton;
     BtnRotate: TButton;
     BtnHalt: TButton;
@@ -54,6 +55,7 @@ type
     btnShowDetails: TSpeedButton;
     MechAngle: TStaticText;
     Title: TLabel;
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnResetSyncClick(Sender: TObject);
     procedure BtnHaltClick(Sender: TObject);
     procedure BtnRotateClick(Sender: TObject);
@@ -96,6 +98,7 @@ begin
  noprompt:=false;
  lockreverse:=false;
  SetLang;
+ SetHelp(self,hlpToolboxRot);
 end;
 
 destructor  Tf_rotator.Destroy;
@@ -144,6 +147,11 @@ end;
 procedure Tf_rotator.BtnResetSyncClick(Sender: TObject);
 begin
   if Assigned(FonResetSync) then FonResetSync(self);
+end;
+
+procedure Tf_rotator.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_rotator.ReverseChange(Sender: TObject);

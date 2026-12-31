@@ -25,8 +25,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  UScaleDPI, u_translation, u_hints, u_global,
-  Classes, SysUtils, FileUtil, TAGraph, TAFuncSeries, TASeries, Forms, Graphics, Controls, StdCtrls, ExtCtrls;
+uses  UScaleDPI, u_translation, u_hints, u_global, u_help,
+  Classes, SysUtils, FileUtil, TAGraph, TAFuncSeries, TASeries, Forms, Graphics, Controls, StdCtrls, ExtCtrls, Buttons;
 
 type
 
@@ -37,6 +37,7 @@ type
     BtnCal: TButton;
     BtnGuide: TButton;
     BtnDither: TButton;
+    btnHelp: TSpeedButton;
     GuideChart: TChart;
     GuideChartDecdist: TLineSeries;
     GuideChartStarmass: TLineSeries;
@@ -55,6 +56,7 @@ type
     procedure BtnConnectClick(Sender: TObject);
     procedure BtnDitherClick(Sender: TObject);
     procedure BtnGuideClick(Sender: TObject);
+    procedure btnHelpClick(Sender: TObject);
     procedure GuideChartDblClick(Sender: TObject);
     procedure ShowStatChange(Sender: TObject);
   private
@@ -93,6 +95,7 @@ begin
  {$endif}
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxGuid);
  led.Canvas.AntialiasingMode:=amOn;
 end;
 
@@ -143,6 +146,11 @@ end;
 procedure Tf_autoguider.BtnGuideClick(Sender: TObject);
 begin
    if Assigned(FonGuide) then FonGuide(self);
+end;
+
+procedure Tf_autoguider.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_autoguider.GuideChartDblClick(Sender: TObject);

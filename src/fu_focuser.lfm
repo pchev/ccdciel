@@ -6,6 +6,7 @@ object f_focuser: Tf_focuser
   AutoSize = True
   ClientHeight = 132
   ClientWidth = 220
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -1
@@ -23,21 +24,21 @@ object f_focuser: Tf_focuser
     TabOrder = 0
     object PanelParam: TPanel
       Left = 1
-      Height = 60
+      Height = 37
       Top = 1
-      Width = 208
+      Width = 184
       AutoSize = True
       BevelOuter = bvNone
-      ClientHeight = 60
-      ClientWidth = 208
+      ClientHeight = 37
+      ClientWidth = 184
       ParentFont = False
       TabOrder = 1
       object Notebook1: TNotebook
         Left = 0
-        Height = 60
+        Height = 37
         Top = 0
-        Width = 208
-        PageIndex = 1
+        Width = 184
+        PageIndex = 0
         Align = alClient
         AutoSize = True
         TabOrder = 0
@@ -152,9 +153,9 @@ object f_focuser: Tf_focuser
               Top = 4
               Width = 80
               Caption = 'Move to'
-              OnClick = BtnSetAbsPosClick
               ParentFont = False
               TabOrder = 1
+              OnClick = BtnSetAbsPosClick
             end
             object Position: TSpinEditEx
               Left = 34
@@ -178,7 +179,7 @@ object f_focuser: Tf_focuser
       AnchorSideTop.Side = asrBottom
       Left = 137
       Height = 32
-      Top = 61
+      Top = 38
       Width = 80
       BevelOuter = bvNone
       ClientHeight = 32
@@ -194,9 +195,9 @@ object f_focuser: Tf_focuser
         Top = 4
         Width = 30
         Caption = '<'
-        OnClick = BtnDownClick
         ParentFont = False
         TabOrder = 0
+        OnClick = BtnDownClick
       end
       object BtnUp: TButton
         AnchorSideTop.Control = PanelBtn
@@ -207,9 +208,9 @@ object f_focuser: Tf_focuser
         Top = 4
         Width = 30
         Caption = '>'
-        OnClick = BtnUpClick
         ParentFont = False
         TabOrder = 1
+        OnClick = BtnUpClick
       end
     end
     object PanelTemp: TPanel
@@ -217,7 +218,7 @@ object f_focuser: Tf_focuser
       AnchorSideTop.Side = asrBottom
       Left = 1
       Height = 28
-      Top = 61
+      Top = 38
       Width = 137
       BevelOuter = bvNone
       ClientHeight = 28
@@ -276,5 +277,22 @@ object f_focuser: Tf_focuser
     ParentColor = False
     ParentFont = False
     Transparent = False
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 197
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

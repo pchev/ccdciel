@@ -6,6 +6,7 @@ object f_frame: Tf_frame
   AutoSize = True
   ClientHeight = 106
   ClientWidth = 220
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -1
@@ -41,9 +42,9 @@ object f_frame: Tf_frame
     ParentFont = False
     TabOrder = 0
     object Panel2: TPanel
-      Left = 0
+      Left = 1
       Height = 22
-      Top = 0
+      Top = 1
       Width = 214
       BevelOuter = bvNone
       ClientHeight = 22
@@ -91,15 +92,15 @@ object f_frame: Tf_frame
         Top = 0
         Width = 80
         Caption = 'Set'
-        OnClick = BtnSetClick
         ParentFont = False
         TabOrder = 2
+        OnClick = BtnSetClick
       end
     end
     object Panel3: TPanel
-      Left = 0
+      Left = 1
       Height = 22
-      Top = 25
+      Top = 26
       Width = 214
       BevelOuter = bvNone
       ClientHeight = 22
@@ -147,15 +148,15 @@ object f_frame: Tf_frame
         Top = 0
         Width = 80
         Caption = 'Reset'
-        OnClick = BtnResetClick
         ParentFont = False
         TabOrder = 2
+        OnClick = BtnResetClick
       end
     end
     object PanelRoi: TPanel
-      Left = 0
+      Left = 1
       Height = 32
-      Top = 50
+      Top = 51
       Width = 214
       BevelOuter = bvNone
       ClientHeight = 32
@@ -166,11 +167,28 @@ object f_frame: Tf_frame
         Height = 32
         Top = 0
         Width = 192
-        ItemHeight = 18
-        OnChange = RoiListChange
+        ItemHeight = 24
         Style = csDropDownList
         TabOrder = 0
+        OnChange = RoiListChange
       end
     end
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 197
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

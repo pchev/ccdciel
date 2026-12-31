@@ -26,13 +26,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 interface
 
 uses u_global, Graphics, UScaleDPI, cu_camera, u_translation, u_hints, u_help,
-  Classes, SysUtils, FileUtil, Forms, Controls, ExtCtrls, StdCtrls, SpinEx, Menus;
+  Classes, SysUtils, FileUtil, Forms, Controls, ExtCtrls, StdCtrls, SpinEx, Menus, Buttons;
 
 type
 
   { Tf_preview }
 
   Tf_preview = class(TFrame)
+    btnHelp: TSpeedButton;
     BtnPreview: TButton;
     BtnLoop: TButton;
     cbGainOffset: TCheckBox;
@@ -63,6 +64,7 @@ type
     PanelGain: TPanel;
     GainEdit: TSpinEditEx;
     OffsetEdit: TSpinEditEx;
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnLoopClick(Sender: TObject);
     procedure BtnPreviewClick(Sender: TObject);
     procedure cbGainOffsetClick(Sender: TObject);
@@ -264,6 +266,11 @@ begin
      FLoop:=False;
      Msg(rsStopPreviewL,2);
   end;
+end;
+
+procedure Tf_preview.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_preview.Stop;

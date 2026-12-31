@@ -25,17 +25,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses  UScaleDPI, u_translation, u_global,
-  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, ExtCtrls, StdCtrls;
+uses  UScaleDPI, u_translation, u_global, u_help,
+  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, ExtCtrls, StdCtrls, Buttons;
 
 type
 
   { Tf_magnifyer }
 
   Tf_magnifyer = class(TFrame)
+    btnHelp: TSpeedButton;
     Image1: TImage;
     Panel1: TPanel;
     Title: TLabel;
+    procedure btnHelpClick(Sender: TObject);
   private
     { private declarations }
   public
@@ -52,6 +54,11 @@ implementation
 
 { Tf_magnifyer }
 
+procedure Tf_magnifyer.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
+end;
+
 constructor Tf_magnifyer.Create(aOwner: TComponent);
 begin
  inherited Create(aOwner);
@@ -62,6 +69,7 @@ begin
  Image1.Picture.Bitmap.Width:=Image1.Width;
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxMagn);
 end;
 
 destructor  Tf_magnifyer.Destroy;

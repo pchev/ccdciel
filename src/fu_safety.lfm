@@ -6,6 +6,7 @@ object f_safety: Tf_safety
   AutoSize = True
   ClientHeight = 46
   ClientWidth = 194
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -1
@@ -29,24 +30,24 @@ object f_safety: Tf_safety
   end
   object Panel1: TPanel
     Left = 0
-    Height = 22
+    Height = 24
     Top = 20
     Width = 194
     Align = alTop
     AutoSize = True
     ChildSizing.Layout = cclTopToBottomThenLeftToRight
     ChildSizing.ControlsPerLine = 99
-    ClientHeight = 22
+    ClientHeight = 24
     ClientWidth = 194
     ParentFont = False
     TabOrder = 0
     object Panel2: TPanel
-      Left = 0
-      Height = 21
-      Top = 0
+      Left = 1
+      Height = 22
+      Top = 1
       Width = 178
       BevelOuter = bvNone
-      ClientHeight = 21
+      ClientHeight = 22
       ClientWidth = 178
       ParentFont = False
       TabOrder = 0
@@ -56,14 +57,14 @@ object f_safety: Tf_safety
         Left = 164
         Height = 14
         Hint = 'Uncalibrated'
-        Top = 5
+        Top = 6
         Width = 14
         Brush.Color = clRed
         Shape = stCircle
       end
       object Label1: TLabel
         Left = 8
-        Height = 17
+        Height = 18
         Top = 4
         Width = 27
         Caption = 'Safe'
@@ -71,5 +72,22 @@ object f_safety: Tf_safety
         ParentFont = False
       end
     end
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 171
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

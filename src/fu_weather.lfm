@@ -6,6 +6,7 @@ object f_weather: Tf_weather
   AutoSize = True
   ClientHeight = 51
   ClientWidth = 228
+  LCLVersion = '4.8.0.0'
   ParentFont = False
   TabOrder = 0
   DesignLeft = -1
@@ -29,21 +30,21 @@ object f_weather: Tf_weather
   end
   object Panel1: TPanel
     Left = 0
-    Height = 27
+    Height = 28
     Top = 20
     Width = 228
     Align = alTop
     AutoSize = True
     ChildSizing.Layout = cclTopToBottomThenLeftToRight
     ChildSizing.ControlsPerLine = 99
-    ClientHeight = 27
+    ClientHeight = 28
     ClientWidth = 228
     ParentFont = False
     TabOrder = 0
     object Panel2: TPanel
-      Left = 0
+      Left = 1
       Height = 26
-      Top = 0
+      Top = 1
       Width = 175
       BevelOuter = bvNone
       ClientHeight = 26
@@ -84,9 +85,26 @@ object f_weather: Tf_weather
         Width = 80
         BorderSpacing.Left = 20
         Caption = 'Detail'
-        OnClick = ButtonDetailClick
         TabOrder = 0
+        OnClick = ButtonDetailClick
       end
     end
+  end
+  object btnHelp: TSpeedButton
+    AnchorSideTop.Control = Title
+    AnchorSideRight.Control = Title
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Title
+    AnchorSideBottom.Side = asrBottom
+    Left = 205
+    Height = 20
+    Top = 0
+    Width = 23
+    Anchors = [akTop, akRight, akBottom]
+    Caption = '?'
+    Flat = True
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = btnHelpClick
   end
 end

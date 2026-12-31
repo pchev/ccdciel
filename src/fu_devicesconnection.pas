@@ -26,7 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 interface
 
 uses UScaleDPI, u_translation, u_hints, u_global, u_help,
-  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, StdCtrls, ExtCtrls, Menus;
+  Classes, SysUtils, FileUtil, Forms, Graphics, Controls, StdCtrls, ExtCtrls, Menus, Buttons;
 
 type
 
@@ -34,6 +34,7 @@ type
 
   Tf_devicesconnection = class(TFrame)
     BtnConnect: TButton;
+    btnHelp: TSpeedButton;
     BtnProfile: TButton;
     LabelGuideCamera: TLabel;
     LabelDome: TLabel;
@@ -59,6 +60,7 @@ type
     PanelDev: TPanel;
     Title: TLabel;
     procedure BtnConnectClick(Sender: TObject);
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnProfileClick(Sender: TObject);
     procedure DeviceMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure MenuConnectDeviceClick(Sender: TObject);
@@ -149,6 +151,11 @@ begin
     BtnConnect.Caption:=rsDisconnect;
     Connect;
   end;
+end;
+
+procedure Tf_devicesconnection.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_devicesconnection.DeviceMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);

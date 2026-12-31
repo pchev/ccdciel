@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses UScaleDPI, u_translation, u_global, u_utils, cu_fits, math,
+uses UScaleDPI, u_translation, u_global, u_utils, cu_fits, math, u_help,
   Buttons, TAGraph, TAFuncSeries, TASeries, TASources, TAChartUtils, TATransformations, Graphics,
   Classes, SysUtils, Forms, Controls, StdCtrls, ExtCtrls;
 
@@ -34,6 +34,7 @@ type
   { Tf_profile }
 
   Tf_profile = class(TFrame)
+    btnHelp: TSpeedButton;
     BtnPinProfile: TSpeedButton;
     BtnSpectraProfile: TSpeedButton;
     ChartAxisTransformations1: TChartAxisTransformations;
@@ -46,6 +47,7 @@ type
     SpectraSource: TListChartSource;
     SpectraProfileMethod: TComboBox;
     Title: TLabel;
+    procedure btnHelpClick(Sender: TObject);
     procedure BtnPinProfileClick(Sender: TObject);
     procedure BtnSpectraProfileClick(Sender: TObject);
     procedure ProfileChartMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
@@ -87,6 +89,7 @@ begin
  {$endif}
  ScaleDPI(Self);
  SetLang;
+ SetHelp(self,hlpToolboxSpectra);
  FSpectraHeight:=0;
  FSpectraWidth:=0;
 end;
@@ -236,6 +239,11 @@ begin
    TForm(ProfileChart.Parent).Close;
   end;
 
+end;
+
+procedure Tf_profile.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_profile.SetSpectra(x,y,w,h: integer; f: TFits);
