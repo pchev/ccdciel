@@ -21,8 +21,8 @@ But you can also use the devices connected to a remote Alpaca, or a
 remote Linux system (a Raspberry PI for example) using the INDI
 protocol.
 
-You can download the setup installer from the Sourceforge
-[download](http://sourceforge.net/projects/ccdciel/files/){:target="_blank"} link.
+You can download the setup installer from the 
+[latest release](https://github.com/pchev/ccdciel/releases){:target="_blank"} link.
 
 See also the list of the [optional
 dependencies](external/) to install to take full
