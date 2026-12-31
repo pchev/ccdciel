@@ -15,7 +15,7 @@ On Gentoo Linux use the overlay available here:
 <https://github.com/jamesbates/gentoo-overlay>
 
 For other Linux system you can download rpm or tar packages from the
-Sourceforge [download](http://sourceforge.net/projects/ccdciel/files/){:target="_blank"}
+latest release [download](https://github.com/pchev/ccdciel/releases){:target="_blank"}
 link.
 
 For FITS file compression support the fpack, funpack command are
