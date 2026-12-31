@@ -22,7 +22,7 @@ array. The format of the pixel can be 8, 16 or 32 bit integer, 32 or 64
 bit floating point. 3 dimensions array are interpreted as a RGB color
 image.  
 It is unpacked if the file extension end with ‘.fz’ and use a format compatible with 
-[fpack](https://heasarc.gsfc.nasa.gov/fitsio/fpack/){:target="_blank"}
+[fpack](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/fpack/fpack.html){:target="_blank"}
 
 DSLR raw file can be any format supported by
 [LibRaw](https://www.libraw.org/){:target="_blank"} or

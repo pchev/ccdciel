@@ -43,7 +43,7 @@ with addition of all the FITS header information that is supported by a
 number of processing software.
 
 The saved FITS files can be **compressed** with a method compatible with 
-[fpack](https://heasarc.nasa.gov/fitsio/fpack/){:target="_blank"} to use less disk space.
+[fpack](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/fpack/fpack.html){:target="_blank"} to use less disk space.
 
 You can save the image in bitmap format in addition to the standard FITS
 or Astro-TIFF file.  

@@ -18,12 +18,6 @@ For other Linux system you can download rpm or tar packages from the
 latest release [download](https://github.com/pchev/ccdciel/releases){:target="_blank"}
 link.
 
-For FITS file compression support the fpack, funpack command are
-required. The installation is not automatic when installing from a RPM
-file because of inconsistencies between Fedora and OpenSuse. Be sure you
-install them using the package from your distribution, it can be fpack,
-cfitsio, cfitsio-utils, …
-
 The requirement are Qt5, LibQt5Pas or Qt6, LibQt6Pas and
 [libpasastro](https://github.com/pchev/libpasastro){:target="_blank"}.
 
