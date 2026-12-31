@@ -22,7 +22,7 @@ via an SBC at the telescope pier.
 You can use CCDciel on Windows, macOS or Linux.  
 To install the program, look a the [installation
 instruction](installation/) for your computer and
-[download from SourceForge](http://sourceforge.net/projects/ccdciel/files/){:target="_blank"} for the
+[download from the latest release](https://github.com/pchev/ccdciel/releases){:target="_blank"} for the
 platform you need, always get the latest version as it is frequently
 improved!  
 The program is still in beta version but it is now stable and run
