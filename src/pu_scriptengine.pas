@@ -339,6 +339,7 @@ procedure Tf_scriptengine.SetLang;
 begin
   Caption:=rsRunningScrip;
   btnStop.Caption:=rsStopSelected;
+  ButtonHelp.Caption:=rsHelp;
 end;
 
 procedure Tf_scriptengine.DelayedAsyncTimerTimer(Sender: TObject);

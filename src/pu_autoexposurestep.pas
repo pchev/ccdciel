@@ -97,6 +97,7 @@ begin
   MenuRef.Caption:=rsManage;
   MenuItemDelRef.Caption:=rsDelete;
   btnOK.Caption:=rsOK;
+  ButtonHelp.Caption:=rsHelp;
 end;
 
 procedure Tf_autoexposurestep.FormCreate(Sender: TObject);

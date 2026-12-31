@@ -106,6 +106,7 @@ begin
   ButtonOK.Caption:=rsGoto;
   Button2.Caption:=rsCancel;
   BtnSearch.Caption:=rsSearch;
+  ButtonHelp.Caption:=rsHelp;
   Label1.Caption:=rsCenterRA;
   Label6.Caption:=j2000;
   Label2.Caption:=rsCenterDec;

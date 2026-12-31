@@ -136,6 +136,7 @@ begin
   BtnApplySplit.Caption:=rsSet;
   TrackBarZoom.Hint:='1'+ellipsis+'5 x';
   TabSheetInspection.Caption:=rsImageInspect;
+  ButtonHelp.Caption:=rsHelp;
   BtnStartInspection.Caption:=rsStart;
   BtnStopInspection.Caption:=rsStop;
   BtnApplyInspection.Caption:=rsInspect;

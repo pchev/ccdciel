@@ -36,12 +36,14 @@ type
     ActionButton: TSpeedButton;
     btnClose: TButton;
     btnSearch: TButton;
+    ButtonHelp: TButton;
     edSearch: TEdit;
     Memo1: TMemo;
     Panel1: TPanel;
     PanelSearch: TPanel;
     procedure btnCloseClick(Sender: TObject);
     procedure btnSearchClick(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure edSearchKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState
       );
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -73,6 +75,7 @@ begin
   sethelp(self, hlpIndex);
   btnClose.Caption:=rsClose;
   btnSearch.Caption:=rsSearch;
+  ButtonHelp.Caption:=rsHelp;
   searchpos:=1;
   searchtext:='';
   searchbuf:='';
@@ -111,6 +114,11 @@ begin
     searchpos:=1;
     btnSearch.Caption:=rsSearch;
   end;
+end;
+
+procedure Tf_viewtext.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_viewtext.edSearchKeyDown(Sender: TObject; var Key: Word;

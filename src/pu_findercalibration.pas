@@ -67,6 +67,7 @@ begin
   label1.Caption:=rsCenterRA;
   label2.Caption:=rsCenterDec;
   ButtonPast.Caption:=rsPastFromClip;
+  ButtonHelp.Caption:=rsHelp;
   button1.Caption:=rsOK;
   button2.Caption:=rsCancel;
   ButtonSolve.Caption:=rsSolveMainCam;

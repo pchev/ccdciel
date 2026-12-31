@@ -19,8 +19,8 @@ object f_photometry: Tf_photometry
     Width = 327
     Align = alClient
     Caption = 'Measurement'
-    ClientHeight = 235
-    ClientWidth = 323
+    ClientHeight = 252
+    ClientWidth = 315
     ParentFont = False
     TabOrder = 1
     object Memo1: TMemo
@@ -44,8 +44,8 @@ object f_photometry: Tf_photometry
     Width = 327
     Align = alBottom
     Caption = 'Use as reference star'
-    ClientHeight = 41
-    ClientWidth = 323
+    ClientHeight = 58
+    ClientWidth = 315
     ParentFont = False
     TabOrder = 0
     object RefMag: TFloatSpinEditEx

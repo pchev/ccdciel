@@ -206,6 +206,7 @@ type
 procedure Tf_polaralign.SetLang;
 begin
    Caption:=rsPolarAlignme;
+   ButtonHelp.Caption:=rsHelp;
    BtnStart.Caption:=rsStart;
    BtnCancel.Caption:=rsCancel;
    BtnClose.Caption:=rsClose;

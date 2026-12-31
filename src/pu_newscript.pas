@@ -49,6 +49,7 @@ begin
   BtnCancel.Caption:=rsCancel;
   Label3.Caption:=rsExampleAndTe;
   ButtonDownload.Caption:=rsDownload;
+  ButtonHelp.Caption:=rsHelp;
 end;
 
 procedure Tf_newscript.FormCreate(Sender: TObject);

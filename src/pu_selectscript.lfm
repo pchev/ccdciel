@@ -7,6 +7,7 @@ object f_selectscript: Tf_selectscript
   Caption = 'f_selectscript'
   ClientHeight = 90
   ClientWidth = 242
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   object Panel1: TPanel
     Left = 0

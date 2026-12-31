@@ -101,8 +101,8 @@ object f_collimation: Tf_collimation
           ChildSizing.ShrinkVertical = crsScaleChilds
           ChildSizing.Layout = cclLeftToRightThenTopToBottom
           ChildSizing.ControlsPerLine = 2
-          ClientHeight = 43
-          ClientWidth = 340
+          ClientHeight = 60
+          ClientWidth = 332
           Columns = 2
           Items.Strings = (
             'Octagon'

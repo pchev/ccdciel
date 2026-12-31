@@ -132,6 +132,7 @@ end;
 procedure Tf_scripteditor.SetLang;
 begin
   Caption:=rsScriptEditor;
+  ButtonHelp.Caption:=rsHelp;
   Button1.Caption:=rsSave;
   Button2.Caption:=rsCancel;
   ToolButton1.Hint:=rsRun;

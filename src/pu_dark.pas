@@ -102,6 +102,7 @@ begin
   Label2.Caption:=rsStackingCoun;
   Label3.Caption:=rsCoverTheCame2;
   cbMultiExp.Caption:=rsMultipleDark;
+  ButtonHelp.Caption:=rsHelp;
 end;
 
 procedure Tf_dark.FormShow(Sender: TObject);

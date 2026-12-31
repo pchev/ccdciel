@@ -1622,8 +1622,8 @@ object f_EditTargets: Tf_EditTargets
             Width = 194
             Align = alLeft
             Caption = 'Exposure'
-            ClientHeight = 141
-            ClientWidth = 190
+            ClientHeight = 158
+            ClientWidth = 182
             ParentFont = False
             TabOrder = 0
             object Label16: TLabel
@@ -1722,8 +1722,8 @@ object f_EditTargets: Tf_EditTargets
             Width = 331
             Align = alLeft
             Caption = 'Filters'
-            ClientHeight = 141
-            ClientWidth = 327
+            ClientHeight = 158
+            ClientWidth = 319
             ParentFont = False
             TabOrder = 1
             object ScrollBox1: TScrollBox
@@ -1787,8 +1787,8 @@ object f_EditTargets: Tf_EditTargets
               ChildSizing.ShrinkVertical = crsScaleChilds
               ChildSizing.Layout = cclLeftToRightThenTopToBottom
               ChildSizing.ControlsPerLine = 1
-              ClientHeight = 62
-              ClientWidth = 198
+              ClientHeight = 79
+              ClientWidth = 190
               Items.Strings = (
                 'at dusk'
                 'at dawn'

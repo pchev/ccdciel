@@ -119,8 +119,8 @@ object f_polaralign: Tf_polaralign
         ChildSizing.ShrinkVertical = crsScaleChilds
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 25
-        ClientWidth = 350
+        ClientHeight = 42
+        ClientWidth = 342
         Columns = 2
         ItemIndex = 0
         Items.Strings = (
@@ -191,8 +191,8 @@ object f_polaralign: Tf_polaralign
             ChildSizing.ShrinkVertical = crsScaleChilds
             ChildSizing.Layout = cclLeftToRightThenTopToBottom
             ChildSizing.ControlsPerLine = 2
-            ClientHeight = 25
-            ClientWidth = 350
+            ClientHeight = 42
+            ClientWidth = 342
             Columns = 2
             ItemIndex = 0
             Items.Strings = (
@@ -267,8 +267,8 @@ object f_polaralign: Tf_polaralign
         ChildSizing.ShrinkVertical = crsScaleChilds
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 25
-        ClientWidth = 350
+        ClientHeight = 42
+        ClientWidth = 342
         Columns = 2
         ItemIndex = 0
         Items.Strings = (

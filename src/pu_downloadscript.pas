@@ -60,6 +60,7 @@ begin
   StringGrid1.Columns[0].Title.Caption:=rsGroup;
   StringGrid1.Columns[1].Title.Caption:=rsScript;
   StringGrid1.Columns[2].Title.Caption:=rsDescription;
+  ButtonHelp.Caption:=rsHelp;
   ButtonCancel.Caption:=rsCancel;
   ButtonDownload.Caption:=rsDownload;
   ButtonRefresh.Caption:=rsRefreshTheLi;

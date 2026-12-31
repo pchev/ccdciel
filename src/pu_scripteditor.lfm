@@ -648,35 +648,35 @@ object f_scripteditor: Tf_scripteditor
       end
       object ToolButton7: TToolButton
         Left = 1
-        Height = 22
+        Height = 8
         Top = 2
         Caption = 'ToolButton7'
         Style = tbsSeparator
       end
       object ToolButton8: TToolButton
         Left = 32
-        Height = 22
+        Height = 8
         Top = 2
         Caption = 'ToolButton8'
         Style = tbsSeparator
       end
       object ToolButton9: TToolButton
         Left = 63
-        Height = 22
+        Height = 8
         Top = 2
         Caption = 'ToolButton9'
         Style = tbsSeparator
       end
       object ToolButton10: TToolButton
         Left = 94
-        Height = 22
+        Height = 8
         Top = 2
         Caption = 'ToolButton10'
         Style = tbsSeparator
       end
       object ToolButton11: TToolButton
         Left = 102
-        Height = 22
+        Height = 8
         Top = 2
         Caption = 'ToolButton11'
         Style = tbsSeparator

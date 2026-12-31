@@ -470,6 +470,7 @@ end;
 procedure Tf_EditTargets.SetLang;
 begin
   Caption := rsEditTargetLi;
+  ButtonHelp.Caption:=rsHelp;
   BtnSave.Caption := rsSave;
   BtnSaveAs.Caption := rsSaveAs;
   BtnTiming.Caption:=rsTimingEstima;

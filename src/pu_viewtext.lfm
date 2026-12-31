@@ -6,6 +6,7 @@ object f_viewtext: Tf_viewtext
   ActiveControl = Memo1
   ClientHeight = 455
   ClientWidth = 677
+  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnCreate = FormCreate
   OnShow = FormShow
@@ -43,19 +44,19 @@ object f_viewtext: Tf_viewtext
       Anchors = [akTop, akRight]
       Cancel = True
       Caption = 'Close'
-      OnClick = btnCloseClick
       ParentFont = False
       TabOrder = 0
+      OnClick = btnCloseClick
     end
     object ActionButton: TSpeedButton
       AnchorSideTop.Control = btnClose
       AnchorSideRight.Control = btnClose
       AnchorSideBottom.Control = btnClose
       AnchorSideBottom.Side = asrBottom
-      Left = 500
+      Left = 494
       Height = 25
       Top = 4
-      Width = 81
+      Width = 87
       AllowAllUp = True
       Anchors = [akTop, akRight, akBottom]
       AutoSize = True
@@ -86,8 +87,8 @@ object f_viewtext: Tf_viewtext
         Top = 0
         Width = 215
         BorderSpacing.Left = 8
-        OnKeyDown = edSearchKeyDown
         TabOrder = 0
+        OnKeyDown = edSearchKeyDown
       end
       object btnSearch: TButton
         AnchorSideLeft.Control = edSearch
@@ -100,9 +101,20 @@ object f_viewtext: Tf_viewtext
         Width = 91
         BorderSpacing.Left = 7
         Caption = 'Search'
-        OnClick = btnSearchClick
         TabOrder = 1
+        OnClick = btnSearchClick
       end
+    end
+    object ButtonHelp: TButton
+      Left = 400
+      Height = 25
+      Top = 4
+      Width = 76
+      Anchors = [akTop, akRight]
+      Caption = 'Help'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = ButtonHelpClick
     end
   end
 end

@@ -81,6 +81,7 @@ var aboutmsg: string;
 begin
   caption:=rsAbout+' CCDciel';
   BtnClose.Caption:=rsClose;
+  ButtonHelp.Caption:=rsHelp;
   TabSheet1.Caption:=rsAbout;
   TabSheet2.Caption:=rsLicenseAgree;
   aboutmsg:='CCDciel '+crlf;

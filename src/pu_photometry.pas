@@ -83,6 +83,7 @@ begin
   GroupBoxRefStar.Caption:=rsUseAsReferen;
   ButtonSetRefMag.Caption:=rsSetMagnitude;
   ButtonClose.Caption:=rsClose;
+  ButtonHelp.Caption:=rsHelp;
 end;
 
 procedure Tf_photometry.ButtonCloseClick(Sender: TObject);

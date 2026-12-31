@@ -149,6 +149,7 @@ begin
   btnCancel.Caption := rsCancel;
   btnNext.Caption:=rsNext;
   btnSave.Caption:=rsSave;
+  ButtonHelp.Caption:=rsHelp;
 end;
 
 procedure Tf_focusercalibration.FormShow(Sender: TObject);

@@ -269,6 +269,7 @@ end;
 procedure Tf_polaralign2.SetLang;
 begin
   Caption:=rsPolarAlignme;
+  ButtonHelp.Caption:=rsHelp;
   ButtonStart.Caption:=rsStart;
   ButtonAbort1.Caption:=rsCancel;
   ButtonAbort2.Caption:=rsCancel;
