@@ -45,6 +45,7 @@ type
     Button1: TButton;
     Button2: TButton;
     Button4: TButton;
+    ButtonHelp: TButton;
     FontDialog1: TFontDialog;
     Label2: TLabel;
     Panel4: TPanel;
@@ -77,6 +78,7 @@ type
     ToolButton8: TToolButton;
     ToolButton9: TToolButton;
     procedure Button4Click(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure ButtonRunClick(Sender: TObject);
     procedure ButtonStepIntoClick(Sender: TObject);
     procedure ButtonStopClick(Sender: TObject);
@@ -231,6 +233,11 @@ begin
     else
       SynEdit1.Font.Style:=[];
   end;
+end;
+
+procedure Tf_scripteditor.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_scripteditor.ButtonStopClick(Sender: TObject);

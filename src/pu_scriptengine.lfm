@@ -7,6 +7,7 @@ object f_scriptengine: Tf_scriptengine
   Caption = 'f_scriptengine'
   ClientHeight = 320
   ClientWidth = 404
+  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnCreate = FormCreate
   OnDestroy = FormDestroy
@@ -47,8 +48,19 @@ object f_scriptengine: Tf_scriptengine
       Top = 5
       Width = 107
       Caption = 'Stop script'
-      OnClick = btnStopClick
       TabOrder = 0
+      OnClick = btnStopClick
+    end
+    object ButtonHelp: TButton
+      Left = 8
+      Height = 25
+      Top = 5
+      Width = 76
+      Anchors = [akTop, akRight]
+      Caption = 'Help'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = ButtonHelpClick
     end
   end
   object ShutdownTimer: TTimer

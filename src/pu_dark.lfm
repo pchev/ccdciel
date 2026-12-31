@@ -122,4 +122,15 @@ object f_dark: Tf_dark
     TabOrder = 6
     OnChange = cbMultiExpChange
   end
+  object ButtonHelp: TButton
+    Left = 16
+    Height = 25
+    Top = 240
+    Width = 76
+    Anchors = [akTop, akRight]
+    Caption = 'Help'
+    ParentFont = False
+    TabOrder = 7
+    OnClick = ButtonHelpClick
+  end
 end

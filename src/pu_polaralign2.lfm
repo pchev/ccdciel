@@ -7,6 +7,7 @@ object f_polaralign2: Tf_polaralign2
   ClientHeight = 443
   ClientWidth = 351
   FormStyle = fsStayOnTop
+  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnCreate = FormCreate
   OnDestroy = FormDestroy
@@ -32,8 +33,8 @@ object f_polaralign2: Tf_polaralign2
       TabOrder = 0
       object TabSheetStart: TTabSheet
         Caption = 'TabSheetStart'
-        ClientHeight = 70
-        ClientWidth = 345
+        ClientHeight = 74
+        ClientWidth = 349
         object ButtonStart: TButton
           AnchorSideTop.Control = GotoPosition
           AnchorSideTop.Side = asrCenter
@@ -42,46 +43,57 @@ object f_polaralign2: Tf_polaralign2
           Top = 17
           Width = 75
           Caption = 'Start'
-          OnClick = ButtonStartClick
           TabOrder = 0
+          OnClick = ButtonStartClick
         end
         object GotoPosition: TComboBox
           Left = 8
           Height = 32
           Top = 13
           Width = 216
-          ItemHeight = 18
-          OnChange = GotoPositionChange
+          ItemHeight = 24
           Style = csDropDownList
           TabOrder = 1
+          OnChange = GotoPositionChange
+        end
+        object ButtonHelp: TButton
+          Left = 8
+          Height = 25
+          Top = 48
+          Width = 76
+          Anchors = [akTop, akRight]
+          Caption = 'Help'
+          ParentFont = False
+          TabOrder = 2
+          OnClick = ButtonHelpClick
         end
       end
       object TabSheetAuto: TTabSheet
         Caption = 'TabSheetAuto'
-        ClientHeight = 70
-        ClientWidth = 345
+        ClientHeight = 74
+        ClientWidth = 349
         object ButtonAbort1: TButton
           Left = 230
           Height = 25
           Top = 16
           Width = 75
           Caption = 'Abort'
-          OnClick = ButtonAbortClick
           TabOrder = 0
+          OnClick = ButtonAbortClick
         end
       end
       object TabSheetMove1: TTabSheet
         Caption = 'TabSheetMove1'
-        ClientHeight = 70
-        ClientWidth = 345
+        ClientHeight = 74
+        ClientWidth = 349
         object ButtonMove: TButton
           Left = 110
           Height = 25
           Top = 16
           Width = 95
           Caption = 'Move'
-          OnClick = ButtonMoveClick
           TabOrder = 0
+          OnClick = ButtonMoveClick
         end
         object ButtonNext: TButton
           AnchorSideTop.Control = ButtonMove
@@ -90,8 +102,8 @@ object f_polaralign2: Tf_polaralign2
           Top = 16
           Width = 75
           Caption = 'Next'
-          OnClick = ButtonNextClick
           TabOrder = 1
+          OnClick = ButtonNextClick
         end
         object ButtonAbort2: TButton
           AnchorSideTop.Control = ButtonMove
@@ -100,23 +112,23 @@ object f_polaralign2: Tf_polaralign2
           Top = 16
           Width = 75
           Caption = 'Abort'
-          OnClick = ButtonAbortClick
           TabOrder = 2
+          OnClick = ButtonAbortClick
         end
       end
       object TabSheetAdjust: TTabSheet
         Caption = 'TabSheetAdjust'
-        ClientHeight = 70
-        ClientWidth = 345
+        ClientHeight = 74
+        ClientWidth = 349
         object BtnLock: TToggleBox
           Left = 8
           Height = 25
           Top = 32
           Width = 132
           Caption = 'Lock overlay'
-          OnClick = BtnLockClick
           ParentFont = False
           TabOrder = 0
+          OnClick = BtnLockClick
         end
         object ButtonClose: TButton
           Left = 230
@@ -124,31 +136,31 @@ object f_polaralign2: Tf_polaralign2
           Top = 32
           Width = 75
           Caption = 'Close'
-          OnClick = ButtonCloseClick
           TabOrder = 1
+          OnClick = ButtonCloseClick
         end
         object SolveUpdate: TCheckBox
           Left = 8
           Height = 22
           Top = 3
-          Width = 106
+          Width = 102
           Caption = 'SolveUpdate'
-          OnClick = SolveUpdateClick
           TabOrder = 2
+          OnClick = SolveUpdateClick
         end
       end
       object TabSheetMove2: TTabSheet
         Caption = 'TabSheetMove2'
-        ClientHeight = 70
-        ClientWidth = 345
+        ClientHeight = 74
+        ClientWidth = 349
         object ButtonContinue: TButton
           Left = 230
           Height = 25
           Top = 16
           Width = 75
           Caption = 'OK'
-          OnClick = ButtonContinueClick
           TabOrder = 0
+          OnClick = ButtonContinueClick
         end
         object ButtonAbort3: TButton
           Left = 8
@@ -156,8 +168,8 @@ object f_polaralign2: Tf_polaralign2
           Top = 16
           Width = 75
           Caption = 'Abort'
-          OnClick = ButtonAbortClick
           TabOrder = 1
+          OnClick = ButtonAbortClick
         end
       end
     end

@@ -330,6 +330,17 @@ object f_focusercalibration: Tf_focusercalibration
       TabOrder = 3
       OnClick = btnStartClick
     end
+    object ButtonHelp: TButton
+      Left = 29
+      Height = 25
+      Top = 4
+      Width = 76
+      Anchors = [akTop, akRight]
+      Caption = 'Help'
+      ParentFont = False
+      TabOrder = 4
+      OnClick = ButtonHelpClick
+    end
   end
   object FitSource: TListChartSource
     Left = 80

@@ -7,6 +7,7 @@ object f_goto: Tf_goto
   ClientHeight = 357
   ClientWidth = 337
   FormStyle = fsSystemStayOnTop
+  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnCreate = FormCreate
   OnShow = FormShow
@@ -27,9 +28,9 @@ object f_goto: Tf_goto
       Top = 12
       Width = 88
       Caption = 'Search'
-      OnClick = BtnSearchClick
       ParentFont = False
       TabOrder = 0
+      OnClick = BtnSearchClick
     end
     object Ra: TEdit
       Left = 120
@@ -37,9 +38,9 @@ object f_goto: Tf_goto
       Top = 48
       Width = 111
       Constraints.MaxHeight = 28
-      OnChange = CenterChange
       ParentFont = False
       TabOrder = 1
+      OnChange = CenterChange
     end
     object De: TEdit
       Left = 120
@@ -47,9 +48,9 @@ object f_goto: Tf_goto
       Top = 85
       Width = 111
       Constraints.MaxHeight = 28
-      OnChange = CenterChange
       ParentFont = False
       TabOrder = 2
+      OnChange = CenterChange
     end
     object Obj: TEdit
       Left = 120
@@ -57,9 +58,9 @@ object f_goto: Tf_goto
       Top = 10
       Width = 111
       Constraints.MaxHeight = 28
-      OnKeyDown = ObjKeyDown
       ParentFont = False
       TabOrder = 3
+      OnKeyDown = ObjKeyDown
     end
     object Label1: TLabel
       AnchorSideTop.Control = Ra
@@ -170,9 +171,9 @@ object f_goto: Tf_goto
       Top = 12
       Width = 75
       Caption = 'Compute'
-      OnClick = BtnComputeClick
       ParentFont = False
       TabOrder = 1
+      OnClick = BtnComputeClick
     end
   end
   object PanelAltAz: TPanel
@@ -229,9 +230,9 @@ object f_goto: Tf_goto
       Width = 249
       Caption = 'Use astrometry to refine the position'
       Checked = True
-      OnChange = GotoAstrometryChange
       State = cbChecked
       TabOrder = 0
+      OnChange = GotoAstrometryChange
     end
     object SpectroGuiding: TCheckBox
       Left = 40
@@ -274,7 +275,7 @@ object f_goto: Tf_goto
     ParentFont = False
     TabOrder = 0
     object Button2: TButton
-      Left = 130
+      Left = 128
       Height = 25
       Top = 8
       Width = 76
@@ -291,9 +292,20 @@ object f_goto: Tf_goto
       Width = 76
       Anchors = [akTop, akRight]
       Caption = 'Goto'
-      OnClick = ButtonOKClick
       ParentFont = False
       TabOrder = 1
+      OnClick = ButtonOKClick
+    end
+    object ButtonHelp: TButton
+      Left = 29
+      Height = 25
+      Top = 8
+      Width = 76
+      Anchors = [akTop, akRight]
+      Caption = 'Help'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = ButtonHelpClick
     end
   end
 end

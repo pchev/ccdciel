@@ -6,6 +6,7 @@ object f_newscript: Tf_newscript
   AutoSize = True
   ClientHeight = 134
   ClientWidth = 320
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnShow = FormShow
   object PanelDownload: TPanel
@@ -24,8 +25,8 @@ object f_newscript: Tf_newscript
       Top = 16
       Width = 187
       Caption = 'Download'
-      OnClick = ButtonDownloadClick
       TabOrder = 0
+      OnClick = ButtonDownloadClick
     end
     object Label3: TLabel
       Left = 6
@@ -94,6 +95,17 @@ object f_newscript: Tf_newscript
       Caption = 'OK'
       ModalResult = 1
       TabOrder = 1
+    end
+    object ButtonHelp: TButton
+      Left = 8
+      Height = 25
+      Top = 8
+      Width = 76
+      Anchors = [akTop, akRight]
+      Caption = 'Help'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = ButtonHelpClick
     end
   end
 end

@@ -48,6 +48,7 @@ type
   Tf_focusercalibration = class(TForm)
     btnNext: TButton;
     btnSave: TButton;
+    ButtonHelp: TButton;
     cbDirection: TComboBox;
     Label5: TLabel;
     Label6: TLabel;
@@ -79,6 +80,7 @@ type
     procedure btnCancelClick(Sender: TObject);
     procedure btnNextClick(Sender: TObject);
     procedure btnSaveClick(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: boolean);
     procedure FormCreate(Sender: TObject);
@@ -198,6 +200,11 @@ procedure Tf_focusercalibration.btnSaveClick(Sender: TObject);
 begin
   Saveconfig;
   ModalResult:=mrOK;
+end;
+
+procedure Tf_focusercalibration.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_focusercalibration.FormClose(Sender: TObject; var CloseAction: TCloseAction);

@@ -34,6 +34,7 @@ type
 
   Tf_autoexposurestep = class(TForm)
     btnOK: TButton;
+    ButtonHelp: TButton;
     cbRef: TComboBox;
     Exposure: TFloatSpinEditEx;
     MaxExp: TFloatSpinEditEx;
@@ -51,6 +52,7 @@ type
     Label5: TLabel;
     Magnitude: TFloatSpinEditEx;
     Label2: TLabel;
+    procedure ButtonHelpClick(Sender: TObject);
     procedure cbRefChange(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
@@ -153,6 +155,11 @@ begin
       lockref:=false;
     end;
   end;
+end;
+
+procedure Tf_autoexposurestep.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_autoexposurestep.UpdateRef;

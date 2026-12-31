@@ -12,6 +12,7 @@ type
   { Tf_downloadscript }
 
   Tf_downloadscript = class(TForm)
+    ButtonHelp: TButton;
     ButtonRefresh: TButton;
     ButtonDownload: TButton;
     ButtonCancel: TButton;
@@ -21,6 +22,7 @@ type
     StringGrid1: TStringGrid;
     procedure ButtonCancelClick(Sender: TObject);
     procedure ButtonDownloadClick(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure ButtonRefreshClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -198,6 +200,11 @@ begin
       ModalResult:=mrOK;
     end;
   end;
+end;
+
+procedure Tf_downloadscript.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 function Tf_downloadscript.DownloadScript(fn,dfn: string): boolean;

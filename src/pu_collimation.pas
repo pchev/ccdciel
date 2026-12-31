@@ -41,6 +41,7 @@ type
     BtnCenter: TButton;
     BtnStopSplit: TButton;
     BtnStopInspection: TButton;
+    ButtonHelp: TButton;
     CircleNum: TSpinEditEx;
     PanelCircle: TPanel;
     Label1: TLabel;
@@ -74,6 +75,7 @@ type
     procedure BtnStopClick(Sender: TObject);
     procedure BtnStopInspectionClick(Sender: TObject);
     procedure BtnStopSplitClick(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure CircleNumChange(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCreate(Sender: TObject);
@@ -181,6 +183,11 @@ end;
 procedure Tf_collimation.BtnStopSplitClick(Sender: TObject);
 begin
   if Assigned(FonStopSplit) then FonStopSplit(self);
+end;
+
+procedure Tf_collimation.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_collimation.BtnApplySplitClick(Sender: TObject);

@@ -7,6 +7,7 @@ object f_sensoranalysis: Tf_sensoranalysis
   ClientHeight = 803
   ClientWidth = 1222
   FormStyle = fsStayOnTop
+  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnCreate = FormCreate
   OnShow = FormShow
@@ -25,8 +26,8 @@ object f_sensoranalysis: Tf_sensoranalysis
       Top = 13
       Width = 54
       Caption = 'Close'
-      OnClick = ButtonCloseClick
       TabOrder = 0
+      OnClick = ButtonCloseClick
     end
     object StepButton1: TButton
       Left = 173
@@ -34,8 +35,8 @@ object f_sensoranalysis: Tf_sensoranalysis
       Top = 13
       Width = 154
       Caption = 'Start'
-      OnClick = StepButton1Click
       TabOrder = 1
+      OnClick = StepButton1Click
     end
     object Button1: TButton
       Left = 392
@@ -43,8 +44,8 @@ object f_sensoranalysis: Tf_sensoranalysis
       Top = 13
       Width = 126
       Caption = 'Data to clipboard'
-      OnClick = Button1Click
       TabOrder = 2
+      OnClick = Button1Click
     end
     object Button2: TButton
       Left = 589
@@ -52,8 +53,19 @@ object f_sensoranalysis: Tf_sensoranalysis
       Top = 13
       Width = 53
       Caption = 'Abort'
-      OnClick = Button2Click
       TabOrder = 3
+      OnClick = Button2Click
+    end
+    object ButtonHelp: TButton
+      Left = 24
+      Height = 25
+      Top = 13
+      Width = 76
+      Anchors = [akTop, akRight]
+      Caption = 'Help'
+      ParentFont = False
+      TabOrder = 4
+      OnClick = ButtonHelpClick
     end
   end
   object Instructions: TMemo
@@ -245,7 +257,7 @@ object f_sensoranalysis: Tf_sensoranalysis
       ChildSizing.ShrinkVertical = crsScaleChilds
       ChildSizing.Layout = cclLeftToRightThenTopToBottom
       ChildSizing.ControlsPerLine = 1
-      ClientHeight = 205
+      ClientHeight = 206
       ClientWidth = 109
       ParentShowHint = False
       ShowHint = True
@@ -259,7 +271,7 @@ object f_sensoranalysis: Tf_sensoranalysis
       end
       object RadioButton2: TRadioButton
         Left = 6
-        Height = 23
+        Height = 22
         Top = 23
         Width = 97
         TabOrder = 1
@@ -267,49 +279,49 @@ object f_sensoranalysis: Tf_sensoranalysis
       object RadioButton3: TRadioButton
         Left = 6
         Height = 23
-        Top = 46
+        Top = 45
         Width = 97
         TabOrder = 2
       end
       object RadioButton4: TRadioButton
         Left = 6
         Height = 23
-        Top = 69
+        Top = 68
         Width = 97
         TabOrder = 3
       end
       object RadioButton5: TRadioButton
         Left = 6
-        Height = 23
-        Top = 92
+        Height = 22
+        Top = 91
         Width = 97
         TabOrder = 4
       end
       object RadioButton6: TRadioButton
         Left = 6
         Height = 23
-        Top = 115
+        Top = 113
         Width = 97
         TabOrder = 5
       end
       object RadioButton7: TRadioButton
         Left = 6
         Height = 23
-        Top = 138
+        Top = 136
         Width = 97
         TabOrder = 6
       end
       object RadioButton8: TRadioButton
         Left = 6
         Height = 22
-        Top = 161
+        Top = 159
         Width = 97
         TabOrder = 7
       end
       object RadioButton9: TRadioButton
         Left = 6
-        Height = 22
-        Top = 183
+        Height = 25
+        Top = 181
         Width = 97
         Caption = 'None'
         Checked = True
@@ -331,7 +343,7 @@ object f_sensoranalysis: Tf_sensoranalysis
       ChildSizing.ShrinkVertical = crsScaleChilds
       ChildSizing.Layout = cclLeftToRightThenTopToBottom
       ChildSizing.ControlsPerLine = 1
-      ClientHeight = 205
+      ClientHeight = 206
       ClientWidth = 101
       TabOrder = 10
       object lin1: TRadioButton
@@ -343,7 +355,7 @@ object f_sensoranalysis: Tf_sensoranalysis
       end
       object lin2: TRadioButton
         Left = 6
-        Height = 23
+        Height = 22
         Top = 23
         Width = 89
         TabOrder = 1
@@ -351,49 +363,49 @@ object f_sensoranalysis: Tf_sensoranalysis
       object lin3: TRadioButton
         Left = 6
         Height = 23
-        Top = 46
+        Top = 45
         Width = 89
         TabOrder = 2
       end
       object lin4: TRadioButton
         Left = 6
         Height = 23
-        Top = 69
+        Top = 68
         Width = 89
         TabOrder = 3
       end
       object lin5: TRadioButton
         Left = 6
-        Height = 23
-        Top = 92
+        Height = 22
+        Top = 91
         Width = 89
         TabOrder = 4
       end
       object lin6: TRadioButton
         Left = 6
         Height = 23
-        Top = 115
+        Top = 113
         Width = 89
         TabOrder = 5
       end
       object lin7: TRadioButton
         Left = 6
         Height = 23
-        Top = 138
+        Top = 136
         Width = 89
         TabOrder = 6
       end
       object lin8: TRadioButton
         Left = 6
         Height = 22
-        Top = 161
+        Top = 159
         Width = 89
         TabOrder = 7
       end
       object RadioButton18: TRadioButton
         Left = 6
-        Height = 22
-        Top = 183
+        Height = 25
+        Top = 181
         Width = 89
         Caption = 'None'
         Checked = True
@@ -504,12 +516,12 @@ object f_sensoranalysis: Tf_sensoranalysis
     object Linearity: TTabSheet
       Caption = 'Linearity'
       ClientHeight = 350
-      ClientWidth = 726
+      ClientWidth = 724
       object Chart1: TChart
         Left = 0
         Height = 350
         Top = 0
-        Width = 726
+        Width = 724
         AxisList = <        
           item
             Marks.LabelBrush.Style = bsClear
@@ -548,12 +560,12 @@ object f_sensoranalysis: Tf_sensoranalysis
     object TabSheet1: TTabSheet
       Caption = 'Gain'
       ClientHeight = 350
-      ClientWidth = 726
+      ClientWidth = 724
       object Chart2: TChart
         Left = 0
         Height = 350
         Top = 0
-        Width = 726
+        Width = 724
         AxisList = <        
           item
             Marks.LabelBrush.Style = bsClear
@@ -585,12 +597,12 @@ object f_sensoranalysis: Tf_sensoranalysis
     object TabSheet2: TTabSheet
       Caption = 'Read noise'
       ClientHeight = 350
-      ClientWidth = 726
+      ClientWidth = 724
       object Chart3: TChart
         Left = 0
         Height = 350
         Top = 0
-        Width = 726
+        Width = 724
         AxisList = <        
           item
             Marks.LabelBrush.Style = bsClear
@@ -632,12 +644,12 @@ object f_sensoranalysis: Tf_sensoranalysis
     object TabSheet3: TTabSheet
       Caption = 'Full well'
       ClientHeight = 350
-      ClientWidth = 726
+      ClientWidth = 724
       object Chart4: TChart
         Left = 0
         Height = 350
         Top = 0
-        Width = 726
+        Width = 724
         AxisList = <        
           item
             Marks.LabelBrush.Style = bsClear
@@ -669,12 +681,12 @@ object f_sensoranalysis: Tf_sensoranalysis
     object TabSheet6: TTabSheet
       Caption = 'Charge persistence'
       ClientHeight = 350
-      ClientWidth = 726
+      ClientWidth = 724
       object Chart5: TChart
         Left = 0
         Height = 350
         Top = 0
-        Width = 726
+        Width = 724
         AxisList = <        
           item
             Marks.LabelFont.Color = clMenu
@@ -710,12 +722,12 @@ object f_sensoranalysis: Tf_sensoranalysis
     object TabSheet5: TTabSheet
       Caption = 'Dark current'
       ClientHeight = 350
-      ClientWidth = 726
+      ClientWidth = 724
       object Chart6: TChart
         Left = 0
         Height = 350
         Top = 0
-        Width = 726
+        Width = 724
         AxisList = <        
           item
             Marks.LabelBrush.Style = bsClear
@@ -756,7 +768,7 @@ object f_sensoranalysis: Tf_sensoranalysis
     object TabSheet4: TTabSheet
       Caption = 'Info'
       ClientHeight = 350
-      ClientWidth = 726
+      ClientWidth = 724
       OnShow = TabSheet4Show
       object GroupBox1: TGroupBox
         Left = 16
@@ -764,7 +776,7 @@ object f_sensoranalysis: Tf_sensoranalysis
         Top = 48
         Width = 248
         Caption = 'Reported by camera'
-        ClientHeight = 170
+        ClientHeight = 171
         ClientWidth = 244
         TabOrder = 0
         object Label5: TLabel
@@ -854,7 +866,7 @@ object f_sensoranalysis: Tf_sensoranalysis
         Top = 48
         Width = 424
         Caption = 'Measured'
-        ClientHeight = 170
+        ClientHeight = 171
         ClientWidth = 420
         TabOrder = 1
         object Label1: TLabel

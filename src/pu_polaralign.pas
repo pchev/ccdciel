@@ -41,6 +41,7 @@ type
     BtnStart: TButton;
     BtnCancel: TButton;
     BtnContinue: TButton;
+    ButtonHelp: TButton;
     Memo2: TMemo;
     SolveUpdate: TCheckBox;
     RefractionGroup: TRadioGroup;
@@ -74,6 +75,7 @@ type
     procedure BtnLockClick(Sender: TObject);
     procedure BtnStartClick(Sender: TObject);
     procedure BtnCancelClick(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure ExposeListItemClick(Sender: TObject; Index: integer);
     procedure ExposeListSelectionChange(Sender: TObject; User: boolean);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -340,6 +342,11 @@ end;
 procedure Tf_polaralign.BtnCancelClick(Sender: TObject);
 begin
   AbortAlignment;
+end;
+
+procedure Tf_polaralign.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_polaralign.BtnStartClick(Sender: TObject);

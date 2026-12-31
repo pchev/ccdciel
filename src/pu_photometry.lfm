@@ -9,6 +9,7 @@ object f_photometry: Tf_photometry
   Constraints.MinHeight = 323
   Constraints.MinWidth = 323
   FormStyle = fsStayOnTop
+  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnCreate = FormCreate
   object GroupBoxMeasurement: TGroupBox
@@ -18,13 +19,13 @@ object f_photometry: Tf_photometry
     Width = 327
     Align = alClient
     Caption = 'Measurement'
-    ClientHeight = 234
+    ClientHeight = 235
     ClientWidth = 323
     ParentFont = False
     TabOrder = 1
     object Memo1: TMemo
       Left = 0
-      Height = 234
+      Height = 235
       Top = 0
       Width = 323
       Align = alClient
@@ -43,7 +44,7 @@ object f_photometry: Tf_photometry
     Width = 327
     Align = alBottom
     Caption = 'Use as reference star'
-    ClientHeight = 40
+    ClientHeight = 41
     ClientWidth = 323
     ParentFont = False
     TabOrder = 0
@@ -52,11 +53,12 @@ object f_photometry: Tf_photometry
       Height = 32
       Top = 6
       Width = 93
+      MaxLength = 0
+      ParentFont = False
+      TabOrder = 0
       DecimalPlaces = 3
       MaxValue = 100
       MinValue = -100
-      ParentFont = False
-      TabOrder = 0
     end
     object ButtonSetRefMag: TButton
       AnchorSideTop.Control = RefMag
@@ -66,9 +68,9 @@ object f_photometry: Tf_photometry
       Top = 10
       Width = 153
       Caption = 'Set magnitude'
-      OnClick = ButtonSetRefMagClick
       ParentFont = False
       TabOrder = 1
+      OnClick = ButtonSetRefMagClick
     end
   end
   object Panel1: TPanel
@@ -87,9 +89,20 @@ object f_photometry: Tf_photometry
       Top = 4
       Width = 75
       Caption = 'Close'
-      OnClick = ButtonCloseClick
       ParentFont = False
       TabOrder = 0
+      OnClick = ButtonCloseClick
+    end
+    object ButtonHelp: TButton
+      Left = 19
+      Height = 25
+      Top = 4
+      Width = 76
+      Anchors = [akTop, akRight]
+      Caption = 'Help'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = ButtonHelpClick
     end
   end
 end

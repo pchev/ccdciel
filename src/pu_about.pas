@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 interface
 
-uses u_translation, UScaleDPI, u_global,
+uses u_translation, UScaleDPI, u_global, u_help,
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ComCtrls, StdCtrls, ExtCtrls;
 
 type
@@ -34,12 +34,14 @@ type
 
   Tf_about = class(TForm)
     BtnClose: TButton;
+    ButtonHelp: TButton;
     MemoGPL: TMemo;
     MemoAbout: TMemo;
     PageControl1: TPageControl;
     Panel1: TPanel;
     TabSheet1: TTabSheet;
     TabSheet2: TTabSheet;
+    procedure ButtonHelpClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
   private
@@ -61,6 +63,12 @@ procedure Tf_about.FormCreate(Sender: TObject);
 begin
   ScaleDPI(Self);
   SetLang;
+  SetHelp(self,hlpIndex);
+end;
+
+procedure Tf_about.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_about.FormShow(Sender: TObject);

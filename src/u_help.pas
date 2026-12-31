@@ -68,6 +68,7 @@ const
   hlpToolboxVisu = 'toolbox/visualisation.html';
   hlpToolboxCapt = 'toolbox/capture.html';
   hlpToolboxSeq = 'toolbox/sequence.html';
+  hlpToolboxSeqEdit = 'toolbox/sequence.html#sequence-editor';
   hlpToolboxTel = 'toolbox/telescope_mount.html';
   hlpToolboxFoc = 'toolbox/focuser.html';
   hlpToolboxFocusing = 'toolbox/star_profile.html';

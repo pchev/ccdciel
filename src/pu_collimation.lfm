@@ -7,6 +7,7 @@ object f_collimation: Tf_collimation
   ClientHeight = 320
   ClientWidth = 350
   FormStyle = fsStayOnTop
+  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnCreate = FormCreate
   object PageControl1: TPageControl
@@ -21,64 +22,75 @@ object f_collimation: Tf_collimation
     object TabSheetInspection: TTabSheet
       Caption = 'Image inspection'
       ClientHeight = 285
-      ClientWidth = 346
+      ClientWidth = 344
       object Panel4: TPanel
         Left = 0
         Height = 40
         Top = 245
-        Width = 346
+        Width = 344
         Align = alBottom
         BevelOuter = bvNone
         ClientHeight = 40
-        ClientWidth = 346
+        ClientWidth = 344
         ParentFont = False
         TabOrder = 0
         object BtnStartInspection: TButton
-          Left = 93
+          Left = 165
           Height = 25
           Top = 8
           Width = 75
           Caption = 'Start'
-          OnClick = BtnStartInspectionClick
           ParentFont = False
           TabOrder = 0
+          OnClick = BtnStartInspectionClick
         end
         object BtnStopInspection: TButton
-          Left = 177
+          Left = 249
           Height = 25
           Top = 8
           Width = 75
           Caption = 'Stop'
-          OnClick = BtnStopInspectionClick
           ParentFont = False
           TabOrder = 1
+          OnClick = BtnStopInspectionClick
         end
         object BtnApplyInspection: TButton
-          Left = 8
+          Left = 80
           Height = 25
           Top = 8
           Width = 75
           Caption = 'Inspect'
-          OnClick = BtnApplyInspectionClick
           ParentFont = False
           TabOrder = 2
+          OnClick = BtnApplyInspectionClick
+        end
+        object ButtonHelp: TButton
+          Left = 0
+          Height = 25
+          Top = 8
+          Width = 76
+          Anchors = [akTop, akRight]
+          Caption = 'Help'
+          ParentFont = False
+          TabOrder = 3
+          OnClick = ButtonHelpClick
         end
       end
       object Panel5: TPanel
         Left = 0
         Height = 145
         Top = 100
-        Width = 346
+        Width = 344
         Align = alBottom
         BevelOuter = bvNone
         ClientHeight = 145
-        ClientWidth = 346
+        ClientWidth = 344
         TabOrder = 1
         object RadioGroupInspectionMode: TRadioGroup
           Left = 0
           Height = 72
           Top = 0
-          Width = 346
+          Width = 344
           Align = alTop
           AutoFill = True
           Caption = 'Mode'
@@ -89,25 +101,25 @@ object f_collimation: Tf_collimation
           ChildSizing.ShrinkVertical = crsScaleChilds
           ChildSizing.Layout = cclLeftToRightThenTopToBottom
           ChildSizing.ControlsPerLine = 2
-          ClientHeight = 42
-          ClientWidth = 342
+          ClientHeight = 43
+          ClientWidth = 340
           Columns = 2
           Items.Strings = (
             'Octagon'
             'Triangle'
           )
-          OnClick = RadioGroupInspectionModeClick
           TabOrder = 0
+          OnClick = RadioGroupInspectionModeClick
         end
         object PanelTriangle: TPanel
           Left = 0
           Height = 40
           Top = 72
-          Width = 346
+          Width = 344
           Align = alTop
           BevelOuter = bvNone
           ClientHeight = 40
-          ClientWidth = 346
+          ClientWidth = 344
           TabOrder = 1
           object TriangleAngle: TFloatSpinEditEx
             AnchorSideTop.Control = PanelTriangle
@@ -139,7 +151,7 @@ object f_collimation: Tf_collimation
         Left = 4
         Height = 88
         Top = 8
-        Width = 338
+        Width = 336
         Align = alClient
         AutoSize = False
         BorderSpacing.Top = 4
@@ -152,16 +164,16 @@ object f_collimation: Tf_collimation
     object TabSheet9panel: TTabSheet
       Caption = '9 panel image'
       ClientHeight = 285
-      ClientWidth = 346
+      ClientWidth = 344
       object Panel2: TPanel
         Left = 0
         Height = 40
         Top = 245
-        Width = 346
+        Width = 344
         Align = alBottom
         BevelOuter = bvNone
         ClientHeight = 40
-        ClientWidth = 346
+        ClientWidth = 344
         ParentFont = False
         TabOrder = 0
         object BtnStartSplit: TButton
@@ -170,9 +182,9 @@ object f_collimation: Tf_collimation
           Top = 8
           Width = 75
           Caption = 'Start'
-          OnClick = BtnStartSplitClick
           ParentFont = False
           TabOrder = 0
+          OnClick = BtnStartSplitClick
         end
         object BtnStopSplit: TButton
           Left = 177
@@ -180,9 +192,9 @@ object f_collimation: Tf_collimation
           Top = 8
           Width = 75
           Caption = 'Stop'
-          OnClick = BtnStopSplitClick
           ParentFont = False
           TabOrder = 1
+          OnClick = BtnStopSplitClick
         end
         object BtnApplySplit: TButton
           Left = 8
@@ -190,16 +202,16 @@ object f_collimation: Tf_collimation
           Top = 8
           Width = 75
           Caption = 'Apply'
-          OnClick = BtnApplySplitClick
           ParentFont = False
           TabOrder = 2
+          OnClick = BtnApplySplitClick
         end
       end
       object Label5: TLabel
         Left = 4
         Height = 88
         Top = 8
-        Width = 338
+        Width = 336
         Align = alClient
         AutoSize = False
         BorderSpacing.Top = 4
@@ -212,11 +224,11 @@ object f_collimation: Tf_collimation
         Left = 0
         Height = 145
         Top = 100
-        Width = 346
+        Width = 344
         Align = alBottom
         BevelOuter = bvNone
         ClientHeight = 145
-        ClientWidth = 346
+        ClientWidth = 344
         TabOrder = 1
         object TrackBarZoom: TTrackBar
           Left = 24
@@ -225,9 +237,9 @@ object f_collimation: Tf_collimation
           Width = 260
           Max = 50
           Min = 10
-          OnChange = TrackBarZoomChange
           Position = 10
           TickStyle = tsNone
+          OnChange = TrackBarZoomChange
           TabOrder = 0
         end
         object Label3: TLabel
@@ -258,9 +270,9 @@ object f_collimation: Tf_collimation
           Top = 99
           Width = 264
           Max = 100
-          OnChange = TrackBarMarginChange
           Position = 0
           TickStyle = tsNone
+          OnChange = TrackBarMarginChange
           TabOrder = 1
         end
       end
@@ -268,12 +280,12 @@ object f_collimation: Tf_collimation
     object TabSheetSingle: TTabSheet
       Caption = 'Single star'
       ClientHeight = 285
-      ClientWidth = 346
+      ClientWidth = 344
       object Label2: TLabel
         Left = 4
         Height = 165
         Top = 8
-        Width = 338
+        Width = 336
         Align = alClient
         AutoSize = False
         BorderSpacing.Top = 4
@@ -287,11 +299,11 @@ object f_collimation: Tf_collimation
         Left = 0
         Height = 40
         Top = 245
-        Width = 346
+        Width = 344
         Align = alBottom
         BevelOuter = bvNone
         ClientHeight = 40
-        ClientWidth = 346
+        ClientWidth = 344
         ParentFont = False
         TabOrder = 0
         object BtnStart: TButton
@@ -300,9 +312,9 @@ object f_collimation: Tf_collimation
           Top = 8
           Width = 75
           Caption = 'Start'
-          OnClick = BtnStartClick
           ParentFont = False
           TabOrder = 0
+          OnClick = BtnStartClick
         end
         object BtnStop: TButton
           Left = 177
@@ -310,9 +322,9 @@ object f_collimation: Tf_collimation
           Top = 8
           Width = 75
           Caption = 'Stop'
-          OnClick = BtnStopClick
           ParentFont = False
           TabOrder = 1
+          OnClick = BtnStopClick
         end
         object BtnCenter: TButton
           Left = 8
@@ -320,16 +332,16 @@ object f_collimation: Tf_collimation
           Top = 8
           Width = 75
           Caption = 'Center'
-          OnClick = BtnCenterClick
           ParentFont = False
           TabOrder = 2
+          OnClick = BtnCenterClick
         end
       end
       object LabelErrmsg: TLabel
         Left = 0
         Height = 19
         Top = 226
-        Width = 346
+        Width = 344
         Align = alBottom
         AutoSize = False
         ParentColor = False
@@ -338,10 +350,10 @@ object f_collimation: Tf_collimation
         Left = 0
         Height = 49
         Top = 177
-        Width = 346
+        Width = 344
         Align = alBottom
         ClientHeight = 49
-        ClientWidth = 346
+        ClientWidth = 344
         ParentFont = False
         TabOrder = 1
         object Label1: TLabel

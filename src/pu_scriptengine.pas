@@ -31,7 +31,7 @@ interface
 
 uses  u_global, u_utils, cu_fits, indiapi, cu_planetarium, fu_ccdtemp, fu_devicesconnection, UScaleDPI,
   fu_capture, fu_preview, fu_mount, cu_wheel, cu_mount, cu_camera, cu_focuser, cu_autoguider, cu_astrometry,
-  cu_dome, cu_rotator, cu_safety, cu_weather, pu_pause,
+  cu_dome, cu_rotator, cu_safety, cu_weather, pu_pause, u_help,
   fu_cover, cu_cover, fu_internalguider, fu_finder, cu_switch, fu_starprofile,
   Classes, SysUtils, FileUtil, LazFileUtils, Forms, process,
   u_translation, Controls, Graphics, Dialogs, ExtCtrls, CheckLst, Grids, StdCtrls;
@@ -67,12 +67,14 @@ type
 
   Tf_scriptengine = class(TForm)
     btnStop: TButton;
+    ButtonHelp: TButton;
     Panel1: TPanel;
     ShutdownTimer: TTimer;
     DelayedAsyncTimer: TTimer;
     ScriptGrid: TStringGrid;
     ListScriptTimer: TTimer;
     procedure btnStopClick(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure DelayedAsyncTimerTimer(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCreate(Sender: TObject);
@@ -330,6 +332,7 @@ begin
   FAstrometryGotoResult:=false;
   ScaleDPI(Self);
   SetLang;
+  SetHelp(self,hlpToolboxScript);
 end;
 
 procedure Tf_scriptengine.SetLang;
@@ -352,6 +355,11 @@ begin
     StopPython(i);
   end;
 
+end;
+
+procedure Tf_scriptengine.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_scriptengine.FormClose(Sender: TObject; var CloseAction: TCloseAction);

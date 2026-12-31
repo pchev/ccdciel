@@ -9,6 +9,7 @@ object f_scripteditor: Tf_scripteditor
   ClientWidth = 707
   Constraints.MinHeight = 400
   Constraints.MinWidth = 700
+  LCLVersion = '4.8.0.0'
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   OnShow = FormShow
@@ -89,8 +90,19 @@ object f_scripteditor: Tf_scripteditor
         Top = 4
         Width = 115
         Caption = 'Editor font'
-        OnClick = Button4Click
         TabOrder = 2
+        OnClick = Button4Click
+      end
+      object ButtonHelp: TButton
+        Left = 256
+        Height = 25
+        Top = 4
+        Width = 76
+        Anchors = [akTop, akRight]
+        Caption = 'Help'
+        ParentFont = False
+        TabOrder = 3
+        OnClick = ButtonHelpClick
       end
     end
   end
@@ -568,6 +580,10 @@ object f_scripteditor: Tf_scripteditor
             Command = emcSelectLine
             MoveCaret = True
           end>
+        MaxExtraMarksColums = 0
+        Options = [sgmoDeDuplicateMarksOnOverflow]
+        MarkupInfo.Background = clBtnFace
+        MarkupInfo.Foreground = clNone
       end
       object SynGutterSeparator1: TSynGutterSeparator
         Width = 2

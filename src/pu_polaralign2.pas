@@ -41,6 +41,7 @@ type
     ButtonAbort2: TButton;
     ButtonContinue: TButton;
     ButtonClose: TButton;
+    ButtonHelp: TButton;
     ButtonMove: TButton;
     ButtonNext: TButton;
     Memo2: TMemo;
@@ -70,6 +71,7 @@ type
     procedure ButtonAbortClick(Sender: TObject);
     procedure ButtonCloseClick(Sender: TObject);
     procedure ButtonContinueClick(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure ButtonMoveClick(Sender: TObject);
     procedure ButtonNextClick(Sender: TObject);
     procedure GotoPositionChange(Sender: TObject);
@@ -863,6 +865,11 @@ begin
   StartAdjustement;
   if FAborted then exit;
   ButtonNextClick(Sender);
+end;
+
+procedure Tf_polaralign2.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_polaralign2.InitAlignment;

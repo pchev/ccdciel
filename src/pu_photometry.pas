@@ -33,6 +33,7 @@ type
   { Tf_photometry }
 
   Tf_photometry = class(TForm)
+    ButtonHelp: TButton;
     ButtonSetRefMag: TButton;
     ButtonClose: TButton;
     RefMag: TFloatSpinEditEx;
@@ -41,6 +42,7 @@ type
     Memo1: TMemo;
     Panel1: TPanel;
     procedure ButtonCloseClick(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure ButtonSetRefMagClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCreate(Sender: TObject);
@@ -86,6 +88,11 @@ end;
 procedure Tf_photometry.ButtonCloseClick(Sender: TObject);
 begin
   Close;
+end;
+
+procedure Tf_photometry.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_photometry.SetMag(value:double);

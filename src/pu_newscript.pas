@@ -15,6 +15,7 @@ type
     BtnCancel: TButton;
     BtnOK: TButton;
     ButtonDownload: TButton;
+    ButtonHelp: TButton;
     Edit1: TEdit;
     Label1: TLabel;
     Label3: TLabel;
@@ -22,6 +23,7 @@ type
     PanelBottom: TPanel;
     PanelDownload: TPanel;
     procedure ButtonDownloadClick(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
   private
@@ -69,6 +71,11 @@ begin
     FDownloaded:=true;
     ModalResult:=mrOK;
   end;
+end;
+
+procedure Tf_newscript.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 end.

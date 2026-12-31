@@ -57,6 +57,7 @@ type
     BtnTiming: TButton;
     btnStarAutoexposure: TButton;
     btnApplyAll: TButton;
+    ButtonHelp: TButton;
     cbDarkNight: TCheckBox;
     cbSkip: TCheckBox;
     cbAstrometry: TCheckBox;
@@ -236,6 +237,7 @@ type
     procedure BtnInsertPopup(Sender: TObject);
     procedure BtnInsertPlanetariumClick(Sender: TObject);
     procedure BtnOptionsPopup(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure MenuExportCSVClick(Sender: TObject);
     procedure MenuImportCSVClick(Sender: TObject);
     procedure MenuPlanetariumMagnAllClick(Sender: TObject);
@@ -424,6 +426,7 @@ begin
   f_selectscript:=Tf_selectscript.Create(self);
   TermOpt.Checked[cbStopTracking]:=true;
   SetLang;
+  SetHelp(Self,hlpToolboxSeqEdit);
   LoadPlanList;
   LoadScriptList;
   LoadTypeList;
@@ -1521,6 +1524,11 @@ begin
 p:=Point(Tcontrol(Sender).Left,Tcontrol(Sender).Top+Tcontrol(Sender).Height);
 p:=Tcontrol(Sender).Parent.ClientToScreen(p);
 PopupOptions.PopUp(p.x,p.y);
+end;
+
+procedure Tf_EditTargets.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_EditTargets.MenuExportCSVClick(Sender: TObject);

@@ -52,6 +52,7 @@ type
     Button1: TButton;
     Button2: TButton;
     ButtonClose1: TButton;
+    ButtonHelp: TButton;
     Chart1: TChart;
     Chart1LineSeries1: TLineSeries;
     Chart2: TChart;
@@ -146,6 +147,7 @@ type
     procedure Button1Click(Sender: TObject);
     procedure Button2Click(Sender: TObject);
     procedure ButtonCloseClick(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure StepButton1Click(Sender: TObject);
     procedure FormCreate(Sender: TObject);
@@ -406,6 +408,11 @@ procedure Tf_sensoranalysis.ButtonCloseClick(Sender: TObject);
 begin
   stoploop := True;
   Close;
+end;
+
+procedure Tf_sensoranalysis.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 

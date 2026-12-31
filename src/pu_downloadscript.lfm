@@ -8,6 +8,7 @@ object f_downloadscript: Tf_downloadscript
   ClientWidth = 744
   Constraints.MinHeight = 200
   Constraints.MinWidth = 500
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnShow = FormShow
   object StringGrid1: TStringGrid
@@ -68,8 +69,8 @@ object f_downloadscript: Tf_downloadscript
       BorderSpacing.Right = 20
       Cancel = True
       Caption = 'Cancel'
-      OnClick = ButtonCancelClick
       TabOrder = 0
+      OnClick = ButtonCancelClick
     end
     object ButtonDownload: TButton
       AnchorSideLeft.Control = PanelBottom
@@ -79,8 +80,19 @@ object f_downloadscript: Tf_downloadscript
       Top = 8
       Width = 75
       Caption = 'Download'
-      OnClick = ButtonDownloadClick
       TabOrder = 1
+      OnClick = ButtonDownloadClick
+    end
+    object ButtonHelp: TButton
+      Left = 29
+      Height = 25
+      Top = 8
+      Width = 76
+      Anchors = [akTop, akRight]
+      Caption = 'Help'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = ButtonHelpClick
     end
   end
   object PanelTitle: TPanel
@@ -104,9 +116,9 @@ object f_downloadscript: Tf_downloadscript
       Anchors = [akTop, akRight]
       BorderSpacing.Right = 8
       Caption = 'Refresh the list'
-      OnClick = ButtonRefreshClick
       TabOrder = 0
       Visible = False
+      OnClick = ButtonRefreshClick
     end
   end
   object DownloadDialog1: TDownloadDialog

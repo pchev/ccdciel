@@ -730,11 +730,11 @@ object f_EditTargets: Tf_EditTargets
           Height = 194
           Top = 26
           Width = 390
-          HorzScrollBar.Page = 359
+          HorzScrollBar.Page = 338
           VertScrollBar.Page = 194
           Align = alClient
           ClientHeight = 194
-          ClientWidth = 369
+          ClientWidth = 390
           Color = clDefault
           ParentColor = False
           TabOrder = 1
@@ -1948,6 +1948,17 @@ object f_EditTargets: Tf_EditTargets
       Caption = 'Star autoexposure'
       TabOrder = 4
       OnClick = btnStarAutoexposureClick
+    end
+    object ButtonHelp: TButton
+      Left = 536
+      Height = 25
+      Top = 2
+      Width = 76
+      Anchors = [akTop, akRight]
+      Caption = 'Help'
+      ParentFont = False
+      TabOrder = 5
+      OnClick = ButtonHelpClick
     end
   end
   object Splitter1: TSplitter

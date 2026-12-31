@@ -6,6 +6,7 @@ object f_findercalibration: Tf_findercalibration
   Caption = 'Finder Calibration'
   ClientHeight = 301
   ClientWidth = 320
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   object PanelBottom: TPanel
     Left = 0
@@ -17,7 +18,7 @@ object f_findercalibration: Tf_findercalibration
     ClientWidth = 320
     TabOrder = 0
     object Button2: TButton
-      Left = 56
+      Left = 104
       Height = 25
       Top = 8
       Width = 75
@@ -34,6 +35,17 @@ object f_findercalibration: Tf_findercalibration
       Caption = 'OK'
       ModalResult = 1
       TabOrder = 1
+    end
+    object ButtonHelp: TButton
+      Left = 16
+      Height = 25
+      Top = 8
+      Width = 76
+      Anchors = [akTop, akRight]
+      Caption = 'Help'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = ButtonHelpClick
     end
   end
   object PanelTop: TPanel
@@ -134,8 +146,8 @@ object f_findercalibration: Tf_findercalibration
       Top = 80
       Width = 213
       Caption = 'Past from clipboard'
-      OnClick = ButtonPastClick
       TabOrder = 2
+      OnClick = ButtonPastClick
     end
     object ButtonSolve: TButton
       Left = 56
@@ -143,8 +155,8 @@ object f_findercalibration: Tf_findercalibration
       Top = 108
       Width = 213
       Caption = 'Solve main camera image'
-      OnClick = ButtonSolveClick
       TabOrder = 3
+      OnClick = ButtonSolveClick
     end
   end
 end

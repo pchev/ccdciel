@@ -14,6 +14,7 @@ type
   Tf_findercalibration = class(TForm)
     Button1: TButton;
     Button2: TButton;
+    ButtonHelp: TButton;
     ButtonPast: TButton;
     ButtonSolve: TButton;
     edDe: TEdit;
@@ -26,6 +27,7 @@ type
     Panel1: TPanel;
     PanelTop: TPanel;
     PanelBottom: TPanel;
+    procedure ButtonHelpClick(Sender: TObject);
     procedure ButtonPastClick(Sender: TObject);
     procedure ButtonSolveClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
@@ -83,6 +85,11 @@ begin
   else begin
     ShowMessage(Format(rsCannotInterp, [buf]));
   end;
+end;
+
+procedure Tf_findercalibration.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_findercalibration.ButtonSolveClick(Sender: TObject);

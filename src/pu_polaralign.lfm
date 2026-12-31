@@ -7,6 +7,7 @@ object f_polaralign: Tf_polaralign
   ClientHeight = 478
   ClientWidth = 354
   FormStyle = fsStayOnTop
+  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
@@ -24,14 +25,14 @@ object f_polaralign: Tf_polaralign
     TabOrder = 0
     object TabSheetStart: TTabSheet
       Caption = 'TabSheetStart'
-      ClientHeight = 474
-      ClientWidth = 350
+      ClientHeight = 478
+      ClientWidth = 354
       ParentFont = False
       object Label5: TLabel
         Left = 0
         Height = 32
         Top = 0
-        Width = 350
+        Width = 354
         Align = alTop
         AutoSize = False
         Caption = 'Polar alignment instruction'
@@ -40,9 +41,9 @@ object f_polaralign: Tf_polaralign
       end
       object Label1: TLabel
         Left = 0
-        Height = 182
+        Height = 186
         Top = 32
-        Width = 350
+        Width = 354
         Align = alClient
         AutoSize = False
         Caption = '...'
@@ -53,11 +54,11 @@ object f_polaralign: Tf_polaralign
       object Panel1: TPanel
         Left = 0
         Height = 55
-        Top = 419
-        Width = 350
+        Top = 423
+        Width = 354
         Align = alBottom
         ClientHeight = 55
-        ClientWidth = 350
+        ClientWidth = 354
         ParentFont = False
         TabOrder = 0
         object BtnStart: TButton
@@ -66,9 +67,9 @@ object f_polaralign: Tf_polaralign
           Top = 22
           Width = 75
           Caption = 'Start'
-          OnClick = BtnStartClick
           ParentFont = False
           TabOrder = 0
+          OnClick = BtnStartClick
         end
         object LabelMsg1: TLabel
           Left = 2
@@ -85,17 +86,28 @@ object f_polaralign: Tf_polaralign
           Left = 2
           Height = 22
           Top = 23
-          Width = 104
+          Width = 100
           Caption = 'Save images'
           ParentFont = False
           TabOrder = 1
+        end
+        object ButtonHelp: TButton
+          Left = 264
+          Height = 25
+          Top = 22
+          Width = 76
+          Anchors = [akTop, akRight]
+          Caption = 'Help'
+          ParentFont = False
+          TabOrder = 2
+          OnClick = ButtonHelpClick
         end
       end
       object MountSlewing: TRadioGroup
         Left = 0
         Height = 54
-        Top = 268
-        Width = 350
+        Top = 272
+        Width = 354
         Align = alBottom
         AutoFill = True
         Caption = 'Mount slewing'
@@ -107,44 +119,44 @@ object f_polaralign: Tf_polaralign
         ChildSizing.ShrinkVertical = crsScaleChilds
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 24
-        ClientWidth = 346
+        ClientHeight = 25
+        ClientWidth = 350
         Columns = 2
         ItemIndex = 0
         Items.Strings = (
           'Automatic'
           'Manual'
         )
-        OnClick = MountSlewingClick
         ParentFont = False
         TabOrder = 1
+        OnClick = MountSlewingClick
       end
       object Panel6: TPanel
         Left = 0
         Height = 97
-        Top = 322
-        Width = 350
+        Top = 326
+        Width = 354
         Align = alBottom
         BevelOuter = bvNone
         ClientHeight = 97
-        ClientWidth = 350
+        ClientWidth = 354
         ParentFont = False
         TabOrder = 2
         object PanelManualSlew: TPanel
           Left = 0
           Height = 97
           Top = 0
-          Width = 350
+          Width = 354
           Align = alClient
           ClientHeight = 97
-          ClientWidth = 350
+          ClientWidth = 354
           ParentFont = False
           TabOrder = 1
           object Label3: TLabel
             Left = 1
             Height = 95
             Top = 1
-            Width = 348
+            Width = 352
             Align = alClient
             AutoSize = False
             ParentColor = False
@@ -156,18 +168,18 @@ object f_polaralign: Tf_polaralign
           Left = 0
           Height = 97
           Top = 0
-          Width = 350
+          Width = 354
           Align = alClient
           BevelOuter = bvNone
           ClientHeight = 97
-          ClientWidth = 350
+          ClientWidth = 354
           ParentFont = False
           TabOrder = 0
           object RotDir: TRadioGroup
             Left = 0
             Height = 54
             Top = 0
-            Width = 350
+            Width = 354
             Align = alTop
             AutoFill = True
             Caption = 'Rotation direction'
@@ -179,8 +191,8 @@ object f_polaralign: Tf_polaralign
             ChildSizing.ShrinkVertical = crsScaleChilds
             ChildSizing.Layout = cclLeftToRightThenTopToBottom
             ChildSizing.ControlsPerLine = 2
-            ClientHeight = 24
-            ClientWidth = 346
+            ClientHeight = 25
+            ClientWidth = 350
             Columns = 2
             ItemIndex = 0
             Items.Strings = (
@@ -194,11 +206,11 @@ object f_polaralign: Tf_polaralign
             Left = 0
             Height = 43
             Top = 54
-            Width = 350
+            Width = 354
             Align = alClient
             BevelOuter = bvNone
             ClientHeight = 43
-            ClientWidth = 350
+            ClientWidth = 354
             ParentFont = False
             TabOrder = 1
             object RotAngle: TSpinEditEx
@@ -243,8 +255,8 @@ object f_polaralign: Tf_polaralign
       object RefractionGroup: TRadioGroup
         Left = 0
         Height = 54
-        Top = 214
-        Width = 350
+        Top = 218
+        Width = 354
         Align = alBottom
         AutoFill = True
         Caption = 'Alignment on'
@@ -255,8 +267,8 @@ object f_polaralign: Tf_polaralign
         ChildSizing.ShrinkVertical = crsScaleChilds
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 24
-        ClientWidth = 346
+        ClientHeight = 25
+        ClientWidth = 350
         Columns = 2
         ItemIndex = 0
         Items.Strings = (
@@ -269,14 +281,14 @@ object f_polaralign: Tf_polaralign
     end
     object TabSheetExpose: TTabSheet
       Caption = 'TabSheetExpose'
-      ClientHeight = 474
-      ClientWidth = 350
+      ClientHeight = 478
+      ClientWidth = 354
       ParentFont = False
       object ExposeList: TCheckListBox
         Left = 0
-        Height = 419
+        Height = 423
         Top = 0
-        Width = 350
+        Width = 354
         Align = alClient
         Items.Strings = (
           'Move to start position'
@@ -290,10 +302,10 @@ object f_polaralign: Tf_polaralign
           'Plate solve 3rd exposure'
         )
         ItemHeight = 26
-        OnItemClick = ExposeListItemClick
-        OnSelectionChange = ExposeListSelectionChange
         ParentFont = False
         TabOrder = 0
+        OnItemClick = ExposeListItemClick
+        OnSelectionChange = ExposeListSelectionChange
         Data = {
           09000000000000000000000000
         }
@@ -301,11 +313,11 @@ object f_polaralign: Tf_polaralign
       object Panel3: TPanel
         Left = 0
         Height = 55
-        Top = 419
-        Width = 350
+        Top = 423
+        Width = 354
         Align = alBottom
         ClientHeight = 55
-        ClientWidth = 350
+        ClientWidth = 354
         ParentFont = False
         TabOrder = 1
         object BtnCancel: TButton
@@ -314,9 +326,9 @@ object f_polaralign: Tf_polaralign
           Top = 22
           Width = 75
           Caption = 'Cancel'
-          OnClick = BtnCancelClick
           ParentFont = False
           TabOrder = 0
+          OnClick = BtnCancelClick
         end
         object LabelMsg2: TLabel
           Left = 2
@@ -333,25 +345,25 @@ object f_polaralign: Tf_polaralign
           Top = 22
           Width = 91
           Caption = 'Continue'
-          OnClick = BtnContinueClick
           ParentFont = False
           TabOrder = 1
+          OnClick = BtnContinueClick
         end
       end
     end
     object TabSheetCompute: TTabSheet
       Caption = 'TabSheetCompute'
-      ClientHeight = 474
-      ClientWidth = 350
+      ClientHeight = 478
+      ClientWidth = 354
       ParentFont = False
       object Panel4: TPanel
         Left = 0
         Height = 82
-        Top = 392
-        Width = 350
+        Top = 396
+        Width = 354
         Align = alBottom
         ClientHeight = 82
-        ClientWidth = 350
+        ClientWidth = 354
         ParentFont = False
         TabOrder = 0
         object BtnClose: TButton
@@ -360,9 +372,9 @@ object f_polaralign: Tf_polaralign
           Top = 48
           Width = 75
           Caption = 'Close'
-          OnClick = BtnCloseClick
           ParentFont = False
           TabOrder = 0
+          OnClick = BtnCloseClick
         end
         object LabelMsg3: TLabel
           Left = 2
@@ -379,25 +391,25 @@ object f_polaralign: Tf_polaralign
           Top = 48
           Width = 132
           Caption = 'Lock overlay'
-          OnClick = BtnLockClick
           ParentFont = False
           TabOrder = 1
+          OnClick = BtnLockClick
         end
         object SolveUpdate: TCheckBox
           Left = 2
           Height = 22
           Top = 24
-          Width = 106
+          Width = 102
           Caption = 'SolveUpdate'
-          OnClick = SolveUpdateClick
           TabOrder = 2
+          OnClick = SolveUpdateClick
         end
       end
       object Memo1: TMemo
         Left = 0
-        Height = 342
+        Height = 346
         Top = 0
-        Width = 350
+        Width = 354
         Align = alClient
         Color = clWindow
         Font.Color = clWindowText
@@ -407,8 +419,8 @@ object f_polaralign: Tf_polaralign
       object Memo2: TMemo
         Left = 0
         Height = 50
-        Top = 342
-        Width = 350
+        Top = 346
+        Width = 354
         Align = alBottom
         Font.Height = 30
         Font.Style = [fsBold]

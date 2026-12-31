@@ -6,6 +6,7 @@ object f_about: Tf_about
   Caption = 'f_about'
   ClientHeight = 505
   ClientWidth = 475
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnShow = FormShow
   object PageControl1: TPageControl
@@ -20,12 +21,12 @@ object f_about: Tf_about
     TabOrder = 0
     object TabSheet1: TTabSheet
       Caption = 'About'
-      ClientHeight = 422
+      ClientHeight = 420
       ClientWidth = 469
       ParentFont = False
       object MemoAbout: TMemo
         Left = 0
-        Height = 422
+        Height = 420
         Top = 0
         Width = 469
         Align = alClient
@@ -40,14 +41,14 @@ object f_about: Tf_about
     end
     object TabSheet2: TTabSheet
       Caption = 'License agreement'
-      ClientHeight = 422
+      ClientHeight = 420
       ClientWidth = 469
       ParentFont = False
       object MemoGPL: TMemo
         Left = 0
         Height = 420
         Top = 0
-        Width = 460
+        Width = 469
         Align = alClient
         BorderStyle = bsNone
         Color = clWindow
@@ -269,6 +270,17 @@ object f_about: Tf_about
       ModalResult = 11
       ParentFont = False
       TabOrder = 0
+    end
+    object ButtonHelp: TButton
+      Left = 24
+      Height = 25
+      Top = 11
+      Width = 76
+      Anchors = [akTop, akRight]
+      Caption = 'Help'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = ButtonHelpClick
     end
   end
 end

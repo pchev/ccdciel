@@ -35,6 +35,7 @@ type
   Tf_goto = class(TForm)
     BtnCompute: TButton;
     BtnSearch: TButton;
+    ButtonHelp: TButton;
     ButtonOK: TButton;
     Button2: TButton;
     BrightStarOffset: TCheckBox;
@@ -63,6 +64,7 @@ type
     Ra: TEdit;
     procedure BtnSearchClick(Sender: TObject);
     procedure BtnComputeClick(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure ButtonOKClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCreate(Sender: TObject);
@@ -277,6 +279,11 @@ begin
   if f_compute.ModalResult=mrOK then begin
     pxsz.Text:=f_compute.ImgScale.Text;
   end;
+end;
+
+procedure Tf_goto.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_goto.ButtonOKClick(Sender: TObject);

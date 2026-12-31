@@ -36,6 +36,7 @@ type
   Tf_dark = class(TForm)
     btnStart: TButton;
     btnCancel: TButton;
+    ButtonHelp: TButton;
     cbMultiExp: TCheckBox;
     Label1: TLabel;
     Label2: TLabel;
@@ -48,6 +49,7 @@ type
     Stackcount: TSpinEdit;
     procedure btnCancelClick(Sender: TObject);
     procedure btnStartClick(Sender: TObject);
+    procedure ButtonHelpClick(Sender: TObject);
     procedure cbMultiExpChange(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -171,6 +173,11 @@ begin
      Frunning:=false;
      EndExposure(self);
   end;
+end;
+
+procedure Tf_dark.ButtonHelpClick(Sender: TObject);
+begin
+  ShowHelp;
 end;
 
 procedure Tf_dark.EndExposure(Sender: TObject);
