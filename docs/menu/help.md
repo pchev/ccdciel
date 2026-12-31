@@ -47,7 +47,7 @@ Some help to use the software.
 
 <!-- -->
 
-- **Download latest version** open the SourceForge download page. Ignore
+- **Download latest version** open the last release download page. Ignore
   this entry if you use a package from your Linux distribution.
 
 <!-- -->
