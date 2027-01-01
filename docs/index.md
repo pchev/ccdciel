@@ -20,9 +20,8 @@ Look at [AlpacaBridge](https://www.openastro.net/){:target="_blank"} for device 
 via an SBC at the telescope pier.
 
 You can use CCDciel on Windows, macOS or Linux.  
-To install the program, look a the [installation
-instruction](installation/) for your computer and
-[download from the latest release](https://github.com/pchev/ccdciel/releases){:target="_blank"} for the
+To install the program, look a the [installation instruction](installation/) for your computer and
+[download from the latest release](https://github.com/pchev/ccdciel/releases/latest){:target="_blank"} for the
 platform you need, always get the latest version as it is frequently
 improved!  
 The program is still in beta version but it is now stable and run

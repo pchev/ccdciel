@@ -13,6 +13,9 @@ The CCDciel installer is available in 32bit and 64bit. The 64bit version
 is recommended, install the 32bit version only if you need an old ASCOM
 driver that only work in 32bit.
 
+You can download the setup installer from the 
+[latest release](https://github.com/pchev/ccdciel/releases/latest){:target="_blank"} link.
+
 To use the devices connected to your Windows computer you need the
 latest [ASCOM platform](http://ascom-standards.org/){:target="_blank"} and the most recent
 drivers for your hardware.
@@ -20,9 +23,6 @@ drivers for your hardware.
 But you can also use the devices connected to a remote Alpaca, or a
 remote Linux system (a Raspberry PI for example) using the INDI
 protocol.
-
-You can download the setup installer from the 
-[latest release](https://github.com/pchev/ccdciel/releases){:target="_blank"} link.
 
 See also the list of the [optional
 dependencies](external/) to install to take full

@@ -15,7 +15,7 @@ On Gentoo Linux use the overlay available here:
 <https://github.com/jamesbates/gentoo-overlay>
 
 For other Linux system you can download rpm or tar packages from the
-latest release [download](https://github.com/pchev/ccdciel/releases){:target="_blank"}
+latest release [download](https://github.com/pchev/ccdciel/releases/latest){:target="_blank"}
 link.
 
 The requirement are Qt5, LibQt5Pas or Qt6, LibQt6Pas and
