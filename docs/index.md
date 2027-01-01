@@ -37,7 +37,7 @@ question about the software usage.
 
 In any case I will appreciate your help for testing this software and
 [reporting any
-bug](https://www.ap-i.net/mantis/set_project.php?project_id=3){:target="_blank"} or other
+bug](https://github.com/pchev/ccdciel/issues){:target="_blank"} or other
 problem you may encounter.
 
 The source code is available from

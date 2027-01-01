@@ -365,7 +365,7 @@ const
       ('https://vizier.cfa.harvard.edu/viz-bin/nph-sesame', 'CFA Harvard - USA'),
       ('https://vizier.idia.ac.za/viz-bin/nph-sesame', 'IDIA - South Africa'));
   URL_DOWNLOAD='https://github.com/pchev/ccdciel/releases';
-  URL_BUGREPORT='https://www.ap-i.net/mantis/set_project.php?project_id=3';
+  URL_BUGREPORT='https://github.com/pchev/ccdciel/issues';
   URL_CHANGELOG='https://groups.io/g/ccdciel/search?q=%23newversion&ct=1';
   URL_ONLINEHELP='https://pchev.github.io/ccdciel/';
   URL_USERGROUP='https://groups.io/g/ccdciel';

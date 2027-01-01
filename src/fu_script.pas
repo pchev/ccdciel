@@ -424,7 +424,7 @@ begin
     end
     else begin
       s.Add('# Python program for CCDciel');
-      s.Add('# see: https://www.ap-i.net/ccdciel/en/documentation/jsonrpc_reference');
+      s.Add('# https://pchev.github.io/ccdciel/scripts/jsonrpc_reference.html');
       s.Add('');
       s.Add('from ccdciel import ccdcielex');
       s.Add('');

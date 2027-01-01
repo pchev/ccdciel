@@ -172,7 +172,7 @@ problem](https://ascom-standards.org/About/ProblemSolving.htm). Both
 ASCOM and INDI have many simulator drivers for all kind of devices. If
 you can reproduce the error with the simulator please open directly a
 new issue in the [CCDciel bug
-tracker](https://www.ap-i.net/mantis/set_project.php?project_id=3),
+tracker](https://github.com/pchev/ccdciel/issues),
 otherwise see below.
 
 If you think there is compatibility issue between the device and CCDciel
@@ -189,7 +189,7 @@ ASCOM driver:
     *Open the menu File, Check conformance. Beware this will move/activate the device, be particularly careful when testing the telescope or dome.
     *After it complete, right click in the text, Select All, Copy. 
     *If the result show an error message you must contact the device manufacturer for a fix.
-    *If there is no error, create a new issue in the [[https://www.ap-i.net/mantis/set_project.php?project_id=3|CCDciel bug tracker]], give a description of the issue, and past the Conform result in the Additional information box, this report give me very important information about your device.
+    *If there is no error, create a new issue in the [[https://github.com/pchev/ccdciel/issues|CCDciel bug tracker]], give a description of the issue, and past the Conform result in the Additional information box, this report give me very important information about your device.
 
 INDI driver:
 
@@ -198,7 +198,7 @@ INDI driver:
     *Start a INDI client GUI, click Connect for the device.
     *In a terminal type the command: indi_getprop
     *Launch CCDciel and repeat the failed operation.
-    *Create a new issue in the [[https://www.ap-i.net/mantis/set_project.php?project_id=3|CCDciel bug tracker]], give a description of the issue, and past the indi_getprop result and the console log from the indiserver in the Additional information box.
+    *Create a new issue in the [[https://github.com/pchev/ccdciel/issues|CCDciel bug tracker]], give a description of the issue, and past the indi_getprop result and the console log from the indiserver in the Additional information box.
 
 ### I want to run CCDciel as administrator
 
