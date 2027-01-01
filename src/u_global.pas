@@ -370,8 +370,7 @@ const
   URL_ONLINEHELP='https://pchev.github.io/ccdciel/';
   URL_USERGROUP='https://groups.io/g/ccdciel';
   URL_PROGRAMSTATUS='http://localhost:$port';
-  URL_SCRIPTLIST='https://vega.ap-i.net/pub/ccdciel/scripts/script.list';
-  URL_SCRIPTDOWNLOAD='https://vega.ap-i.net/pub/ccdciel/scripts/';
+  URL_SCRIPTLIST='https://github.com/pchev/ccdciel/releases/download/scripts-v1.0/script.list';
   SkyFlatTxt='SkyFlat';
   ScriptTxt='Script';
   SwitchTxt='Switch';

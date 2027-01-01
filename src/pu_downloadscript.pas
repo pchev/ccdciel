@@ -28,7 +28,7 @@ type
     procedure FormShow(Sender: TObject);
     procedure StringGrid1Resize(Sender: TObject);
   private
-    FscriptName: string;
+    FscriptName, FDownloadURL: string;
     FDownloadNow: boolean;
     procedure SetLang;
     procedure LoadScriptList;
@@ -116,11 +116,16 @@ begin
     l:=TStringList.Create;
     repeat
       ReadLn(f,buf);
-      Splitarg(buf,';',l);
-      StringGrid1.RowCount:=StringGrid1.RowCount+1;
-      StringGrid1.Cells[0,StringGrid1.RowCount-1]:=l[0];
-      StringGrid1.Cells[1,StringGrid1.RowCount-1]:=l[1];
-      StringGrid1.Cells[2,StringGrid1.RowCount-1]:=l[2];
+      if copy(buf,1,4)='URL:' then begin
+        FDownloadURL:=Trim(Copy(buf,5,999))+'/';
+      end
+      else begin
+        Splitarg(buf,';',l);
+        StringGrid1.RowCount:=StringGrid1.RowCount+1;
+        StringGrid1.Cells[0,StringGrid1.RowCount-1]:=l[0];
+        StringGrid1.Cells[1,StringGrid1.RowCount-1]:=l[1];
+        StringGrid1.Cells[2,StringGrid1.RowCount-1]:=l[2];
+      end;
     until eof(f);
     CloseFile(f);
     l.Free;
@@ -212,7 +217,7 @@ function Tf_downloadscript.DownloadScript(fn,dfn: string): boolean;
 begin
   result:=false;
   DownloadDialog1.ConfirmDownload:=false;
-  DownloadDialog1.URL:=URL_SCRIPTDOWNLOAD+fn;
+  DownloadDialog1.URL:=FDownloadURL+fn;
   DownloadDialog1.SaveToFile:=dfn;
   result:=DownloadDialog1.Execute;
   if not Result then ShowMessage(DownloadDialog1.ResponseText);
