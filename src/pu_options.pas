@@ -34,13 +34,30 @@ type
   { Tf_option }
 
   Tf_option = class(TForm)
+    Button3: TButton;
+    FocaleFromDriverMain: TCheckBox;
+    FocaleFromDriverGuider: TCheckBox;
+    FocaleFromDriverFinder: TCheckBox;
+    FocaleLengthMain: TFloatSpinEditEx;
+    FocaleLengthFinder: TFloatSpinEditEx;
+    FocaleLengthGuider: TFloatSpinEditEx;
+    GroupBox17: TGroupBox;
+    Label12: TLabel;
+    Label13: TLabel;
+    Label15: TLabel;
+    Label198: TLabel;
+    Label199: TLabel;
+    Label200: TLabel;
     OnlineSearch: TComboBox;
     GainEdit: TSpinEditEx;
     ISObox: TComboBox;
     Label197: TLabel;
     LabelNoGain: TLabel;
     OffsetEdit: TSpinEditEx;
+    PanelFocalMain: TPanel;
     Panel29: TPanel;
+    PanelFocalFinder: TPanel;
+    PanelFocalGuider: TPanel;
     PanelGain: TPanel;
     PanelOffset: TPanel;
     BrightStarOffset: TSpinEditEx;
@@ -57,14 +74,10 @@ type
     CrosshairsR2: TEdit;
     CrosshairsR3: TEdit;
     FileNameSpaceRep: TComboBox;
-    FocaleFromDriver: TCheckBox;
-    FocaleLength: TFloatSpinEditEx;
     GroupBox23: TGroupBox;
     GroupBox37: TGroupBox;
     GroupBox9: TGroupBox;
     Label132: TLabel;
-    Label166: TLabel;
-    Label167: TLabel;
     Label192: TLabel;
     Label193: TLabel;
     Label194: TLabel;
@@ -776,6 +789,7 @@ type
     procedure ASTAPadvancedClick(Sender: TObject);
     procedure AstrometryCameraChange(Sender: TObject);
     procedure BtnClearCrosshairsClick(Sender: TObject);
+    procedure Button3Click(Sender: TObject);
     procedure cbAstrometryNewImageChange(Sender: TObject);
     procedure AstUseOnlineClick(Sender: TObject);
     procedure AstUseScriptClick(Sender: TObject);
@@ -1325,9 +1339,17 @@ begin
   GuiderAutofocus.Caption:=rsAutofocusUsi;
   PageAstrometry.Caption := rsAstrometry;
   GroupBox4.Caption := rsAstrometryOp;
-  FocaleFromDriver.Caption := rsFromDriver;
-  Label166.Caption := rsFocaleLength;
-  Label167.Caption:='[mm]';
+  FocaleFromDriverMain.Caption := rsFromDriver;
+  FocaleFromDriverGuider.Caption := rsFromDriver;
+  FocaleFromDriverFinder.Caption := rsFromDriver;
+  GroupBox17.Caption := rsFocaleLength;
+  Button3.Caption:=rsFromCalibrat;
+  Label12.Caption:=rsMainCamera;
+  Label13.Caption:=rsFinderCamera;
+  Label15.Caption:=rsGuideCamera;
+  Label198.Caption:='[mm]';
+  Label199.Caption:='[mm]';
+  Label200.Caption:='[mm]';
   Label3.Caption := rsPixelSize;
   PixelSizeFromCamera.Caption := rsFromCameraDr;
   ResolverBox.Caption := rsSoftware;
@@ -1364,7 +1386,6 @@ begin
   PrecSlewBox.Caption := rsCorrectionMe;
   Label66.Caption := rsFilter;
   Label87.Caption := rsDelayAfterTe;
-  Label166.Caption := rsFocaleLength;
   UseFinderSolver.Caption := rsUseAlternati;
   cbBrightStarOffset.Caption:=rsAstrometryWi;
   Label132.Caption:=rsMagnitude;
@@ -1896,9 +1917,21 @@ end;
 
 procedure Tf_option.FocaleFromDriverChange(Sender: TObject);
 begin
-  FocaleLength.Enabled:=not FocaleFromDriver.Checked;
-  if FocaleFromDriver.Checked and (assigned(FGetFocale)) then
-     FGetFocale(self);
+   if sender=FocaleFromDriverMain then begin
+      FocaleLengthMain.Enabled:=not FocaleFromDriverMain.Checked;
+      if FocaleFromDriverMain.Checked and (assigned(FGetFocale)) then
+         FGetFocale(Sender);
+   end
+   else if sender=FocaleFromDriverGuider then begin
+      FocaleLengthGuider.Enabled:=not FocaleFromDriverGuider.Checked;
+      if FocaleFromDriverGuider.Checked and (assigned(FGetFocale)) then
+         FGetFocale(Sender);
+   end
+   else if sender=FocaleFromDriverFinder then begin
+      FocaleLengthFinder.Enabled:=not FocaleFromDriverFinder.Checked;
+      if FocaleFromDriverFinder.Checked and (assigned(FGetFocale)) then
+         FGetFocale(Sender);
+   end;
 end;
 
 procedure Tf_option.PlanetariumBoxClick(Sender: TObject);
@@ -2214,6 +2247,12 @@ begin
   CrosshairsR1.Text:='';
   CrosshairsR2.Text:='';
   CrosshairsR3.Text:='';
+end;
+
+procedure Tf_option.Button3Click(Sender: TObject);
+begin
+ FocaleFromDriverGuider.Checked:=false;
+ FocaleLengthGuider.Value:=0;
 end;
 
 procedure Tf_option.cbAstrometryNewImageChange(Sender: TObject);

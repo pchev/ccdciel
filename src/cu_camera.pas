@@ -913,34 +913,47 @@ begin
      pa:=NullCoord;
   ccdtemp:=Temperature;
   objname:=FObjectName;
+
+
   if config<>nil then begin
     origin:=config.GetValue('/Info/ObservatoryName','');
     observer:=config.GetValue('/Info/ObserverName','');
     telname:=config.GetValue('/Info/TelescopeName','');
     instrum:=config.GetValue('/Info/InstrumentName','');
-    if not FGuideCamera then begin
-      if config.GetValue('/Astrometry/FocaleFromTelescope',true)
-      then begin
-         if focal_length<0 then focal_length:=Fmount.FocaleLength;
-      end
-      else begin
-         focal_length:=config.GetValue('/Astrometry/FocaleLength',0.0);
+
+    if FGuideCamera then begin  // guide camera
+      if FocaleLengthGuider>0 then
+        focal_length:=FocaleLengthGuider;
+    end
+    else if FFinderCamera then begin   // finder camera
+      if FocaleLengthFinder>0 then
+        focal_length:=FocaleLengthFinder;
+    end
+    else begin // main camera
+      if FocaleLengthMain>0 then
+        focal_length:=FocaleLengthMain;
+      if not config.GetValue('/Astrometry/PixelSizeFromCamera',true) then begin
+        hpix1:=config.GetValue('/Astrometry/PixelSize',5.0);
+        hpix2:=hpix1;
+        if (hbin1>0) then hpix1:=hpix1*hbin1;
+        if (hbin2>0) then hpix2:=hpix2*hbin2;
       end;
     end;
-    if not (FGuideCamera or config.GetValue('/Astrometry/PixelSizeFromCamera',true)) then begin
-      hpix1:=config.GetValue('/Astrometry/PixelSize',5.0);
-      hpix2:=hpix1;
-      if (hbin1>0) then hpix1:=hpix1*hbin1;
-      if (hbin2>0) then hpix2:=hpix2*hbin2;
-    end;
   end;
-  if (not FGuideCamera)and(focal_length<1) then begin
-    if FFinderCamera then
-      msg(rsErrorUnknown, 0)
-    else
+
+  if FGuideCamera then begin  // guide camera
+    // focale length is not necessary
+  end
+  else if FFinderCamera then begin   // finder camera
+    if focal_length<1 then
+        msg(rsErrorUnknown, 0)
+  end
+  else begin // main camera
+    if focal_length<1 then
       msg(rsErrorUnknowT,0);
   end;
   if (focal_length>50000) then msg('Error: Is the telescope focal length really '+FormatFloat(f0,focal_length)+'mm ?',0);
+
   try
    GetFrame(Frx,Fry,Frwidth,Frheight);
   except

@@ -50,7 +50,7 @@ uses
   pu_planetariuminfo, indiapi, cu_ascomrestcamera, cu_ascomrestdome, cu_ascomrestfocuser, cu_ascomrestmount, cu_manualwheel,
   cu_ascomrestrotator, cu_ascomrestsafety, cu_ascomrestweather, cu_ascomrestwheel, pu_polaralign, pu_polaralign2, pu_collimation,
   cu_switch, cu_ascomswitch, cu_ascomrestswitch, cu_indiswitch, cu_cover, cu_ascomcover, cu_ascomrestcover, cu_indicover,
-  u_annotation, BGRABitmap, BGRABitmapTypes, LCLVersion, InterfaceBase, lclplatformdef, Grids,
+  u_annotation, BGRABitmap, BGRABitmapTypes, LCLVersion, InterfaceBase, lclplatformdef, Grids, SpinEx,
   LazUTF8, Classes, dynlibs, LCLType, LMessages, IniFiles, IntfGraphics, FPImage, GraphType, LCLIntf, LazVersion,
   SysUtils, FileUtil, LazFileUtils, LazSysUtils, Forms, Controls, Math, Graphics, Dialogs, u_speech,
   StdCtrls, ExtCtrls, Menus, ComCtrls, Buttons, Types, u_translation;
@@ -792,6 +792,7 @@ type
     procedure OptionGetMaxADU(Sender: TObject);
     procedure OptionGetPixelSize(Sender: TObject);
     procedure OptionGetFocaleLength(Sender: TObject);
+    function  GetFocaleLength(c: T_camera): double;
     procedure OptionGetWeather(Sender: TObject);
     procedure Restart;
     procedure SetTheme;
@@ -3891,6 +3892,26 @@ try
     config.DeleteValue('/Finder/OffsetX');
     config.DeleteValue('/Finder/OffsetY');
   end;
+  // missing separate focale length in any version
+  x:=config.GetValue('/Astrometry/FocaleLengthGuider',-1.0);
+  if x<0 then begin
+    x:=config.GetValue('/Astrometry/FocaleLength',0.0);
+    b1:=config.GetValue('/Astrometry/FocaleFromTelescope',false);
+    config.SetValue('/Astrometry/FocaleLengthMain',x);
+    config.SetValue('/Astrometry/FocaleFromDriverMain',b1);
+    config.SetValue('/Astrometry/FocaleLengthGuider',0.0);
+    config.SetValue('/Astrometry/FocaleFromDriverGuider',false);
+    config.SetValue('/Astrometry/FocaleLengthFinder',0.0);
+    config.SetValue('/Astrometry/FocaleFromDriverFinder',false);
+    config.DeleteValue('/Astrometry/FinderFocalLength');
+    config.DeleteValue('/Astrometry/FocaleLength');
+    config.DeleteValue('/Astrometry/FocaleFromTelescope');
+    ok:=config.GetValue('/Devices/FinderCamera',false);
+    ok:=ok or (config.GetValue('/Devices/GuideCamera',false)and(config.GetValue('/InternalGuider/Spectro/SpectroFunctions',false)));
+    if ok then
+      MessageDlg(caption,'Please review the focale length for each camera in Preferences/Astrometry.',mtInformation,[mbOK],0);
+  end;
+
   if config.Modified then begin
      config.SetValue('/Configuration/Version',ccdcielver);
      SaveConfig;
@@ -4342,10 +4363,19 @@ end;
 end;
 
 procedure Tf_main.ConnectTimerTimer(Sender: TObject);
+var f: double;
 begin
   ConnectTimer.Enabled:=false;
   // Thing to do after all devices are connected
   SetCameraActiveDevices;
+  // set focale length
+  if config.GetValue('/Astrometry/FocaleFromDriverMain',false) then
+    FocaleLengthMain:=GetFocaleLength(camera);
+  if WantGuideCamera and config.GetValue('/Astrometry/FocaleFromDriverGuider',false) then
+    FocaleLengthGuider:=GetFocaleLength(guidecamera);
+  if WantFinderCamera and config.GetValue('/Astrometry/FocaleFromDriverFinder',false) then
+    FocaleLengthFinder:=GetFocaleLength(findercamera);
+  // run script
   f_script.RunConnectedScript;
 end;
 
@@ -5503,6 +5533,9 @@ begin
       end;
     end;
   end;
+  FocaleLengthMain:=config.GetValue('/Astrometry/FocaleLengthMain',0);
+  FocaleLengthGuider:=config.GetValue('/Astrometry/FocaleLengthGuider',0);
+  FocaleLengthFinder:=config.GetValue('/Astrometry/FocaleLengthFinder',0);
   SlewPrecision:=config.GetValue('/PrecSlew/Precision',SlewPrecision);
   RecenterTargetDistance:=config.GetValue('/PrecSlew/RecenterTargetDistance',RecenterTargetDistance);
   SlewSyncRotator:=config.GetValue('/PrecSlew/SyncRotator',SlewSyncRotator);
@@ -6010,6 +6043,11 @@ begin
    config.SetValue('/MultiPanel/MultiPanel',MultiPanel);
    config.SetValue('/MultiPanel/HSplit',MultiPanelHsplit);
    config.SetValue('/MultiPanel/VSplit',MultiPanelVsplit);
+
+   config.SetValue('/Astrometry/FocaleLengthMain',FocaleLengthMain);
+   config.SetValue('/Astrometry/FocaleLengthGuider',FocaleLengthGuider);
+   config.SetValue('/Astrometry/FocaleLengthFinder',FocaleLengthFinder);
+
 end;
 
 procedure Tf_main.SaveInternalGuiderSettings;
@@ -9882,14 +9920,20 @@ begin
    f_option.cbSaveAstrometryNewImage.Checked:=config.GetValue('/PrecSlew/SaveAstrometryNewImage',false);
    f_option.CheckRecenterTarget.Checked:=config.GetValue('/PrecSlew/CheckRecenterTarget',false);
    f_option.PixelSize.Value:=config.GetValue('/Astrometry/PixelSize',0.0);
-   f_option.FocaleLength.Value:=config.GetValue('/Astrometry/FocaleLength',0.0);
+   f_option.FocaleLengthMain.Value:=config.GetValue('/Astrometry/FocaleLengthMain',0.0);
+   f_option.FocaleFromDriverMain.Checked:=config.GetValue('/Astrometry/FocaleFromDriverMain',false);
+   f_option.FocaleLengthGuider.Value:=config.GetValue('/Astrometry/FocaleLengthGuider',0.0);
+   f_option.FocaleFromDriverGuider.Checked:=config.GetValue('/Astrometry/FocaleFromDriverGuider',false);
+   f_option.FocaleLengthFinder.Value:=config.GetValue('/Astrometry/FocaleLengthFinder',0.0);
+   f_option.FocaleFromDriverFinder.Checked:=config.GetValue('/Astrometry/FocaleFromDriverFinder',false);
+   f_option.PanelFocalGuider.Enabled:=WantGuideCamera;
+   f_option.PanelFocalFinder.Enabled:=WantFinderCamera;
    f_option.PixelSizeFromCamera.Checked:=config.GetValue('/Astrometry/PixelSizeFromCamera',true);
    f_option.Resolver:=config.GetValue('/Astrometry/Resolver',ResolverAstap);
    if f_option.MaxAduFromCamera.Checked and (camera.Status=devConnected) then
       f_option.MaxAdu.Value:=round(camera.MaxAdu);
    if f_option.PixelSizeFromCamera.Checked and (camera.Status=devConnected) and (camera.PixelSizeX>0) then
       f_option.PixelSize.Value:=camera.PixelSizeX;
-   f_option.FocaleFromDriver.Checked:=config.GetValue('/Astrometry/FocaleFromTelescope',true);
    f_option.Tolerance.Value:=config.GetValue('/Astrometry/ScaleTolerance',0.5);
    f_option.MaxRadius.Value:=config.GetValue('/Astrometry/MaxRadius',15.0);
    f_option.AstrometryTimeout.Value:=round(config.GetValue('/Astrometry/Timeout',60.0));
@@ -9940,8 +9984,12 @@ begin
       f_option.SlewFilter.ItemIndex:=0;
    f_option.SlewFilter.Enabled:=f_option.AstrometryCamera.ItemIndex=0;
    f_option.PanelFinder.Visible:=f_option.AstrometryCamera.ItemIndex=1;
-   if f_option.FocaleFromDriver.Checked then
-      OptionGetFocaleLength(f_option);
+   if f_option.FocaleFromDriverMain.Checked then
+      OptionGetFocaleLength(f_option.FocaleFromDriverMain);
+   if f_option.FocaleFromDriverGuider.Checked then
+      OptionGetFocaleLength(f_option.FocaleFromDriverGuider);
+   if f_option.FocaleFromDriverFinder.Checked then
+      OptionGetFocaleLength(f_option.FocaleFromDriverFinder);
    f_option.SlewBin.Value:=config.GetValue('/PrecSlew/Binning',1);
    if (camera.Status=devConnected)and(camera.BinXrange<>NullRange) then
        f_option.SlewBin.MaxValue:=round(camera.BinXrange.max)
@@ -10372,9 +10420,13 @@ begin
      config.SetValue('/PrecSlew/CheckRecenterTarget',f_option.CheckRecenterTarget.Checked);
      config.SetValue('/Astrometry/Resolver',f_option.Resolver);
      config.SetValue('/Astrometry/PixelSizeFromCamera',f_option.PixelSizeFromCamera.Checked);
-     config.SetValue('/Astrometry/FocaleFromTelescope',f_option.FocaleFromDriver.Checked);
+     config.SetValue('/Astrometry/FocaleFromDriverMain',f_option.FocaleFromDriverMain.Checked);
+     config.SetValue('/Astrometry/FocaleLengthMain',f_option.FocaleLengthMain.Value);
+     config.SetValue('/Astrometry/FocaleFromDriverGuider',f_option.FocaleFromDriverGuider.Checked);
+     config.SetValue('/Astrometry/FocaleLengthGuider',f_option.FocaleLengthGuider.Value);
+     config.SetValue('/Astrometry/FocaleFromDriverFinder',f_option.FocaleFromDriverFinder.Checked);
+     config.SetValue('/Astrometry/FocaleLengthFinder',f_option.FocaleLengthFinder.Value);
      config.SetValue('/Astrometry/PixelSize',f_option.PixelSize.Value);
-     config.SetValue('/Astrometry/FocaleLength',f_option.FocaleLength.Value);
      config.SetValue('/Astrometry/ScaleTolerance',f_option.Tolerance.Value);
      config.SetValue('/Astrometry/MaxRadius',f_option.MaxRadius.Value);
      config.SetValue('/Astrometry/Timeout',f_option.AstrometryTimeout.Value);
@@ -10668,21 +10720,44 @@ begin
 end;
 
 procedure Tf_main.OptionGetFocaleLength(Sender: TObject);
-var c:T_camera;
+var c: T_camera;
+    sp: TFloatSpinEditEx;
+    f: double;
 begin
- if f_option.AstrometryCamera.ItemIndex=0
-   then c:=camera
-   else c:=findercamera;
+ if Sender=f_option.FocaleFromDriverMain then begin
+    c:=camera;
+    sp:=f_option.FocaleLengthMain;
+ end
+ else if Sender=f_option.FocaleFromDriverGuider then begin
+    c:=guidecamera;
+    sp:=f_option.FocaleLengthGuider;
+ end
+ else if Sender=f_option.FocaleFromDriverFinder then begin
+    c:=findercamera;
+    sp:=f_option.FocaleLengthFinder;
+ end
+ else exit;
+
+ f:=GetFocaleLength(c);
+ if f>0 then
+   sp.Value:=f;
+
+end;
+
+function Tf_main.GetFocaleLength(c: T_camera): double;
+begin
+ result:=-1;
  if c.CameraInterface=INDI then begin
    if (c.Status=devConnected) and (c.FocaleLength>0) then
-      f_option.FocaleLength.Value:=c.FocaleLength;
+      result:=c.FocaleLength;
  end
  else
  if (mount.MountInterface=ASCOM)or(mount.MountInterface=ASCOMREST) then begin
    if (mount.Status=devConnected) and (mount.FocaleLength>0) then
-      f_option.FocaleLength.Value:=mount.FocaleLength;
+      result:=mount.FocaleLength;
  end;
 end;
+
 
 procedure Tf_main.OptionGetWeather(Sender: TObject);
 var x: double;

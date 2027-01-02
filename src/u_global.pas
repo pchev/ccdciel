@@ -578,6 +578,7 @@ var
   AstrometryNewImage,SaveAstrometryNewImage,CheckRecenterTarget,NeedRecenterTarget,RecenteringTarget,CheckRecenterBusy: boolean;
   SlewSyncRotator: boolean;
   AstrometryTimeout,RecenterTargetDistance,SlewPrecision,MinimumMoonDistance,SequenceTwilight: double;
+  FocaleLengthMain, FocaleLengthGuider, FocaleLengthFinder: double;
   PolarAlignmentOverlay, PolarAlignmentLock: boolean;
   PolarAlignmentStartx,PolarAlignmentStarty,PolarAlignmentEndx,PolarAlignmentEndy,PolarAlignmentAzx,PolarAlignmentAzy:double;
   PolarAlignmentOverlayOffsetX,PolarAlignmentOverlayOffsetY: double;

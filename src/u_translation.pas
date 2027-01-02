@@ -1571,6 +1571,7 @@ resourcestring
   rsCannotSlewTo = 'Cannot slew to unknown coordinates';
   rsCannotSlewBe = 'Cannot slew below the horizon';
   rsDocumentatio = 'Documentation';
+  rsFromCalibrat = 'From calibration';
 
 implementation
 

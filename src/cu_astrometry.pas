@@ -195,6 +195,7 @@ begin
    ra:=NullCoord;
    de:=NullCoord;
    pixscale:=NullCoord;
+   pixsize:=0;
    iwidth:=1000;
    iheight:=1000;
    f:=TFits.Create(nil);
@@ -203,6 +204,7 @@ begin
      ra:=f.HeaderInfo.ra;
      de:=f.HeaderInfo.dec;
      pixscale:=f.HeaderInfo.scale;
+     pixsize:=f.HeaderInfo.pixsz1;
      iwidth:=f.HeaderInfo.naxis1;
      iheight:=f.HeaderInfo.naxis2;
    end;
@@ -245,16 +247,22 @@ begin
    MaxRadius:=config.GetValue('/Astrometry/MaxRadius',15.0);
    AstrometryTimeout:=config.GetValue('/Astrometry/Timeout',60.0);
    if pixscale=NullCoord then begin
-     if config.GetValue('/Astrometry/PixelSizeFromCamera',true)
-     then
-        pixsize:=camera.PixelSizeX * camera.BinX
-     else
-        pixsize:=config.GetValue('/Astrometry/PixelSize',5.0);
-     if config.GetValue('/Astrometry/FocaleFromTelescope',true)
-     then
-        telescope_focal_length:=mount.FocaleLength
-     else
-        telescope_focal_length:=config.GetValue('/Astrometry/FocaleLength',1000.0);
+     if AstrometrySource=asFinder then begin
+        telescope_focal_length:=FocaleLengthFinder;
+     end
+     else if AstrometrySource=asGuider then begin
+       telescope_focal_length:=FocaleLengthGuider;
+     end
+     else begin
+        telescope_focal_length:=FocaleLengthMain;
+        if pixsize=0 then begin
+          if config.GetValue('/Astrometry/PixelSizeFromCamera',true)
+          then
+             pixsize:=camera.PixelSizeX * camera.BinX
+          else
+             pixsize:=config.GetValue('/Astrometry/PixelSize',5.0);
+        end;
+     end;
      if (pixsize>0)and(telescope_focal_length>0)  then begin
         pixscale:=3600*rad2deg*arctan(pixsize/1000/telescope_focal_length);
      end;

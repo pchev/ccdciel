@@ -4154,17 +4154,17 @@ object f_option: Tf_option
         end
         object Notebook1: TNotebook
           Left = 0
-          Height = 556
+          Height = 364
           Top = 158
           Width = 559
           PageIndex = 0
-          Align = alClient
+          Align = alTop
           TabOrder = 1
           TabStop = True
           object PageAsnone: TPage
             object Label44: TLabel
               Left = 0
-              Height = 548
+              Height = 356
               Top = 8
               Width = 559
               Align = alClient
@@ -4179,12 +4179,12 @@ object f_option: Tf_option
           object PageAstap: TPage
             object astap: TGroupBox
               Left = 0
-              Height = 556
+              Height = 364
               Top = 0
               Width = 559
               Align = alClient
               Caption = 'ASTAP'
-              ClientHeight = 544
+              ClientHeight = 352
               ClientWidth = 547
               ParentFont = False
               TabOrder = 0
@@ -4276,12 +4276,12 @@ object f_option: Tf_option
           object PageAsnet: TPage
             object astrometrynet: TGroupBox
               Left = 0
-              Height = 556
+              Height = 364
               Top = 0
               Width = 559
               Align = alClient
               Caption = 'Astrometry.Net'
-              ClientHeight = 544
+              ClientHeight = 352
               ClientWidth = 547
               ParentFont = False
               TabOrder = 0
@@ -4574,13 +4574,13 @@ object f_option: Tf_option
           object PagePs2: TPage
             object platesolve: TGroupBox
               Left = 0
-              Height = 528
+              Height = 364
               Top = 0
-              Width = 555
+              Width = 559
               Align = alClient
               Caption = 'PlateSolve 2'
-              ClientHeight = 516
-              ClientWidth = 543
+              ClientHeight = 352
+              ClientWidth = 547
               ParentFont = False
               TabOrder = 0
               object Label78: TLabel
@@ -4641,13 +4641,13 @@ object f_option: Tf_option
           object PagePs3: TPage
             object platesolve3: TGroupBox
               Left = 0
-              Height = 528
+              Height = 364
               Top = 0
-              Width = 555
+              Width = 559
               Align = alClient
               Caption = 'PlateSolve 3'
-              ClientHeight = 516
-              ClientWidth = 543
+              ClientHeight = 352
+              ClientWidth = 547
               ParentFont = False
               TabOrder = 0
               object Label189: TLabel
@@ -4671,6 +4671,184 @@ object f_option: Tf_option
                 MaxLength = 0
                 TabOrder = 0
               end
+            end
+          end
+        end
+        object GroupBox17: TGroupBox
+          Left = 0
+          Height = 192
+          Top = 522
+          Width = 559
+          Align = alClient
+          Caption = 'Focal length'
+          ClientHeight = 163
+          ClientWidth = 555
+          TabOrder = 2
+          object PanelFocalMain: TPanel
+            Left = 0
+            Height = 42
+            Top = 0
+            Width = 555
+            Align = alTop
+            ClientHeight = 42
+            ClientWidth = 555
+            TabOrder = 0
+            object Label12: TLabel
+              AnchorSideTop.Control = PanelFocalMain
+              AnchorSideTop.Side = asrCenter
+              Left = 14
+              Height = 18
+              Top = 12
+              Width = 80
+              Caption = 'Main camera'
+            end
+            object FocaleLengthMain: TFloatSpinEditEx
+              AnchorSideTop.Control = Label12
+              AnchorSideTop.Side = asrCenter
+              Left = 288
+              Height = 32
+              Top = 5
+              Width = 81
+              MaxLength = 0
+              TabOrder = 0
+              DecimalPlaces = 0
+              MaxValue = 99999
+            end
+            object Label198: TLabel
+              AnchorSideTop.Control = Label12
+              Left = 376
+              Height = 18
+              Top = 12
+              Width = 25
+              Caption = 'mm'
+              ParentColor = False
+            end
+            object FocaleFromDriverMain: TCheckBox
+              AnchorSideTop.Control = Label12
+              AnchorSideTop.Side = asrCenter
+              Left = 144
+              Height = 22
+              Top = 10
+              Width = 97
+              Caption = 'From driver'
+              ParentFont = False
+              TabOrder = 1
+              OnChange = FocaleFromDriverChange
+            end
+          end
+          object PanelFocalFinder: TPanel
+            Left = 0
+            Height = 42
+            Top = 84
+            Width = 555
+            Align = alTop
+            ClientHeight = 42
+            ClientWidth = 555
+            TabOrder = 1
+            object Label13: TLabel
+              AnchorSideTop.Control = PanelFocalFinder
+              AnchorSideTop.Side = asrCenter
+              Left = 14
+              Height = 18
+              Top = 12
+              Width = 88
+              Caption = 'Finder camera'
+            end
+            object FocaleLengthFinder: TFloatSpinEditEx
+              AnchorSideTop.Control = Label13
+              AnchorSideTop.Side = asrCenter
+              Left = 288
+              Height = 32
+              Top = 5
+              Width = 81
+              MaxLength = 0
+              TabOrder = 0
+              DecimalPlaces = 0
+              MaxValue = 99999
+            end
+            object Label199: TLabel
+              AnchorSideTop.Control = Label13
+              Left = 376
+              Height = 18
+              Top = 12
+              Width = 25
+              Caption = 'mm'
+              ParentColor = False
+            end
+            object FocaleFromDriverFinder: TCheckBox
+              AnchorSideTop.Control = Label13
+              AnchorSideTop.Side = asrCenter
+              Left = 144
+              Height = 22
+              Top = 10
+              Width = 97
+              Caption = 'From driver'
+              ParentFont = False
+              TabOrder = 1
+              OnChange = FocaleFromDriverChange
+            end
+          end
+          object PanelFocalGuider: TPanel
+            Left = 0
+            Height = 42
+            Top = 42
+            Width = 555
+            Align = alTop
+            ClientHeight = 42
+            ClientWidth = 555
+            TabOrder = 2
+            object Label15: TLabel
+              AnchorSideTop.Control = PanelFocalGuider
+              AnchorSideTop.Side = asrCenter
+              Left = 14
+              Height = 18
+              Top = 12
+              Width = 91
+              Caption = 'Guider camera'
+            end
+            object FocaleLengthGuider: TFloatSpinEditEx
+              AnchorSideTop.Control = Label15
+              AnchorSideTop.Side = asrCenter
+              Left = 288
+              Height = 32
+              Top = 5
+              Width = 81
+              MaxLength = 0
+              TabOrder = 0
+              DecimalPlaces = 0
+              MaxValue = 99999
+            end
+            object Label200: TLabel
+              AnchorSideTop.Control = Label15
+              Left = 376
+              Height = 18
+              Top = 12
+              Width = 25
+              Caption = 'mm'
+              ParentColor = False
+            end
+            object FocaleFromDriverGuider: TCheckBox
+              AnchorSideTop.Control = Label15
+              AnchorSideTop.Side = asrCenter
+              Left = 144
+              Height = 22
+              Top = 10
+              Width = 97
+              Caption = 'From driver'
+              ParentFont = False
+              TabOrder = 1
+              OnChange = FocaleFromDriverChange
+            end
+            object Button3: TButton
+              AnchorSideTop.Control = Label15
+              AnchorSideTop.Side = asrCenter
+              Left = 416
+              Height = 25
+              Top = 9
+              Width = 131
+              Caption = 'From calibration'
+              TabOrder = 2
+              OnClick = Button3Click
             end
           end
         end
@@ -4780,12 +4958,12 @@ object f_option: Tf_option
           end
           object Panel22: TPanel
             Left = 0
-            Height = 144
+            Height = 112
             Top = 144
             Width = 555
             Align = alTop
             BevelOuter = bvNone
-            ClientHeight = 144
+            ClientHeight = 112
             ClientWidth = 555
             TabOrder = 2
             object Label30: TLabel
@@ -4793,7 +4971,7 @@ object f_option: Tf_option
               AnchorSideTop.Side = asrCenter
               Left = 16
               Height = 18
-              Top = 113
+              Top = 82
               Width = 150
               Caption = 'Exposure time [seconds]'
               ParentColor = False
@@ -4811,7 +4989,7 @@ object f_option: Tf_option
             object SlewExp: TFloatSpinEditEx
               Left = 375
               Height = 28
-              Top = 108
+              Top = 77
               Width = 81
               Constraints.MaxHeight = 28
               MaxLength = 0
@@ -4848,50 +5026,11 @@ object f_option: Tf_option
               Text = 'Main camera'
               OnChange = AstrometryCameraChange
             end
-            object Label166: TLabel
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 18
-              Top = 72
-              Width = 82
-              Caption = 'Focale length'
-              ParentColor = False
-            end
-            object Label167: TLabel
-              AnchorSideTop.Side = asrCenter
-              Left = 472
-              Height = 18
-              Top = 72
-              Width = 25
-              Caption = 'mm'
-              ParentColor = False
-            end
-            object FocaleFromDriver: TCheckBox
-              AnchorSideTop.Side = asrCenter
-              Left = 200
-              Height = 22
-              Top = 71
-              Width = 97
-              Caption = 'From driver'
-              ParentFont = False
-              TabOrder = 2
-              OnChange = FocaleFromDriverChange
-            end
-            object FocaleLength: TFloatSpinEditEx
-              Left = 374
-              Height = 32
-              Top = 68
-              Width = 81
-              MaxLength = 0
-              TabOrder = 3
-              DecimalPlaces = 0
-              MaxValue = 99999
-            end
           end
           object Panel23: TPanel
             Left = 0
             Height = 120
-            Top = 288
+            Top = 256
             Width = 555
             Align = alTop
             BevelOuter = bvNone
@@ -4974,7 +5113,7 @@ object f_option: Tf_option
           object PanelFinder: TPanel
             Left = 0
             Height = 40
-            Top = 408
+            Top = 376
             Width = 555
             Align = alTop
             BevelOuter = bvNone
@@ -5004,7 +5143,7 @@ object f_option: Tf_option
           object PanelRotator: TPanel
             Left = 0
             Height = 42
-            Top = 508
+            Top = 476
             Width = 555
             Align = alTop
             BevelOuter = bvNone
@@ -5023,7 +5162,7 @@ object f_option: Tf_option
           object PanelSlewBrightStar: TPanel
             Left = 0
             Height = 60
-            Top = 448
+            Top = 416
             Width = 555
             Align = alTop
             BevelOuter = bvNone
